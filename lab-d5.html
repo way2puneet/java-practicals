@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Practical D5: Copying a File and Verifying the Copy · Java Practicals</title>
+<meta name="description" content="To copy a file using buffered streams with a byte array, measure the bytes copied, and verify that the copy is identical.">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap top-in">
+    <a class="brand" href="index.html"><span class="logo" aria-hidden="true">J</span><span>Java Practicals</span></a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav id="nav" class="nav"><a href="index.html">Home</a><a href="setup.html">Setup</a><a href="chapters.html">Programs</a><a href="labs.html" aria-current=page>Lab Practicals</a><a href="compiler.html">Compiler</a><a href="downloads.html">Downloads</a></nav>
+    <form class="search" role="search" action="search.html">
+      <input type="search" name="q" placeholder="Search programs…" aria-label="Search programs" autocomplete="off">
+      <div class="search-pop" hidden></div>
+    </form>
+  </div>
+</header>
+<main id="main" class="wrap">
+<p class="crumbs"><a href="labs.html">Lab Practicals</a> › <a href="labs.html#sec-d">Section D</a></p>
+<p class="kicker">Section D · Input/Output and Database Connectivity</p>
+<h1><span class="num">Practical D5</span> Copying a File and Verifying the Copy</h1>
+<p class="chips"><span class="chip lab">Syllabus-based practical</span> <span class="chip ok">Runs in browser</span></p>
+<p class="note">This practical is based on the topic “Copying data from one file to another” of the GNDU syllabus. It was prepared for this website and is not an official list issued by the university.</p>
+<section class="card"><h2>Aim</h2><p>To copy a file using buffered streams with a byte array, measure the bytes copied, and verify that the copy is identical.</p><h2>Requirements</h2><ul><li>A computer with Windows 10/11, Linux or macOS</li><li>Eclipse Temurin JDK 25 LTS (any JDK 8 or later works)</li><li>Visual Studio Code with the Extension Pack for Java, or any text editor and the Command Prompt</li></ul></section>
+<section class="card"><h2>Program</h2><div class="codebox"><div class="pane" data-pane="0"><div class="code-head"><span class="fname">CopyAndVerify.java</span><span class="btns"><button type="button" class="btn sm" data-copy>Copy</button><button type="button" class="btn sm" data-download="CopyAndVerify.java">Download</button></span></div><pre class="code"><code><span class="kn">import</span><span class="w"> </span><span class="nn">java.io.*</span><span class="p">;</span>
+
+<span class="kd">public</span><span class="w"> </span><span class="kd">class</span> <span class="nc">CopyAndVerify</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">public</span><span class="w"> </span><span class="kd">static</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">main</span><span class="p">(</span><span class="n">String</span><span class="o">[]</span><span class="w"> </span><span class="n">args</span><span class="p">)</span><span class="w"> </span><span class="kd">throws</span><span class="w"> </span><span class="n">IOException</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="kt">long</span><span class="w"> </span><span class="n">copied</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="w">        </span><span class="k">try</span><span class="w"> </span><span class="p">(</span><span class="n">BufferedInputStream</span><span class="w"> </span><span class="n">in</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">BufferedInputStream</span><span class="p">(</span><span class="k">new</span><span class="w"> </span><span class="n">FileInputStream</span><span class="p">(</span><span class="s">"record.txt"</span><span class="p">));</span>
+<span class="w">             </span><span class="n">BufferedOutputStream</span><span class="w"> </span><span class="n">out</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">BufferedOutputStream</span><span class="p">(</span><span class="k">new</span><span class="w"> </span><span class="n">FileOutputStream</span><span class="p">(</span><span class="s">"record-backup.txt"</span><span class="p">)))</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="kt">byte</span><span class="o">[]</span><span class="w"> </span><span class="n">block</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="kt">byte</span><span class="o">[</span><span class="mi">32</span><span class="o">]</span><span class="p">;</span>
+<span class="w">            </span><span class="kt">int</span><span class="w"> </span><span class="n">n</span><span class="p">;</span>
+<span class="w">            </span><span class="k">while</span><span class="w"> </span><span class="p">((</span><span class="n">n</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">in</span><span class="p">.</span><span class="na">read</span><span class="p">(</span><span class="n">block</span><span class="p">))</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="o">-</span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                </span><span class="n">out</span><span class="p">.</span><span class="na">write</span><span class="p">(</span><span class="n">block</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="n">n</span><span class="p">);</span>
+<span class="w">                </span><span class="n">copied</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="n">n</span><span class="p">;</span>
+<span class="w">            </span><span class="p">}</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">        </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="s">"Bytes copied: "</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">copied</span><span class="p">);</span>
+
+<span class="w">        </span><span class="kt">boolean</span><span class="w"> </span><span class="n">same</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">true</span><span class="p">;</span>
+<span class="w">        </span><span class="k">try</span><span class="w"> </span><span class="p">(</span><span class="n">FileInputStream</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">FileInputStream</span><span class="p">(</span><span class="s">"record.txt"</span><span class="p">);</span>
+<span class="w">             </span><span class="n">FileInputStream</span><span class="w"> </span><span class="n">b</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">FileInputStream</span><span class="p">(</span><span class="s">"record-backup.txt"</span><span class="p">))</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="kt">int</span><span class="w"> </span><span class="n">x</span><span class="p">,</span><span class="w"> </span><span class="n">y</span><span class="p">;</span>
+<span class="w">            </span><span class="k">do</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                </span><span class="n">x</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">a</span><span class="p">.</span><span class="na">read</span><span class="p">();</span>
+<span class="w">                </span><span class="n">y</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">b</span><span class="p">.</span><span class="na">read</span><span class="p">();</span>
+<span class="w">                </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">x</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="n">y</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">same</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">false</span><span class="p">;</span><span class="w"> </span><span class="k">break</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+<span class="w">            </span><span class="p">}</span><span class="w"> </span><span class="k">while</span><span class="w"> </span><span class="p">(</span><span class="n">x</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="o">-</span><span class="mi">1</span><span class="p">);</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">        </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="s">"Copy identical: "</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">same</span><span class="p">);</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre><textarea class="raw" hidden readonly>import java.io.*;
+
+public class CopyAndVerify {
+    public static void main(String[] args) throws IOException {
+        long copied = 0;
+        try (BufferedInputStream in = new BufferedInputStream(new FileInputStream(&quot;record.txt&quot;));
+             BufferedOutputStream out = new BufferedOutputStream(new FileOutputStream(&quot;record-backup.txt&quot;))) {
+            byte[] block = new byte[32];
+            int n;
+            while ((n = in.read(block)) != -1) {
+                out.write(block, 0, n);
+                copied += n;
+            }
+        }
+        System.out.println(&quot;Bytes copied: &quot; + copied);
+
+        boolean same = true;
+        try (FileInputStream a = new FileInputStream(&quot;record.txt&quot;);
+             FileInputStream b = new FileInputStream(&quot;record-backup.txt&quot;)) {
+            int x, y;
+            do {
+                x = a.read();
+                y = b.read();
+                if (x != y) { same = false; break; }
+            } while (x != -1);
+        }
+        System.out.println(&quot;Copy identical: &quot; + same);
+    }
+}
+</textarea></div></div></section>
+<section class="card"><h2>Input</h2><div class="outbox"><div class="out-title">Input file record.txt (before the run)</div><pre class="plain">Lab Record - Fundamentals of Java Programming
+Name: Simran Kaur   Roll No: 102
+Practicals completed: 40
+</pre></div></section>
+<section class="card"><h2>Output</h2><p class="muted small">Actual output of the program, compiled and run with a real JDK while this website was being prepared.</p><div class="outbox"><pre class="out">Bytes copied: 104
+Copy identical: true
+</pre></div><div class="outbox"><div class="out-title">File record-backup.txt after the run</div><pre class="plain">Lab Record - Fundamentals of Java Programming
+Name: Simran Kaur   Roll No: 102
+Practicals completed: 40
+</pre></div></section>
+<section class="card"><h2>Explanation</h2><ul><li>read(block) fills the array with up to 32 bytes and returns how many were read; write(block, 0, n) writes exactly those n bytes, so the last, shorter block is copied correctly.</li><li>Both pairs of streams are opened in try-with-resources, so they are closed (and the output flushed) automatically. The second part compares the files byte by byte.</li></ul></section>
+<section class="card runner" data-runner='{&quot;id&quot;: &quot;lab-d5&quot;, &quot;main&quot;: &quot;CopyAndVerify&quot;, &quot;files&quot;: {&quot;CopyAndVerify.java&quot;: &quot;import java.io.*;\n\npublic class CopyAndVerify {\n    public static void main(String[] args) throws IOException {\n        long copied = 0;\n        try (BufferedInputStream in = new BufferedInputStream(new FileInputStream(\&quot;record.txt\&quot;));\n             BufferedOutputStream out = new BufferedOutputStream(new FileOutputStream(\&quot;record-backup.txt\&quot;))) {\n            byte[] block = new byte[32];\n            int n;\n            while ((n = in.read(block)) != -1) {\n                out.write(block, 0, n);\n                copied += n;\n            }\n        }\n        System.out.println(\&quot;Bytes copied: \&quot; + copied);\n\n        boolean same = true;\n        try (FileInputStream a = new FileInputStream(\&quot;record.txt\&quot;);\n             FileInputStream b = new FileInputStream(\&quot;record-backup.txt\&quot;)) {\n            int x, y;\n            do {\n                x = a.read();\n                y = b.read();\n                if (x != y) { same = false; break; }\n            } while (x != -1);\n        }\n        System.out.println(\&quot;Copy identical: \&quot; + same);\n    }\n}\n&quot;}, &quot;args&quot;: [], &quot;stdin&quot;: &quot;&quot;, &quot;inputs&quot;: {&quot;record.txt&quot;: &quot;Lab Record - Fundamentals of Java Programming\nName: Simran Kaur   Roll No: 102\nPracticals completed: 40\n&quot;}, &quot;outputs&quot;: [&quot;record-backup.txt&quot;]}'>
+<h2 id="run">Run it yourself</h2>
+<p class="muted small">The program is compiled and run by a real Java compiler (javac) and Java virtual machine inside your browser. You can edit the code before running it. The first run takes a few seconds while Java loads.</p>
+<div class="editor"></div>
+<details class="opts" open>
+<summary>Program input</summary>
+<label class="lbl">Command-line arguments</label>
+<input class="io" data-args type="text" value="" placeholder="for example: Simran BCA" spellcheck="false">
+<label class="lbl">Keyboard input (System.in)</label>
+<p class="muted small">Leave empty if the program does not read from the keyboard.</p>
+<textarea class="io" data-stdin rows="2" spellcheck="false"></textarea>
+<label class="lbl">Input file <code>record.txt</code> (created fresh before each run)</label><textarea class="io" data-input="record.txt" rows="5" spellcheck="false">Lab Record - Fundamentals of Java Programming
+Name: Simran Kaur   Roll No: 102
+Practicals completed: 40
+</textarea>
+</details>
+<div class="run-bar">
+<button type="button" class="btn primary" data-run>Run Program</button>
+<button type="button" class="btn" data-reset>Reset code</button>
+<span class="status" role="status" aria-live="polite"></span>
+</div>
+<div class="term-wrap" hidden><div class="out-title">Output</div><pre class="term"></pre><div class="files-out"></div></div>
+</section>
+<section class="card"><h2>Compile and run on your computer</h2><p>Save the file(s) in one folder with exactly the names shown above, open a terminal in that folder and type:</p><pre class="plain">javac CopyAndVerify.java
+java CopyAndVerify</pre><p class="muted small">See <a href="setup.html">Setup</a> to install the JDK and Visual Studio Code.</p></section>
+<section class="card"><h2>Common errors</h2><div class="tablewrap"><table><thead><tr><th>Error or problem</th><th>How to fix it</th></tr></thead><tbody><tr><td><code>Copy has extra junk at the end</code></td><td>Write only n bytes: out.write(block, 0, n), not out.write(block).</td></tr><tr><td><code>Copying a file onto itself</code></td><td>Opening the same file for output first empties it; use a different name.</td></tr></tbody></table></div></section>
+<section class="card"><h2>Viva questions</h2><details class="qa"><summary>Why read into a byte array instead of one byte at a time?</summary><p>Fewer method calls and faster copying.</p></details><details class="qa"><summary>What does read(byte[]) return at the end of the file?</summary><p>-1.</p></details><details class="qa"><summary>Why is try-with-resources useful here?</summary><p>It closes both streams even if an exception occurs.</p></details><details class="qa"><summary>How can you check that two files are identical?</summary><p>Compare them byte by byte (or compare their sizes and checksums).</p></details></section>
+<nav class="pn" aria-label="Previous and next"><a class="prev" href="lab-d4.html"><span>← Previous</span>Practical D4: Writing Through a BufferedOutputStream and flush()</a><a class="next" href="lab-d6.html"><span>Next →</span>Practical D6: Connecting Java to MySQL</a></nav>
+</main>
+<footer class="foot"><div class="wrap">
+<p>Appendix to <em>Fundamentals of Java Programming</em> by Dr. Puneet Kumar.</p>
+<p class="small">Programs run in your own browser. Nothing you type is sent to any server.</p>
+</div></footer>
+<script src="assets/site.js"></script><script src="assets/runner.js"></script>
+</body>
+</html>

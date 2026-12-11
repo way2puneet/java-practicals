@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Program 4.10: Extracting the Parts of a Roll Number · Java Practicals</title>
+<meta name="description" content="The course, the year of admission and the serial number are extracted from a roll number with the substring() method.">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap top-in">
+    <a class="brand" href="index.html"><span class="logo" aria-hidden="true">J</span><span>Java Practicals</span></a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav id="nav" class="nav"><a href="index.html">Home</a><a href="setup.html">Setup</a><a href="chapters.html" aria-current=page>Programs</a><a href="labs.html">Lab Practicals</a><a href="compiler.html">Compiler</a><a href="downloads.html">Downloads</a></nav>
+    <form class="search" role="search" action="search.html">
+      <input type="search" name="q" placeholder="Search programs…" aria-label="Search programs" autocomplete="off">
+      <div class="search-pop" hidden></div>
+    </form>
+  </div>
+</header>
+<main id="main" class="wrap">
+<p class="crumbs"><a href="chapters.html">Chapter Programs</a> › <a href="ch04.html">Chapter 4</a></p>
+<p class="kicker">Chapter 4 · Strings</p>
+<h1><span class="num">Program 4.10</span> Extracting the Parts of a Roll Number</h1>
+<p class="chips"><span class="chip book">From the book</span> <span class="chip ok">Runs in browser</span></p>
+<section class="card"><h2>Aim</h2><p>The course, the year of admission and the serial number are extracted from a roll number with the substring() method.</p><p class="muted small">Book section: 4.6  Substring</p></section>
+<section class="card"><h2>Program</h2><div class="codebox"><div class="pane" data-pane="0"><div class="code-head"><span class="fname">SubstringDemo.java</span><span class="btns"><button type="button" class="btn sm" data-copy>Copy</button><button type="button" class="btn sm" data-download="SubstringDemo.java">Download</button></span></div><pre class="code"><code><span class="kd">public</span><span class="w"> </span><span class="kd">class</span> <span class="nc">SubstringDemo</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">public</span><span class="w"> </span><span class="kd">static</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">main</span><span class="p">(</span><span class="n">String</span><span class="o">[]</span><span class="w"> </span><span class="n">args</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">String</span><span class="w"> </span><span class="n">rollNo</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"BCA2023045"</span><span class="p">;</span>
+
+<span class="w">        </span><span class="n">String</span><span class="w"> </span><span class="n">course</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">rollNo</span><span class="p">.</span><span class="na">substring</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">3</span><span class="p">);</span>
+<span class="w">        </span><span class="n">String</span><span class="w"> </span><span class="n">year</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">rollNo</span><span class="p">.</span><span class="na">substring</span><span class="p">(</span><span class="mi">3</span><span class="p">,</span><span class="w"> </span><span class="mi">7</span><span class="p">);</span>
+<span class="w">        </span><span class="n">String</span><span class="w"> </span><span class="n">serial</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">rollNo</span><span class="p">.</span><span class="na">substring</span><span class="p">(</span><span class="mi">7</span><span class="p">);</span>
+
+<span class="w">        </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="s">"Roll number : "</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">rollNo</span><span class="p">);</span>
+<span class="w">        </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="s">"Course      : "</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">course</span><span class="p">);</span>
+<span class="w">        </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="s">"Year        : "</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">year</span><span class="p">);</span>
+<span class="w">        </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="s">"Serial      : "</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">serial</span><span class="p">);</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre><textarea class="raw" hidden readonly>public class SubstringDemo {
+    public static void main(String[] args) {
+        String rollNo = &quot;BCA2023045&quot;;
+
+        String course = rollNo.substring(0, 3);
+        String year = rollNo.substring(3, 7);
+        String serial = rollNo.substring(7);
+
+        System.out.println(&quot;Roll number : &quot; + rollNo);
+        System.out.println(&quot;Course      : &quot; + course);
+        System.out.println(&quot;Year        : &quot; + year);
+        System.out.println(&quot;Serial      : &quot; + serial);
+    }
+}
+</textarea></div></div></section>
+<section class="card"><h2>Output</h2><p class="muted small">Actual output of the program, compiled and run with a real JDK while this website was being prepared.</p><div class="outbox"><pre class="out">Roll number : BCA2023045
+Course      : BCA
+Year        : 2023
+Serial      : 045
+</pre></div><p class="muted small">This output matches the output printed in the book.</p></section>
+<section class="card"><h2>How the program works</h2><p>The call rollNo.substring(0, 3) returns the characters at the indexes 0, 1 and 2, which are BCA. The call rollNo.substring(3, 7) returns the characters at the indexes 3 to 6, which are 2023. The call rollNo.substring(7) has only one argument, so it returns all the characters from index 7 to the end of the string, which are 045. The string rollNo itself is still BCA2023045, as the first line of the output shows.</p>
+<p>The following rules apply to the substring() method:</p>
+<p>The index values are counted from 0, so the first character of a string is at index 0.</p>
+<p>The character at beginIndex is included in the substring, and the character at endIndex is excluded from it.</p>
+<p>The length of the substring returned by the second form is endIndex - beginIndex.</p>
+<p>The value of beginIndex must not be negative, the value of endIndex must not be greater than the length of the string, and beginIndex must not be greater than endIndex. In the first form, beginIndex must not be greater than the length of the string.</p>
+<p>When beginIndex and endIndex are equal, the method returns an empty string. The first form also returns an empty string when beginIndex is equal to the length of the string.</p>
+<p>The call substring(0) returns the complete string.</p>
+<p>The name of the method is written entirely in small letters as substring, and not as subString.</p>
+<p>An index that breaks the fourth rule is an invalid index. An exception is an abnormal condition that arises while a program runs and disturbs its normal flow. For an invalid index, the substring() method raises an exception named StringIndexOutOfBoundsException. When the program makes no arrangement to handle the exception, the JVM displays a message and stops the program at that statement. Program 4.11 passes the end index 12 for a string that has only 10 characters.</p></section>
+<section class="card runner" data-runner='{&quot;id&quot;: &quot;p4-10&quot;, &quot;main&quot;: &quot;SubstringDemo&quot;, &quot;files&quot;: {&quot;SubstringDemo.java&quot;: &quot;public class SubstringDemo {\n    public static void main(String[] args) {\n        String rollNo = \&quot;BCA2023045\&quot;;\n\n        String course = rollNo.substring(0, 3);\n        String year = rollNo.substring(3, 7);\n        String serial = rollNo.substring(7);\n\n        System.out.println(\&quot;Roll number : \&quot; + rollNo);\n        System.out.println(\&quot;Course      : \&quot; + course);\n        System.out.println(\&quot;Year        : \&quot; + year);\n        System.out.println(\&quot;Serial      : \&quot; + serial);\n    }\n}\n&quot;}, &quot;args&quot;: [], &quot;stdin&quot;: &quot;&quot;, &quot;inputs&quot;: {}, &quot;outputs&quot;: []}'>
+<h2 id="run">Run it yourself</h2>
+<p class="muted small">The program is compiled and run by a real Java compiler (javac) and Java virtual machine inside your browser. You can edit the code before running it. The first run takes a few seconds while Java loads.</p>
+<div class="editor"></div>
+<details class="opts">
+<summary>Program input</summary>
+<label class="lbl">Command-line arguments</label>
+<input class="io" data-args type="text" value="" placeholder="for example: Simran BCA" spellcheck="false">
+<label class="lbl">Keyboard input (System.in)</label>
+<p class="muted small">Leave empty if the program does not read from the keyboard.</p>
+<textarea class="io" data-stdin rows="2" spellcheck="false"></textarea>
+
+</details>
+<div class="run-bar">
+<button type="button" class="btn primary" data-run>Run Program</button>
+<button type="button" class="btn" data-reset>Reset code</button>
+<span class="status" role="status" aria-live="polite"></span>
+</div>
+<div class="term-wrap" hidden><div class="out-title">Output</div><pre class="term"></pre><div class="files-out"></div></div>
+</section>
+<section class="card"><h2>Compile and run on your computer</h2><p>Save the file(s) in one folder with exactly the names shown above, open a terminal in that folder and type:</p><pre class="plain">javac SubstringDemo.java
+java SubstringDemo</pre><p class="muted small">See <a href="setup.html">Setup</a> to install the JDK and Visual Studio Code.</p></section>
+<nav class="pn" aria-label="Previous and next"><a class="prev" href="p4-9.html"><span>← Previous</span>Program 4.9: Joining Strings with the concat() Method</a><a class="next" href="p4-11.html"><span>Next →</span>Program 4.11: Passing an Invalid Index to the substring() Method</a></nav>
+</main>
+<footer class="foot"><div class="wrap">
+<p>Appendix to <em>Fundamentals of Java Programming</em> by Dr. Puneet Kumar.</p>
+<p class="small">Programs run in your own browser. Nothing you type is sent to any server.</p>
+</div></footer>
+<script src="assets/site.js"></script><script src="assets/runner.js"></script>
+</body>
+</html>

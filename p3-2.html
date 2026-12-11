@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Program 3.2: Adding Interest to One of Two Account Objects · Java Practicals</title>
+<meta name="description" content="Two accounts with the same balance are created here, and interest is added to the balance of the first account only.">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap top-in">
+    <a class="brand" href="index.html"><span class="logo" aria-hidden="true">J</span><span>Java Practicals</span></a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav id="nav" class="nav"><a href="index.html">Home</a><a href="setup.html">Setup</a><a href="chapters.html" aria-current=page>Programs</a><a href="labs.html">Lab Practicals</a><a href="compiler.html">Compiler</a><a href="downloads.html">Downloads</a></nav>
+    <form class="search" role="search" action="search.html">
+      <input type="search" name="q" placeholder="Search programs…" aria-label="Search programs" autocomplete="off">
+      <div class="search-pop" hidden></div>
+    </form>
+  </div>
+</header>
+<main id="main" class="wrap">
+<p class="crumbs"><a href="chapters.html">Chapter Programs</a> › <a href="ch03.html">Chapter 3</a></p>
+<p class="kicker">Chapter 3 · Object-Oriented Programming Concepts</p>
+<h1><span class="num">Program 3.2</span> Adding Interest to One of Two Account Objects</h1>
+<p class="chips"><span class="chip book">From the book</span> <span class="chip ok">Runs in browser</span></p>
+<section class="card"><h2>Aim</h2><p>Two accounts with the same balance are created here, and interest is added to the balance of the first account only.</p><p class="muted small">Book section: 3.4.2 Object as an Instance of a Class</p></section>
+<section class="card"><h2>Program</h2><div class="codebox"><div class="pane" data-pane="0"><div class="code-head"><span class="fname">AccountDemo.java</span><span class="btns"><button type="button" class="btn sm" data-copy>Copy</button><button type="button" class="btn sm" data-download="AccountDemo.java">Download</button></span></div><pre class="code"><code><span class="kd">class</span> <span class="nc">Account</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">accountNo</span><span class="p">;</span>
+<span class="w">    </span><span class="n">String</span><span class="w"> </span><span class="n">holderName</span><span class="p">;</span>
+<span class="w">    </span><span class="kt">double</span><span class="w"> </span><span class="n">balance</span><span class="p">;</span>
+
+<span class="w">    </span><span class="kt">void</span><span class="w"> </span><span class="nf">addInterest</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="kt">double</span><span class="w"> </span><span class="n">interest</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">balance</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mi">4</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mi">100</span><span class="p">;</span>
+<span class="w">        </span><span class="n">balance</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">balance</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">interest</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="kt">void</span><span class="w"> </span><span class="nf">showBalance</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="n">accountNo</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="s">" "</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">holderName</span>
+<span class="w">                </span><span class="o">+</span><span class="w"> </span><span class="s">" Rs. "</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">balance</span><span class="p">);</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+
+<span class="kd">public</span><span class="w"> </span><span class="kd">class</span> <span class="nc">AccountDemo</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">public</span><span class="w"> </span><span class="kd">static</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">main</span><span class="p">(</span><span class="n">String</span><span class="o">[]</span><span class="w"> </span><span class="n">args</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">Account</span><span class="w"> </span><span class="n">a1</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">Account</span><span class="p">();</span>
+<span class="w">        </span><span class="n">Account</span><span class="w"> </span><span class="n">a2</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">Account</span><span class="p">();</span>
+
+<span class="w">        </span><span class="n">a1</span><span class="p">.</span><span class="na">accountNo</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">5001</span><span class="p">;</span>
+<span class="w">        </span><span class="n">a1</span><span class="p">.</span><span class="na">holderName</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"Simran"</span><span class="p">;</span>
+<span class="w">        </span><span class="n">a1</span><span class="p">.</span><span class="na">balance</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">20000</span><span class="p">;</span>
+
+<span class="w">        </span><span class="n">a2</span><span class="p">.</span><span class="na">accountNo</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">5002</span><span class="p">;</span>
+<span class="w">        </span><span class="n">a2</span><span class="p">.</span><span class="na">holderName</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"Gurpreet"</span><span class="p">;</span>
+<span class="w">        </span><span class="n">a2</span><span class="p">.</span><span class="na">balance</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">20000</span><span class="p">;</span>
+
+<span class="w">        </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="s">"Balance before interest:"</span><span class="p">);</span>
+<span class="w">        </span><span class="n">a1</span><span class="p">.</span><span class="na">showBalance</span><span class="p">();</span>
+<span class="w">        </span><span class="n">a2</span><span class="p">.</span><span class="na">showBalance</span><span class="p">();</span>
+
+<span class="w">        </span><span class="n">a1</span><span class="p">.</span><span class="na">addInterest</span><span class="p">();</span>
+
+<span class="w">        </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="s">"Balance after interest on 5001:"</span><span class="p">);</span>
+<span class="w">        </span><span class="n">a1</span><span class="p">.</span><span class="na">showBalance</span><span class="p">();</span>
+<span class="w">        </span><span class="n">a2</span><span class="p">.</span><span class="na">showBalance</span><span class="p">();</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre><textarea class="raw" hidden readonly>class Account {
+    int accountNo;
+    String holderName;
+    double balance;
+
+    void addInterest() {
+        double interest = balance * 4 / 100;
+        balance = balance + interest;
+    }
+
+    void showBalance() {
+        System.out.println(accountNo + &quot; &quot; + holderName
+                + &quot; Rs. &quot; + balance);
+    }
+}
+
+public class AccountDemo {
+    public static void main(String[] args) {
+        Account a1 = new Account();
+        Account a2 = new Account();
+
+        a1.accountNo = 5001;
+        a1.holderName = &quot;Simran&quot;;
+        a1.balance = 20000;
+
+        a2.accountNo = 5002;
+        a2.holderName = &quot;Gurpreet&quot;;
+        a2.balance = 20000;
+
+        System.out.println(&quot;Balance before interest:&quot;);
+        a1.showBalance();
+        a2.showBalance();
+
+        a1.addInterest();
+
+        System.out.println(&quot;Balance after interest on 5001:&quot;);
+        a1.showBalance();
+        a2.showBalance();
+    }
+}
+</textarea></div></div></section>
+<section class="card"><h2>Output</h2><p class="muted small">Actual output of the program, compiled and run with a real JDK while this website was being prepared.</p><div class="outbox"><pre class="out">Balance before interest:
+5001 Simran Rs. 20000.0
+5002 Gurpreet Rs. 20000.0
+Balance after interest on 5001:
+5001 Simran Rs. 20800.0
+5002 Gurpreet Rs. 20000.0
+</pre></div><p class="muted small">This output matches the output printed in the book.</p></section>
+<section class="card"><h2>How the program works</h2><p>Both objects are given the balance 20000, so the two lines printed under the first heading show Rs. 20000.0 for the accounts 5001 and 5002. The statement a1.addInterest(); calls the method addInterest() on the object a1 only. Inside the method, the name balance therefore means the balance of a1. The interest is 20000 × 4 / 100 = 800.0, and the balance of a1 becomes 20800.0, which is printed in the fifth line.</p>
+<p>The last line still shows Rs. 20000.0 for the account 5002. The object a2 has its own copy of balance, and the method addInterest() was not called on it.</p>
+<p>The important points about the objects of a class are given below:</p>
+<p>The keyword new creates an object while the program runs.</p>
+<p>Every object has its own copy of the instance variables, so different objects of a class can hold different values.</p>
+<p>All the objects of a class use the same methods, which are written only once in the class.</p>
+<p>The members of an object are accessed through its reference variable with the dot operator.</p>
+<p>A method called on an object works on the data members of that object only.</p>
+<p>A class and an object are thus closely related, but they are not the same thing. The differences between them are given in Table 3.4.</p></section>
+<section class="card runner" data-runner='{&quot;id&quot;: &quot;p3-2&quot;, &quot;main&quot;: &quot;AccountDemo&quot;, &quot;files&quot;: {&quot;AccountDemo.java&quot;: &quot;class Account {\n    int accountNo;\n    String holderName;\n    double balance;\n\n    void addInterest() {\n        double interest = balance * 4 / 100;\n        balance = balance + interest;\n    }\n\n    void showBalance() {\n        System.out.println(accountNo + \&quot; \&quot; + holderName\n                + \&quot; Rs. \&quot; + balance);\n    }\n}\n\npublic class AccountDemo {\n    public static void main(String[] args) {\n        Account a1 = new Account();\n        Account a2 = new Account();\n\n        a1.accountNo = 5001;\n        a1.holderName = \&quot;Simran\&quot;;\n        a1.balance = 20000;\n\n        a2.accountNo = 5002;\n        a2.holderName = \&quot;Gurpreet\&quot;;\n        a2.balance = 20000;\n\n        System.out.println(\&quot;Balance before interest:\&quot;);\n        a1.showBalance();\n        a2.showBalance();\n\n        a1.addInterest();\n\n        System.out.println(\&quot;Balance after interest on 5001:\&quot;);\n        a1.showBalance();\n        a2.showBalance();\n    }\n}\n&quot;}, &quot;args&quot;: [], &quot;stdin&quot;: &quot;&quot;, &quot;inputs&quot;: {}, &quot;outputs&quot;: []}'>
+<h2 id="run">Run it yourself</h2>
+<p class="muted small">The program is compiled and run by a real Java compiler (javac) and Java virtual machine inside your browser. You can edit the code before running it. The first run takes a few seconds while Java loads.</p>
+<div class="editor"></div>
+<details class="opts">
+<summary>Program input</summary>
+<label class="lbl">Command-line arguments</label>
+<input class="io" data-args type="text" value="" placeholder="for example: Simran BCA" spellcheck="false">
+<label class="lbl">Keyboard input (System.in)</label>
+<p class="muted small">Leave empty if the program does not read from the keyboard.</p>
+<textarea class="io" data-stdin rows="2" spellcheck="false"></textarea>
+
+</details>
+<div class="run-bar">
+<button type="button" class="btn primary" data-run>Run Program</button>
+<button type="button" class="btn" data-reset>Reset code</button>
+<span class="status" role="status" aria-live="polite"></span>
+</div>
+<div class="term-wrap" hidden><div class="out-title">Output</div><pre class="term"></pre><div class="files-out"></div></div>
+</section>
+<section class="card"><h2>Compile and run on your computer</h2><p>Save the file(s) in one folder with exactly the names shown above, open a terminal in that folder and type:</p><pre class="plain">javac AccountDemo.java
+java AccountDemo</pre><p class="muted small">See <a href="setup.html">Setup</a> to install the JDK and Visual Studio Code.</p></section>
+<nav class="pn" aria-label="Previous and next"><a class="prev" href="p3-1.html"><span>← Previous</span>Program 3.1: Creating Two Objects of the Student Class</a><a class="next" href="e3-1.html"><span>Next →</span>Exercise E3.1: Write a program in Java to create two objects of a class and display their data.</a></nav>
+</main>
+<footer class="foot"><div class="wrap">
+<p>Appendix to <em>Fundamentals of Java Programming</em> by Dr. Puneet Kumar.</p>
+<p class="small">Programs run in your own browser. Nothing you type is sent to any server.</p>
+</div></footer>
+<script src="assets/site.js"></script><script src="assets/runner.js"></script>
+</body>
+</html>

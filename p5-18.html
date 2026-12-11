@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Program 5.18: Creating and Using String Objects · Java Practicals</title>
+<meta name="description" content="Four strings are created here, one with a literal and three with the constructors of the String class.">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap top-in">
+    <a class="brand" href="index.html"><span class="logo" aria-hidden="true">J</span><span>Java Practicals</span></a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav id="nav" class="nav"><a href="index.html">Home</a><a href="setup.html">Setup</a><a href="chapters.html" aria-current=page>Programs</a><a href="labs.html">Lab Practicals</a><a href="compiler.html">Compiler</a><a href="downloads.html">Downloads</a></nav>
+    <form class="search" role="search" action="search.html">
+      <input type="search" name="q" placeholder="Search programs…" aria-label="Search programs" autocomplete="off">
+      <div class="search-pop" hidden></div>
+    </form>
+  </div>
+</header>
+<main id="main" class="wrap">
+<p class="crumbs"><a href="chapters.html">Chapter Programs</a> › <a href="ch05.html">Chapter 5</a></p>
+<p class="kicker">Chapter 5 · Classes</p>
+<h1><span class="num">Program 5.18</span> Creating and Using String Objects</h1>
+<p class="chips"><span class="chip book">From the book</span> <span class="chip ok">Runs in browser</span></p>
+<section class="card"><h2>Aim</h2><p>Four strings are created here, one with a literal and three with the constructors of the String class.</p><p class="muted small">Book section: 5.9  Using the String Class</p></section>
+<section class="card"><h2>Program</h2><div class="codebox"><div class="pane" data-pane="0"><div class="code-head"><span class="fname">StringObjects.java</span><span class="btns"><button type="button" class="btn sm" data-copy>Copy</button><button type="button" class="btn sm" data-download="StringObjects.java">Download</button></span></div><pre class="code"><code><span class="kd">public</span><span class="w"> </span><span class="kd">class</span> <span class="nc">StringObjects</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">public</span><span class="w"> </span><span class="kd">static</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">main</span><span class="p">(</span><span class="n">String</span><span class="o">[]</span><span class="w"> </span><span class="n">args</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="kt">char</span><span class="o">[]</span><span class="w"> </span><span class="n">letters</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="sc">'J'</span><span class="p">,</span><span class="w"> </span><span class="sc">'a'</span><span class="p">,</span><span class="w"> </span><span class="sc">'v'</span><span class="p">,</span><span class="w"> </span><span class="sc">'a'</span><span class="p">};</span>
+
+<span class="w">        </span><span class="n">String</span><span class="w"> </span><span class="n">s1</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"Amritsar"</span><span class="p">;</span>
+<span class="w">        </span><span class="n">String</span><span class="w"> </span><span class="n">s2</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">String</span><span class="p">();</span>
+<span class="w">        </span><span class="n">String</span><span class="w"> </span><span class="n">s3</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">String</span><span class="p">(</span><span class="s">"Punjab"</span><span class="p">);</span>
+<span class="w">        </span><span class="n">String</span><span class="w"> </span><span class="n">s4</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">String</span><span class="p">(</span><span class="n">letters</span><span class="p">);</span>
+
+<span class="w">        </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="s">"s1 : "</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">s1</span><span class="p">);</span>
+<span class="w">        </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="s">"s3 : "</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">s3</span><span class="p">);</span>
+<span class="w">        </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="s">"s4 : "</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">s4</span><span class="p">);</span>
+<span class="w">        </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="s">"Length of s1   : "</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">s1</span><span class="p">.</span><span class="na">length</span><span class="p">());</span>
+<span class="w">        </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="s">"Length of s2   : "</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">s2</span><span class="p">.</span><span class="na">length</span><span class="p">());</span>
+<span class="w">        </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="s">"s1 in capitals : "</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">s1</span><span class="p">.</span><span class="na">toUpperCase</span><span class="p">());</span>
+<span class="w">        </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="s">"s1 is still    : "</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">s1</span><span class="p">);</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre><textarea class="raw" hidden readonly>public class StringObjects {
+    public static void main(String[] args) {
+        char[] letters = {&#x27;J&#x27;, &#x27;a&#x27;, &#x27;v&#x27;, &#x27;a&#x27;};
+
+        String s1 = &quot;Amritsar&quot;;
+        String s2 = new String();
+        String s3 = new String(&quot;Punjab&quot;);
+        String s4 = new String(letters);
+
+        System.out.println(&quot;s1 : &quot; + s1);
+        System.out.println(&quot;s3 : &quot; + s3);
+        System.out.println(&quot;s4 : &quot; + s4);
+        System.out.println(&quot;Length of s1   : &quot; + s1.length());
+        System.out.println(&quot;Length of s2   : &quot; + s2.length());
+        System.out.println(&quot;s1 in capitals : &quot; + s1.toUpperCase());
+        System.out.println(&quot;s1 is still    : &quot; + s1);
+    }
+}
+</textarea></div></div></section>
+<section class="card"><h2>Output</h2><p class="muted small">Actual output of the program, compiled and run with a real JDK while this website was being prepared.</p><div class="outbox"><pre class="out">s1 : Amritsar
+s3 : Punjab
+s4 : Java
+Length of s1   : 8
+Length of s2   : 0
+s1 in capitals : AMRITSAR
+s1 is still    : Amritsar
+</pre></div><p class="muted small">This output matches the output printed in the book.</p></section>
+<section class="card"><h2>How the program works</h2><p>The literal &quot;Amritsar&quot; has eight characters, so s1.length() returns 8. The string s2 is created with the constructor String(), so it has no characters, and s2.length() returns 0. The constructor String(String) gives s3 the characters of the literal &quot;Punjab&quot;, and the constructor String(char[]) forms s4 from the four characters of the array letters. The call s1.toUpperCase() returns the new string AMRITSAR. The last line shows that s1 itself still holds Amritsar, because a String object is immutable.</p>
+<p>The methods of the String class that are used most often compare two strings, join strings and work on a part of a string.</p></section>
+<section class="card runner" data-runner='{&quot;id&quot;: &quot;p5-18&quot;, &quot;main&quot;: &quot;StringObjects&quot;, &quot;files&quot;: {&quot;StringObjects.java&quot;: &quot;public class StringObjects {\n    public static void main(String[] args) {\n        char[] letters = {&#x27;J&#x27;, &#x27;a&#x27;, &#x27;v&#x27;, &#x27;a&#x27;};\n\n        String s1 = \&quot;Amritsar\&quot;;\n        String s2 = new String();\n        String s3 = new String(\&quot;Punjab\&quot;);\n        String s4 = new String(letters);\n\n        System.out.println(\&quot;s1 : \&quot; + s1);\n        System.out.println(\&quot;s3 : \&quot; + s3);\n        System.out.println(\&quot;s4 : \&quot; + s4);\n        System.out.println(\&quot;Length of s1   : \&quot; + s1.length());\n        System.out.println(\&quot;Length of s2   : \&quot; + s2.length());\n        System.out.println(\&quot;s1 in capitals : \&quot; + s1.toUpperCase());\n        System.out.println(\&quot;s1 is still    : \&quot; + s1);\n    }\n}\n&quot;}, &quot;args&quot;: [], &quot;stdin&quot;: &quot;&quot;, &quot;inputs&quot;: {}, &quot;outputs&quot;: []}'>
+<h2 id="run">Run it yourself</h2>
+<p class="muted small">The program is compiled and run by a real Java compiler (javac) and Java virtual machine inside your browser. You can edit the code before running it. The first run takes a few seconds while Java loads.</p>
+<div class="editor"></div>
+<details class="opts">
+<summary>Program input</summary>
+<label class="lbl">Command-line arguments</label>
+<input class="io" data-args type="text" value="" placeholder="for example: Simran BCA" spellcheck="false">
+<label class="lbl">Keyboard input (System.in)</label>
+<p class="muted small">Leave empty if the program does not read from the keyboard.</p>
+<textarea class="io" data-stdin rows="2" spellcheck="false"></textarea>
+
+</details>
+<div class="run-bar">
+<button type="button" class="btn primary" data-run>Run Program</button>
+<button type="button" class="btn" data-reset>Reset code</button>
+<span class="status" role="status" aria-live="polite"></span>
+</div>
+<div class="term-wrap" hidden><div class="out-title">Output</div><pre class="term"></pre><div class="files-out"></div></div>
+</section>
+<section class="card"><h2>Compile and run on your computer</h2><p>Save the file(s) in one folder with exactly the names shown above, open a terminal in that folder and type:</p><pre class="plain">javac StringObjects.java
+java StringObjects</pre><p class="muted small">See <a href="setup.html">Setup</a> to install the JDK and Visual Studio Code.</p></section>
+<nav class="pn" aria-label="Previous and next"><a class="prev" href="p5-17.html"><span>← Previous</span>Program 5.17: Anonymous Inner Class</a><a class="next" href="p5-19.html"><span>Next →</span>Program 5.19: Comparing Strings</a></nav>
+</main>
+<footer class="foot"><div class="wrap">
+<p>Appendix to <em>Fundamentals of Java Programming</em> by Dr. Puneet Kumar.</p>
+<p class="small">Programs run in your own browser. Nothing you type is sent to any server.</p>
+</div></footer>
+<script src="assets/site.js"></script><script src="assets/runner.js"></script>
+</body>
+</html>

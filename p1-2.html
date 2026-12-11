@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Program 1.2: Displaying the Details of a Student · Java Practicals</title>
+<meta name="description" content="Four lines giving the details of a student are displayed by this program.">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap top-in">
+    <a class="brand" href="index.html"><span class="logo" aria-hidden="true">J</span><span>Java Practicals</span></a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav id="nav" class="nav"><a href="index.html">Home</a><a href="setup.html">Setup</a><a href="chapters.html" aria-current=page>Programs</a><a href="labs.html">Lab Practicals</a><a href="compiler.html">Compiler</a><a href="downloads.html">Downloads</a></nav>
+    <form class="search" role="search" action="search.html">
+      <input type="search" name="q" placeholder="Search programs…" aria-label="Search programs" autocomplete="off">
+      <div class="search-pop" hidden></div>
+    </form>
+  </div>
+</header>
+<main id="main" class="wrap">
+<p class="crumbs"><a href="chapters.html">Chapter Programs</a> › <a href="ch01.html">Chapter 1</a></p>
+<p class="kicker">Chapter 1 · Introduction to Java</p>
+<h1><span class="num">Program 1.2</span> Displaying the Details of a Student</h1>
+<p class="chips"><span class="chip book">From the book</span> <span class="chip ok">Runs in browser</span></p>
+<section class="card"><h2>Aim</h2><p>Four lines giving the details of a student are displayed by this program.</p><p class="muted small">Book section: 1.8  Structure of a Java Program</p></section>
+<section class="card"><h2>Program</h2><div class="codebox"><div class="pane" data-pane="0"><div class="code-head"><span class="fname">StudentInfo.java</span><span class="btns"><button type="button" class="btn sm" data-copy>Copy</button><button type="button" class="btn sm" data-download="StudentInfo.java">Download</button></span></div><pre class="code"><code><span class="cm">/*</span>
+<span class="cm"> * Program : StudentInfo.java</span>
+<span class="cm"> * Purpose : Displays the details of a student.</span>
+<span class="cm"> */</span>
+<span class="kd">public</span><span class="w"> </span><span class="kd">class</span> <span class="nc">StudentInfo</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">public</span><span class="w"> </span><span class="kd">static</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">main</span><span class="p">(</span><span class="n">String</span><span class="o">[]</span><span class="w"> </span><span class="n">args</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="s">"Name     : Harpreet Kaur"</span><span class="p">);</span>
+<span class="w">        </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="s">"Course   : BCA"</span><span class="p">);</span>
+<span class="w">        </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">print</span><span class="p">(</span><span class="s">"Semester : "</span><span class="p">);</span>
+<span class="w">        </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="mi">6</span><span class="p">);</span>
+<span class="w">        </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="s">"Total    : "</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="p">(</span><span class="mi">78</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">85</span><span class="p">));</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre><textarea class="raw" hidden readonly>/*
+ * Program : StudentInfo.java
+ * Purpose : Displays the details of a student.
+ */
+public class StudentInfo {
+    public static void main(String[] args) {
+        System.out.println(&quot;Name     : Harpreet Kaur&quot;);
+        System.out.println(&quot;Course   : BCA&quot;);
+        System.out.print(&quot;Semester : &quot;);
+        System.out.println(6);
+        System.out.println(&quot;Total    : &quot; + (78 + 85));
+    }
+}
+</textarea></div></div></section>
+<section class="card"><h2>Output</h2><p class="muted small">Actual output of the program, compiled and run with a real JDK while this website was being prepared.</p><div class="outbox"><pre class="out">Name     : Harpreet Kaur
+Course   : BCA
+Semester : 6
+Total    : 163
+</pre></div><p class="muted small">This output matches the output printed in the book.</p></section>
+<section class="card"><h2>How the program works</h2><p>The first four lines form the documentation section. They are a comment, so the compiler ignores them and they produce no output. The statements of main() are executed one after another from top to bottom, and the first two println() statements display the name and the course on separate lines.</p>
+<p>The print() method displays Semester :  and leaves the cursor on the same line, so the value 6 displayed by the following println() statement appears beside it. In the last statement, the expression 78 + 85 within the parentheses is calculated first and gives 163. The + operator placed after the text then joins this number to the text, and the line Total    : 163 is displayed.</p>
+<p>The following rules are observed while saving a Java program in a source file:</p>
+<p>The source file must have the extension .java.</p>
+<p>If the file contains a public class, the name of the file must be exactly the same as the name of that class. A file that contains public class Hello is saved as Hello.java.</p>
+<p>A source file can contain only one public class. Any other class in the same file is written without the word public.</p>
+<p>Java is case sensitive, so Hello, hello and HELLO are three different names. The file name must match the class name in its capital and small letters as well.</p>
+<p>If no class of the file is declared public, the file may be given any valid name with the extension .java. By convention, it is still named after the class that contains main().</p>
+<p>On compilation, one .class file is created for each class of the source file. Each .class file takes the name of its class and not the name of the source file.</p>
+<p>A source file saved according to these rules gives its output after two operations, compilation and execution.</p></section>
+<section class="card runner" data-runner='{&quot;id&quot;: &quot;p1-2&quot;, &quot;main&quot;: &quot;StudentInfo&quot;, &quot;files&quot;: {&quot;StudentInfo.java&quot;: &quot;/*\n * Program : StudentInfo.java\n * Purpose : Displays the details of a student.\n */\npublic class StudentInfo {\n    public static void main(String[] args) {\n        System.out.println(\&quot;Name     : Harpreet Kaur\&quot;);\n        System.out.println(\&quot;Course   : BCA\&quot;);\n        System.out.print(\&quot;Semester : \&quot;);\n        System.out.println(6);\n        System.out.println(\&quot;Total    : \&quot; + (78 + 85));\n    }\n}\n&quot;}, &quot;args&quot;: [], &quot;stdin&quot;: &quot;&quot;, &quot;inputs&quot;: {}, &quot;outputs&quot;: []}'>
+<h2 id="run">Run it yourself</h2>
+<p class="muted small">The program is compiled and run by a real Java compiler (javac) and Java virtual machine inside your browser. You can edit the code before running it. The first run takes a few seconds while Java loads.</p>
+<div class="editor"></div>
+<details class="opts">
+<summary>Program input</summary>
+<label class="lbl">Command-line arguments</label>
+<input class="io" data-args type="text" value="" placeholder="for example: Simran BCA" spellcheck="false">
+<label class="lbl">Keyboard input (System.in)</label>
+<p class="muted small">Leave empty if the program does not read from the keyboard.</p>
+<textarea class="io" data-stdin rows="2" spellcheck="false"></textarea>
+
+</details>
+<div class="run-bar">
+<button type="button" class="btn primary" data-run>Run Program</button>
+<button type="button" class="btn" data-reset>Reset code</button>
+<span class="status" role="status" aria-live="polite"></span>
+</div>
+<div class="term-wrap" hidden><div class="out-title">Output</div><pre class="term"></pre><div class="files-out"></div></div>
+</section>
+<section class="card"><h2>Compile and run on your computer</h2><p>Save the file(s) in one folder with exactly the names shown above, open a terminal in that folder and type:</p><pre class="plain">javac StudentInfo.java
+java StudentInfo</pre><p class="muted small">See <a href="setup.html">Setup</a> to install the JDK and Visual Studio Code.</p></section>
+<nav class="pn" aria-label="Previous and next"><a class="prev" href="p1-1.html"><span>← Previous</span>Program 1.1: Displaying a Welcome Message</a><a class="next" href="e1-1.html"><span>Next →</span>Exercise E1.1: Explain the general structure of a Java program. Write a program in Java to display a message and explain each of its parts.</a></nav>
+</main>
+<footer class="foot"><div class="wrap">
+<p>Appendix to <em>Fundamentals of Java Programming</em> by Dr. Puneet Kumar.</p>
+<p class="small">Programs run in your own browser. Nothing you type is sent to any server.</p>
+</div></footer>
+<script src="assets/site.js"></script><script src="assets/runner.js"></script>
+</body>
+</html>

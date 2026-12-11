@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Program 5.7: Methods That Take Parameters · Java Practicals</title>
+<meta name="description" content="Two methods with parameters are used here: one stores the values of a student and the other tests the marks against the pass marks.">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap top-in">
+    <a class="brand" href="index.html"><span class="logo" aria-hidden="true">J</span><span>Java Practicals</span></a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav id="nav" class="nav"><a href="index.html">Home</a><a href="setup.html">Setup</a><a href="chapters.html" aria-current=page>Programs</a><a href="labs.html">Lab Practicals</a><a href="compiler.html">Compiler</a><a href="downloads.html">Downloads</a></nav>
+    <form class="search" role="search" action="search.html">
+      <input type="search" name="q" placeholder="Search programs…" aria-label="Search programs" autocomplete="off">
+      <div class="search-pop" hidden></div>
+    </form>
+  </div>
+</header>
+<main id="main" class="wrap">
+<p class="crumbs"><a href="chapters.html">Chapter Programs</a> › <a href="ch05.html">Chapter 5</a></p>
+<p class="kicker">Chapter 5 · Classes</p>
+<h1><span class="num">Program 5.7</span> Methods That Take Parameters</h1>
+<p class="chips"><span class="chip book">From the book</span> <span class="chip ok">Runs in browser</span></p>
+<section class="card"><h2>Aim</h2><p>Two methods with parameters are used here: one stores the values of a student and the other tests the marks against the pass marks.</p><p class="muted small">Book section: 5.4.3 Adding a Method That Takes Parameters</p></section>
+<section class="card"><h2>Program</h2><div class="codebox"><div class="pane" data-pane="0"><div class="code-head"><span class="fname">ParameterDemo.java</span><span class="btns"><button type="button" class="btn sm" data-copy>Copy</button><button type="button" class="btn sm" data-download="ParameterDemo.java">Download</button></span></div><pre class="code"><code><span class="kd">class</span> <span class="nc">Student</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">rollNo</span><span class="p">;</span>
+<span class="w">    </span><span class="n">String</span><span class="w"> </span><span class="n">name</span><span class="p">;</span>
+<span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">marks</span><span class="p">;</span>
+
+<span class="w">    </span><span class="kt">void</span><span class="w"> </span><span class="nf">setData</span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">r</span><span class="p">,</span><span class="w"> </span><span class="n">String</span><span class="w"> </span><span class="n">n</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">m</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">rollNo</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">r</span><span class="p">;</span>
+<span class="w">        </span><span class="n">name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">n</span><span class="p">;</span>
+<span class="w">        </span><span class="n">marks</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">m</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="kt">boolean</span><span class="w"> </span><span class="nf">hasPassed</span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">passMarks</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">marks</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="n">passMarks</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="kt">void</span><span class="w"> </span><span class="nf">display</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="n">rollNo</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="s">"  "</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">name</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="s">"  "</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">marks</span><span class="p">);</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+
+<span class="kd">public</span><span class="w"> </span><span class="kd">class</span> <span class="nc">ParameterDemo</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">public</span><span class="w"> </span><span class="kd">static</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">main</span><span class="p">(</span><span class="n">String</span><span class="o">[]</span><span class="w"> </span><span class="n">args</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">Student</span><span class="w"> </span><span class="n">s1</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">Student</span><span class="p">();</span>
+<span class="w">        </span><span class="n">Student</span><span class="w"> </span><span class="n">s2</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">Student</span><span class="p">();</span>
+<span class="w">        </span><span class="kt">int</span><span class="w"> </span><span class="n">minimum</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">200</span><span class="p">;</span>
+
+<span class="w">        </span><span class="n">s1</span><span class="p">.</span><span class="na">setData</span><span class="p">(</span><span class="mi">101</span><span class="p">,</span><span class="w"> </span><span class="s">"Harpreet"</span><span class="p">,</span><span class="w"> </span><span class="mi">392</span><span class="p">);</span>
+<span class="w">        </span><span class="n">s2</span><span class="p">.</span><span class="na">setData</span><span class="p">(</span><span class="mi">102</span><span class="p">,</span><span class="w"> </span><span class="s">"Simran"</span><span class="p">,</span><span class="w"> </span><span class="mi">180</span><span class="p">);</span>
+
+<span class="w">        </span><span class="n">s1</span><span class="p">.</span><span class="na">display</span><span class="p">();</span>
+<span class="w">        </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="s">"Passed : "</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">s1</span><span class="p">.</span><span class="na">hasPassed</span><span class="p">(</span><span class="n">minimum</span><span class="p">));</span>
+<span class="w">        </span><span class="n">s2</span><span class="p">.</span><span class="na">display</span><span class="p">();</span>
+<span class="w">        </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="s">"Passed : "</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">s2</span><span class="p">.</span><span class="na">hasPassed</span><span class="p">(</span><span class="n">minimum</span><span class="p">));</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre><textarea class="raw" hidden readonly>class Student {
+    int rollNo;
+    String name;
+    int marks;
+
+    void setData(int r, String n, int m) {
+        rollNo = r;
+        name = n;
+        marks = m;
+    }
+
+    boolean hasPassed(int passMarks) {
+        return marks &gt;= passMarks;
+    }
+
+    void display() {
+        System.out.println(rollNo + &quot;  &quot; + name + &quot;  &quot; + marks);
+    }
+}
+
+public class ParameterDemo {
+    public static void main(String[] args) {
+        Student s1 = new Student();
+        Student s2 = new Student();
+        int minimum = 200;
+
+        s1.setData(101, &quot;Harpreet&quot;, 392);
+        s2.setData(102, &quot;Simran&quot;, 180);
+
+        s1.display();
+        System.out.println(&quot;Passed : &quot; + s1.hasPassed(minimum));
+        s2.display();
+        System.out.println(&quot;Passed : &quot; + s2.hasPassed(minimum));
+    }
+}
+</textarea></div></div></section>
+<section class="card"><h2>Output</h2><p class="muted small">Actual output of the program, compiled and run with a real JDK while this website was being prepared.</p><div class="outbox"><pre class="out">101  Harpreet  392
+Passed : true
+102  Simran  180
+Passed : false
+</pre></div><p class="muted small">This output matches the output printed in the book.</p></section>
+<section class="card"><h2>How the program works</h2><p>Each call of setData() copies its three arguments into the parameters r, n and m, and the body of the method stores them in the instance variables of s1 and of s2. The call s1.hasPassed(minimum) copies the value 200 of the variable minimum into the parameter passMarks. The condition 392 &gt;= 200 is true, so the method returns true, which is displayed in the second line. For s2, the condition 180 &gt;= 200 is false, and the last line shows false.</p>
+<p>The terms parameter and argument are often used for each other, although they are different. The differences between them are given in Table 5.2.</p></section>
+<section class="card runner" data-runner='{&quot;id&quot;: &quot;p5-7&quot;, &quot;main&quot;: &quot;ParameterDemo&quot;, &quot;files&quot;: {&quot;ParameterDemo.java&quot;: &quot;class Student {\n    int rollNo;\n    String name;\n    int marks;\n\n    void setData(int r, String n, int m) {\n        rollNo = r;\n        name = n;\n        marks = m;\n    }\n\n    boolean hasPassed(int passMarks) {\n        return marks &gt;= passMarks;\n    }\n\n    void display() {\n        System.out.println(rollNo + \&quot;  \&quot; + name + \&quot;  \&quot; + marks);\n    }\n}\n\npublic class ParameterDemo {\n    public static void main(String[] args) {\n        Student s1 = new Student();\n        Student s2 = new Student();\n        int minimum = 200;\n\n        s1.setData(101, \&quot;Harpreet\&quot;, 392);\n        s2.setData(102, \&quot;Simran\&quot;, 180);\n\n        s1.display();\n        System.out.println(\&quot;Passed : \&quot; + s1.hasPassed(minimum));\n        s2.display();\n        System.out.println(\&quot;Passed : \&quot; + s2.hasPassed(minimum));\n    }\n}\n&quot;}, &quot;args&quot;: [], &quot;stdin&quot;: &quot;&quot;, &quot;inputs&quot;: {}, &quot;outputs&quot;: []}'>
+<h2 id="run">Run it yourself</h2>
+<p class="muted small">The program is compiled and run by a real Java compiler (javac) and Java virtual machine inside your browser. You can edit the code before running it. The first run takes a few seconds while Java loads.</p>
+<div class="editor"></div>
+<details class="opts">
+<summary>Program input</summary>
+<label class="lbl">Command-line arguments</label>
+<input class="io" data-args type="text" value="" placeholder="for example: Simran BCA" spellcheck="false">
+<label class="lbl">Keyboard input (System.in)</label>
+<p class="muted small">Leave empty if the program does not read from the keyboard.</p>
+<textarea class="io" data-stdin rows="2" spellcheck="false"></textarea>
+
+</details>
+<div class="run-bar">
+<button type="button" class="btn primary" data-run>Run Program</button>
+<button type="button" class="btn" data-reset>Reset code</button>
+<span class="status" role="status" aria-live="polite"></span>
+</div>
+<div class="term-wrap" hidden><div class="out-title">Output</div><pre class="term"></pre><div class="files-out"></div></div>
+</section>
+<section class="card"><h2>Compile and run on your computer</h2><p>Save the file(s) in one folder with exactly the names shown above, open a terminal in that folder and type:</p><pre class="plain">javac ParameterDemo.java
+java ParameterDemo</pre><p class="muted small">See <a href="setup.html">Setup</a> to install the JDK and Visual Studio Code.</p></section>
+<nav class="pn" aria-label="Previous and next"><a class="prev" href="p5-6.html"><span>← Previous</span>Program 5.6: Returning a Value from a Method</a><a class="next" href="p5-8.html"><span>Next →</span>Program 5.8: Default Constructor</a></nav>
+</main>
+<footer class="foot"><div class="wrap">
+<p>Appendix to <em>Fundamentals of Java Programming</em> by Dr. Puneet Kumar.</p>
+<p class="small">Programs run in your own browser. Nothing you type is sent to any server.</p>
+</div></footer>
+<script src="assets/site.js"></script><script src="assets/runner.js"></script>
+</body>
+</html>

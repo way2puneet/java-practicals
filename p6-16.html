@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Program 6.16: Runtime Polymorphism through Dynamic Method Dispatch · Java Practicals</title>
+<meta name="description" content="The method interest() of the class Account is overridden in the classes SavingsAccount and FixedDeposit, and it is called through one superclass reference variable.">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap top-in">
+    <a class="brand" href="index.html"><span class="logo" aria-hidden="true">J</span><span>Java Practicals</span></a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav id="nav" class="nav"><a href="index.html">Home</a><a href="setup.html">Setup</a><a href="chapters.html" aria-current=page>Programs</a><a href="labs.html">Lab Practicals</a><a href="compiler.html">Compiler</a><a href="downloads.html">Downloads</a></nav>
+    <form class="search" role="search" action="search.html">
+      <input type="search" name="q" placeholder="Search programs…" aria-label="Search programs" autocomplete="off">
+      <div class="search-pop" hidden></div>
+    </form>
+  </div>
+</header>
+<main id="main" class="wrap">
+<p class="crumbs"><a href="chapters.html">Chapter Programs</a> › <a href="ch06.html">Chapter 6</a></p>
+<p class="kicker">Chapter 6 · Inheritance</p>
+<h1><span class="num">Program 6.16</span> Runtime Polymorphism through Dynamic Method Dispatch</h1>
+<p class="chips"><span class="chip book">From the book</span> <span class="chip ok">Runs in browser</span></p>
+<section class="card"><h2>Aim</h2><p>The method interest() of the class Account is overridden in the classes SavingsAccount and FixedDeposit, and it is called through one superclass reference variable.</p><p class="muted small">Book section: 6.11.2 Runtime Polymorphism</p></section>
+<section class="card"><h2>Program</h2><div class="codebox"><div class="pane" data-pane="0"><div class="code-head"><span class="fname">DispatchDemo.java</span><span class="btns"><button type="button" class="btn sm" data-copy>Copy</button><button type="button" class="btn sm" data-download="DispatchDemo.java">Download</button></span></div><pre class="code"><code><span class="kd">class</span> <span class="nc">Account</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kt">double</span><span class="w"> </span><span class="n">balance</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">10000</span><span class="p">;</span>
+
+<span class="w">    </span><span class="kt">double</span><span class="w"> </span><span class="nf">interest</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+
+<span class="kd">class</span> <span class="nc">SavingsAccount</span><span class="w"> </span><span class="kd">extends</span><span class="w"> </span><span class="n">Account</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nd">@Override</span>
+<span class="w">    </span><span class="kt">double</span><span class="w"> </span><span class="nf">interest</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">balance</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mi">4</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mi">100</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+
+<span class="kd">class</span> <span class="nc">FixedDeposit</span><span class="w"> </span><span class="kd">extends</span><span class="w"> </span><span class="n">Account</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nd">@Override</span>
+<span class="w">    </span><span class="kt">double</span><span class="w"> </span><span class="nf">interest</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">balance</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mi">7</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mi">100</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+
+<span class="kd">public</span><span class="w"> </span><span class="kd">class</span> <span class="nc">DispatchDemo</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">public</span><span class="w"> </span><span class="kd">static</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">main</span><span class="p">(</span><span class="n">String</span><span class="o">[]</span><span class="w"> </span><span class="n">args</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">Account</span><span class="w"> </span><span class="n">acc</span><span class="p">;</span>
+
+<span class="w">        </span><span class="n">acc</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">Account</span><span class="p">();</span>
+<span class="w">        </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="s">"Account        : "</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">acc</span><span class="p">.</span><span class="na">interest</span><span class="p">());</span>
+
+<span class="w">        </span><span class="n">acc</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">SavingsAccount</span><span class="p">();</span>
+<span class="w">        </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="s">"SavingsAccount : "</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">acc</span><span class="p">.</span><span class="na">interest</span><span class="p">());</span>
+
+<span class="w">        </span><span class="n">acc</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">FixedDeposit</span><span class="p">();</span>
+<span class="w">        </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="s">"FixedDeposit   : "</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">acc</span><span class="p">.</span><span class="na">interest</span><span class="p">());</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre><textarea class="raw" hidden readonly>class Account {
+    double balance = 10000;
+
+    double interest() {
+        return 0;
+    }
+}
+
+class SavingsAccount extends Account {
+    @Override
+    double interest() {
+        return balance * 4 / 100;
+    }
+}
+
+class FixedDeposit extends Account {
+    @Override
+    double interest() {
+        return balance * 7 / 100;
+    }
+}
+
+public class DispatchDemo {
+    public static void main(String[] args) {
+        Account acc;
+
+        acc = new Account();
+        System.out.println(&quot;Account        : &quot; + acc.interest());
+
+        acc = new SavingsAccount();
+        System.out.println(&quot;SavingsAccount : &quot; + acc.interest());
+
+        acc = new FixedDeposit();
+        System.out.println(&quot;FixedDeposit   : &quot; + acc.interest());
+    }
+}
+</textarea></div></div></section>
+<section class="card"><h2>Output</h2><p class="muted small">Actual output of the program, compiled and run with a real JDK while this website was being prepared.</p><div class="outbox"><pre class="out">Account        : 0.0
+SavingsAccount : 400.0
+FixedDeposit   : 700.0
+</pre></div><p class="muted small">This output matches the output printed in the book.</p></section>
+<section class="card"><h2>How the program works</h2><p>The same expression, acc.interest(), is written three times, but it gives three different results. At first acc refers to an object of Account, so the method of Account is executed, which returns 0.0. Next, acc refers to an object of SavingsAccount, so the overriding method of that class returns 10000 × 4 / 100 = 400.0. Finally, acc refers to an object of FixedDeposit, whose method returns 10000 × 7 / 100 = 700.0. In each case the method is selected according to the object and not according to the type of the variable acc, as shown in Fig. 6.12.</p></section>
+<section class="card runner" data-runner='{&quot;id&quot;: &quot;p6-16&quot;, &quot;main&quot;: &quot;DispatchDemo&quot;, &quot;files&quot;: {&quot;DispatchDemo.java&quot;: &quot;class Account {\n    double balance = 10000;\n\n    double interest() {\n        return 0;\n    }\n}\n\nclass SavingsAccount extends Account {\n    @Override\n    double interest() {\n        return balance * 4 / 100;\n    }\n}\n\nclass FixedDeposit extends Account {\n    @Override\n    double interest() {\n        return balance * 7 / 100;\n    }\n}\n\npublic class DispatchDemo {\n    public static void main(String[] args) {\n        Account acc;\n\n        acc = new Account();\n        System.out.println(\&quot;Account        : \&quot; + acc.interest());\n\n        acc = new SavingsAccount();\n        System.out.println(\&quot;SavingsAccount : \&quot; + acc.interest());\n\n        acc = new FixedDeposit();\n        System.out.println(\&quot;FixedDeposit   : \&quot; + acc.interest());\n    }\n}\n&quot;}, &quot;args&quot;: [], &quot;stdin&quot;: &quot;&quot;, &quot;inputs&quot;: {}, &quot;outputs&quot;: []}'>
+<h2 id="run">Run it yourself</h2>
+<p class="muted small">The program is compiled and run by a real Java compiler (javac) and Java virtual machine inside your browser. You can edit the code before running it. The first run takes a few seconds while Java loads.</p>
+<div class="editor"></div>
+<details class="opts">
+<summary>Program input</summary>
+<label class="lbl">Command-line arguments</label>
+<input class="io" data-args type="text" value="" placeholder="for example: Simran BCA" spellcheck="false">
+<label class="lbl">Keyboard input (System.in)</label>
+<p class="muted small">Leave empty if the program does not read from the keyboard.</p>
+<textarea class="io" data-stdin rows="2" spellcheck="false"></textarea>
+
+</details>
+<div class="run-bar">
+<button type="button" class="btn primary" data-run>Run Program</button>
+<button type="button" class="btn" data-reset>Reset code</button>
+<span class="status" role="status" aria-live="polite"></span>
+</div>
+<div class="term-wrap" hidden><div class="out-title">Output</div><pre class="term"></pre><div class="files-out"></div></div>
+</section>
+<section class="card"><h2>Compile and run on your computer</h2><p>Save the file(s) in one folder with exactly the names shown above, open a terminal in that folder and type:</p><pre class="plain">javac DispatchDemo.java
+java DispatchDemo</pre><p class="muted small">See <a href="setup.html">Setup</a> to install the JDK and Visual Studio Code.</p></section>
+<nav class="pn" aria-label="Previous and next"><a class="prev" href="p6-15.html"><span>← Previous</span>Program 6.15: Static Polymorphism through Method Overloading</a><a class="next" href="s6-E.html"><span>Next →</span>Snippet 6.E: A Superclass Variable Holding a Subclass Object</a></nav>
+</main>
+<footer class="foot"><div class="wrap">
+<p>Appendix to <em>Fundamentals of Java Programming</em> by Dr. Puneet Kumar.</p>
+<p class="small">Programs run in your own browser. Nothing you type is sent to any server.</p>
+</div></footer>
+<script src="assets/site.js"></script><script src="assets/runner.js"></script>
+</body>
+</html>

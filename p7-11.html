@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Program 7.11: Passing an Exception to the Caller with the throws Keyword · Java Practicals</title>
+<meta name="description" content="The exception thrown in the withdraw() method is passed through the payFee() method to the main() method with the throws keyword.">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap top-in">
+    <a class="brand" href="index.html"><span class="logo" aria-hidden="true">J</span><span>Java Practicals</span></a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav id="nav" class="nav"><a href="index.html">Home</a><a href="setup.html">Setup</a><a href="chapters.html" aria-current=page>Programs</a><a href="labs.html">Lab Practicals</a><a href="compiler.html">Compiler</a><a href="downloads.html">Downloads</a></nav>
+    <form class="search" role="search" action="search.html">
+      <input type="search" name="q" placeholder="Search programs…" aria-label="Search programs" autocomplete="off">
+      <div class="search-pop" hidden></div>
+    </form>
+  </div>
+</header>
+<main id="main" class="wrap">
+<p class="crumbs"><a href="chapters.html">Chapter Programs</a> › <a href="ch07.html">Chapter 7</a></p>
+<p class="kicker">Chapter 7 · Exception Handling</p>
+<h1><span class="num">Program 7.11</span> Passing an Exception to the Caller with the throws Keyword</h1>
+<p class="chips"><span class="chip book">From the book</span> <span class="chip ok">Runs in browser</span></p>
+<section class="card"><h2>Aim</h2><p>The exception thrown in the withdraw() method is passed through the payFee() method to the main() method with the throws keyword.</p><p class="muted small">Book section: 7.8.2 The throws Keyword</p></section>
+<section class="card"><h2>Program</h2><div class="codebox"><div class="pane" data-pane="0"><div class="code-head"><span class="fname">ThrowsDemo.java</span><span class="btns"><button type="button" class="btn sm" data-copy>Copy</button><button type="button" class="btn sm" data-download="ThrowsDemo.java">Download</button></span></div><pre class="code"><code><span class="kd">class</span> <span class="nc">InsufficientBalanceException</span><span class="w"> </span><span class="kd">extends</span><span class="w"> </span><span class="n">Exception</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">InsufficientBalanceException</span><span class="p">(</span><span class="n">String</span><span class="w"> </span><span class="n">message</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="kd">super</span><span class="p">(</span><span class="n">message</span><span class="p">);</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+
+<span class="kd">class</span> <span class="nc">Account</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">balance</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">5000</span><span class="p">;</span>
+
+<span class="w">    </span><span class="kt">void</span><span class="w"> </span><span class="nf">withdraw</span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">amount</span><span class="p">)</span><span class="w"> </span><span class="kd">throws</span><span class="w"> </span><span class="n">InsufficientBalanceException</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">amount</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">balance</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="k">throw</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">InsufficientBalanceException</span><span class="p">(</span>
+<span class="w">                </span><span class="s">"Balance is less than Rs. "</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">amount</span><span class="p">);</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">        </span><span class="n">balance</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">balance</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">amount</span><span class="p">;</span>
+<span class="w">        </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="s">"Withdrawn  : Rs. "</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">amount</span><span class="p">);</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="kt">void</span><span class="w"> </span><span class="nf">payFee</span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">fee</span><span class="p">)</span><span class="w"> </span><span class="kd">throws</span><span class="w"> </span><span class="n">InsufficientBalanceException</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="s">"Paying fee : Rs. "</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">fee</span><span class="p">);</span>
+<span class="w">        </span><span class="n">withdraw</span><span class="p">(</span><span class="n">fee</span><span class="p">);</span>
+<span class="w">        </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="s">"Fee paid"</span><span class="p">);</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+
+<span class="kd">public</span><span class="w"> </span><span class="kd">class</span> <span class="nc">ThrowsDemo</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">public</span><span class="w"> </span><span class="kd">static</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">main</span><span class="p">(</span><span class="n">String</span><span class="o">[]</span><span class="w"> </span><span class="n">args</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">Account</span><span class="w"> </span><span class="n">account</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">Account</span><span class="p">();</span>
+<span class="w">        </span><span class="k">try</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="n">account</span><span class="p">.</span><span class="na">payFee</span><span class="p">(</span><span class="mi">2000</span><span class="p">);</span>
+<span class="w">            </span><span class="n">account</span><span class="p">.</span><span class="na">payFee</span><span class="p">(</span><span class="mi">4500</span><span class="p">);</span>
+<span class="w">        </span><span class="p">}</span><span class="w"> </span><span class="k">catch</span><span class="w"> </span><span class="p">(</span><span class="n">InsufficientBalanceException</span><span class="w"> </span><span class="n">e</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="s">"Failed     : "</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">e</span><span class="p">.</span><span class="na">getMessage</span><span class="p">());</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">        </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="s">"Balance    : Rs. "</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">account</span><span class="p">.</span><span class="na">balance</span><span class="p">);</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre><textarea class="raw" hidden readonly>class InsufficientBalanceException extends Exception {
+    InsufficientBalanceException(String message) {
+        super(message);
+    }
+}
+
+class Account {
+    int balance = 5000;
+
+    void withdraw(int amount) throws InsufficientBalanceException {
+        if (amount &gt; balance) {
+            throw new InsufficientBalanceException(
+                &quot;Balance is less than Rs. &quot; + amount);
+        }
+        balance = balance - amount;
+        System.out.println(&quot;Withdrawn  : Rs. &quot; + amount);
+    }
+
+    void payFee(int fee) throws InsufficientBalanceException {
+        System.out.println(&quot;Paying fee : Rs. &quot; + fee);
+        withdraw(fee);
+        System.out.println(&quot;Fee paid&quot;);
+    }
+}
+
+public class ThrowsDemo {
+    public static void main(String[] args) {
+        Account account = new Account();
+        try {
+            account.payFee(2000);
+            account.payFee(4500);
+        } catch (InsufficientBalanceException e) {
+            System.out.println(&quot;Failed     : &quot; + e.getMessage());
+        }
+        System.out.println(&quot;Balance    : Rs. &quot; + account.balance);
+    }
+}
+</textarea></div></div></section>
+<section class="card"><h2>Output</h2><p class="muted small">Actual output of the program, compiled and run with a real JDK while this website was being prepared.</p><div class="outbox"><pre class="out">Paying fee : Rs. 2000
+Withdrawn  : Rs. 2000
+Fee paid
+Paying fee : Rs. 4500
+Failed     : Balance is less than Rs. 4500
+Balance    : Rs. 3000
+</pre></div><p class="muted small">This output matches the output printed in the book.</p></section>
+<section class="card"><h2>How the program works</h2><p>The main() method calls payFee(), and payFee() calls withdraw(). The first call, account.payFee(2000), asks for the amount 2000, which is not greater than the balance 5000, so no exception is thrown. The balance becomes 3000, and the first three lines of the output are displayed.</p>
+<p>In the second call, account.payFee(4500), the fourth line is displayed and withdraw(4500) is called. The amount 4500 is greater than the balance 3000, so withdraw() throws an InsufficientBalanceException. The method has no handler, and its throws clause passes the exception to payFee(). The method payFee() also has no handler, so its statement that displays Fee paid is skipped and its throws clause passes the exception to main(). The catch block of main() handles the exception and displays the fifth line. The balance was not reduced in the second call, so the last line displays 3000.</p>
+<p>The use of the throws keyword is governed by the following rules:</p>
+<p>Several exception classes can be declared in one throws clause, separated by commas.</p>
+<p>The throws clause is compulsory for every checked exception that the method can throw and does not handle. For unchecked exceptions it is optional.</p>
+<p>The throws clause does not throw an exception. It only declares that an exception may be thrown.</p>
+<p>A method that calls a method with a throws clause must either handle the declared checked exceptions or declare them in its own header.</p>
+<p>The name of a superclass in the throws clause covers all its subclasses. A method declared with throws IOException may therefore throw a FileNotFoundException.</p>
+<p>A constructor can also have a throws clause.</p>
+<p>If the main() method itself declares an exception with throws and the exception is thrown, the default exception handler receives it and the program ends abnormally.</p></section>
+<section class="card runner" data-runner='{&quot;id&quot;: &quot;p7-11&quot;, &quot;main&quot;: &quot;ThrowsDemo&quot;, &quot;files&quot;: {&quot;ThrowsDemo.java&quot;: &quot;class InsufficientBalanceException extends Exception {\n    InsufficientBalanceException(String message) {\n        super(message);\n    }\n}\n\nclass Account {\n    int balance = 5000;\n\n    void withdraw(int amount) throws InsufficientBalanceException {\n        if (amount &gt; balance) {\n            throw new InsufficientBalanceException(\n                \&quot;Balance is less than Rs. \&quot; + amount);\n        }\n        balance = balance - amount;\n        System.out.println(\&quot;Withdrawn  : Rs. \&quot; + amount);\n    }\n\n    void payFee(int fee) throws InsufficientBalanceException {\n        System.out.println(\&quot;Paying fee : Rs. \&quot; + fee);\n        withdraw(fee);\n        System.out.println(\&quot;Fee paid\&quot;);\n    }\n}\n\npublic class ThrowsDemo {\n    public static void main(String[] args) {\n        Account account = new Account();\n        try {\n            account.payFee(2000);\n            account.payFee(4500);\n        } catch (InsufficientBalanceException e) {\n            System.out.println(\&quot;Failed     : \&quot; + e.getMessage());\n        }\n        System.out.println(\&quot;Balance    : Rs. \&quot; + account.balance);\n    }\n}\n&quot;}, &quot;args&quot;: [], &quot;stdin&quot;: &quot;&quot;, &quot;inputs&quot;: {}, &quot;outputs&quot;: []}'>
+<h2 id="run">Run it yourself</h2>
+<p class="muted small">The program is compiled and run by a real Java compiler (javac) and Java virtual machine inside your browser. You can edit the code before running it. The first run takes a few seconds while Java loads.</p>
+<div class="editor"></div>
+<details class="opts">
+<summary>Program input</summary>
+<label class="lbl">Command-line arguments</label>
+<input class="io" data-args type="text" value="" placeholder="for example: Simran BCA" spellcheck="false">
+<label class="lbl">Keyboard input (System.in)</label>
+<p class="muted small">Leave empty if the program does not read from the keyboard.</p>
+<textarea class="io" data-stdin rows="2" spellcheck="false"></textarea>
+
+</details>
+<div class="run-bar">
+<button type="button" class="btn primary" data-run>Run Program</button>
+<button type="button" class="btn" data-reset>Reset code</button>
+<span class="status" role="status" aria-live="polite"></span>
+</div>
+<div class="term-wrap" hidden><div class="out-title">Output</div><pre class="term"></pre><div class="files-out"></div></div>
+</section>
+<section class="card"><h2>Compile and run on your computer</h2><p>Save the file(s) in one folder with exactly the names shown above, open a terminal in that folder and type:</p><pre class="plain">javac ThrowsDemo.java
+java ThrowsDemo</pre><p class="muted small">See <a href="setup.html">Setup</a> to install the JDK and Visual Studio Code.</p></section>
+<nav class="pn" aria-label="Previous and next"><a class="prev" href="s7-E.html"><span>← Previous</span>Snippet 7.E: Throwing an Exception Explicitly</a><a class="next" href="e7-1.html"><span>Next →</span>Exercise E7.1: Write a program in Java to handle different exceptions with multiple catch blocks.</a></nav>
+</main>
+<footer class="foot"><div class="wrap">
+<p>Appendix to <em>Fundamentals of Java Programming</em> by Dr. Puneet Kumar.</p>
+<p class="small">Programs run in your own browser. Nothing you type is sent to any server.</p>
+</div></footer>
+<script src="assets/site.js"></script><script src="assets/runner.js"></script>
+</body>
+</html>

@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Program 6.1: Inheriting the Members of a Superclass · Java Practicals</title>
+<meta name="description" content="The class Student inherits two data members and one method from the class Person and adds a roll number.">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap top-in">
+    <a class="brand" href="index.html"><span class="logo" aria-hidden="true">J</span><span>Java Practicals</span></a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav id="nav" class="nav"><a href="index.html">Home</a><a href="setup.html">Setup</a><a href="chapters.html" aria-current=page>Programs</a><a href="labs.html">Lab Practicals</a><a href="compiler.html">Compiler</a><a href="downloads.html">Downloads</a></nav>
+    <form class="search" role="search" action="search.html">
+      <input type="search" name="q" placeholder="Search programs…" aria-label="Search programs" autocomplete="off">
+      <div class="search-pop" hidden></div>
+    </form>
+  </div>
+</header>
+<main id="main" class="wrap">
+<p class="crumbs"><a href="chapters.html">Chapter Programs</a> › <a href="ch06.html">Chapter 6</a></p>
+<p class="kicker">Chapter 6 · Inheritance</p>
+<h1><span class="num">Program 6.1</span> Inheriting the Members of a Superclass</h1>
+<p class="chips"><span class="chip book">From the book</span> <span class="chip ok">Runs in browser</span></p>
+<section class="card"><h2>Aim</h2><p>The class Student inherits two data members and one method from the class Person and adds a roll number.</p><p class="muted small">Book section: 6.2  Basics of Inheritance</p></section>
+<section class="card"><h2>Program</h2><div class="codebox"><div class="pane" data-pane="0"><div class="code-head"><span class="fname">InheritanceDemo.java</span><span class="btns"><button type="button" class="btn sm" data-copy>Copy</button><button type="button" class="btn sm" data-download="InheritanceDemo.java">Download</button></span></div><pre class="code"><code><span class="kd">class</span> <span class="nc">Person</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">String</span><span class="w"> </span><span class="n">name</span><span class="p">;</span>
+<span class="w">    </span><span class="n">String</span><span class="w"> </span><span class="n">city</span><span class="p">;</span>
+
+<span class="w">    </span><span class="kt">void</span><span class="w"> </span><span class="nf">showPerson</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="s">"Name    : "</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">name</span><span class="p">);</span>
+<span class="w">        </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="s">"City    : "</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">city</span><span class="p">);</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+
+<span class="kd">class</span> <span class="nc">Student</span><span class="w"> </span><span class="kd">extends</span><span class="w"> </span><span class="n">Person</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">rollNo</span><span class="p">;</span>
+
+<span class="w">    </span><span class="kt">void</span><span class="w"> </span><span class="nf">showStudent</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="s">"Roll No : "</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">rollNo</span><span class="p">);</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+
+<span class="kd">public</span><span class="w"> </span><span class="kd">class</span> <span class="nc">InheritanceDemo</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">public</span><span class="w"> </span><span class="kd">static</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">main</span><span class="p">(</span><span class="n">String</span><span class="o">[]</span><span class="w"> </span><span class="n">args</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">Student</span><span class="w"> </span><span class="n">s</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">Student</span><span class="p">();</span>
+<span class="w">        </span><span class="n">s</span><span class="p">.</span><span class="na">name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"Harpreet"</span><span class="p">;</span>
+<span class="w">        </span><span class="n">s</span><span class="p">.</span><span class="na">city</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"Amritsar"</span><span class="p">;</span>
+<span class="w">        </span><span class="n">s</span><span class="p">.</span><span class="na">rollNo</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">101</span><span class="p">;</span>
+
+<span class="w">        </span><span class="n">s</span><span class="p">.</span><span class="na">showPerson</span><span class="p">();</span>
+<span class="w">        </span><span class="n">s</span><span class="p">.</span><span class="na">showStudent</span><span class="p">();</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre><textarea class="raw" hidden readonly>class Person {
+    String name;
+    String city;
+
+    void showPerson() {
+        System.out.println(&quot;Name    : &quot; + name);
+        System.out.println(&quot;City    : &quot; + city);
+    }
+}
+
+class Student extends Person {
+    int rollNo;
+
+    void showStudent() {
+        System.out.println(&quot;Roll No : &quot; + rollNo);
+    }
+}
+
+public class InheritanceDemo {
+    public static void main(String[] args) {
+        Student s = new Student();
+        s.name = &quot;Harpreet&quot;;
+        s.city = &quot;Amritsar&quot;;
+        s.rollNo = 101;
+
+        s.showPerson();
+        s.showStudent();
+    }
+}
+</textarea></div></div></section>
+<section class="card"><h2>Output</h2><p class="muted small">Actual output of the program, compiled and run with a real JDK while this website was being prepared.</p><div class="outbox"><pre class="out">Name    : Harpreet
+City    : Amritsar
+Roll No : 101
+</pre></div><p class="muted small">This output matches the output printed in the book.</p></section>
+<section class="card"><h2>How the program works</h2><p>The class Student declares only the data member rollNo and the method showStudent(). The object s is nevertheless able to store values in name and city, because Student extends Person and these two data members are inherited. The call s.showPerson() executes the method inherited from Person, which displays the first two lines. The call s.showStudent() executes the method declared in Student, which displays the roll number in the third line.</p>
+<p>The following points apply to every superclass and subclass:</p>
+<p>A subclass is declared by writing the keyword extends and the name of the superclass after the name of the subclass.</p>
+<p>A class can name only one class after the keyword extends.</p>
+<p>The superclass is not changed in any way when a subclass is created from it, and it can still be used on its own.</p>
+<p>The members added by a subclass are not available in an object of the superclass, so an object of Person has no rollNo.</p>
+<p>Any subclass can itself be used as the superclass of another class.</p>
+<p>A class cannot be a subclass of itself.</p>
+<p>Inheritance offers several advantages to the programmer. The major advantages of inheritance are discussed below:</p>
+<p>Reusability of Code : A class that has been written and tested once is used again as the superclass of new classes. The members of Person are used by Student without being typed again, and the same Person class can be reused in the program of a hospital, with Doctor and Patient as its subclasses. Reusability is the main purpose of inheritance.</p>
+<p>Less Repetition of Code : The data members and methods that are common to several classes are written at one place, in the superclass. Each subclass contains only the members that are special to it. The program therefore becomes shorter and easier to read.</p>
+<p>Easy Maintenance : A correction or an improvement made in the superclass reaches all its subclasses automatically. If a mobile number is added to the class Person, every student and every teacher has a mobile number without any change in the classes Student and Teacher. A change is thus made at one place only.</p>
+<p>Extensibility : A new subclass can be added to a program at any time without disturbing the classes that are already working. When a college starts keeping the records of its clerks, a class Clerk is written as one more subclass of Person. The existing classes remain as they are.</p>
+<p>Reliability : The code of the superclass has already been tested and used. A subclass that is built on this code contains fewer new statements, so fewer new errors enter the program. The time spent on testing is reduced as well.</p>
+<p>Hierarchical Classification : Inheritance arranges the classes of a program in a hierarchy, with a general class at the top and more specific classes below it. This arrangement matches the way things are classified in real life, as persons are divided into students and teachers. The design of the program therefore remains close to the problem that it solves.</p>
+<p>Support for Method Overriding and Runtime Polymorphism : A subclass can give its own body to a method that it inherits, and a single statement can then work with the objects of different subclasses. These two features, explained in Section 6.7 and Section 6.11.2, are possible only when the classes are related through inheritance.</p>
+<p>Every class of Java that does not extend another class explicitly is automatically treated as a subclass of the class Object of the java.lang package, so Object is the superclass, directly or indirectly, of every class.</p>
+<p>A superclass may have one subclass or several subclasses, and a subclass may have subclasses of its own. These different arrangements of classes give the types of inheritance.</p></section>
+<section class="card runner" data-runner='{&quot;id&quot;: &quot;p6-1&quot;, &quot;main&quot;: &quot;InheritanceDemo&quot;, &quot;files&quot;: {&quot;InheritanceDemo.java&quot;: &quot;class Person {\n    String name;\n    String city;\n\n    void showPerson() {\n        System.out.println(\&quot;Name    : \&quot; + name);\n        System.out.println(\&quot;City    : \&quot; + city);\n    }\n}\n\nclass Student extends Person {\n    int rollNo;\n\n    void showStudent() {\n        System.out.println(\&quot;Roll No : \&quot; + rollNo);\n    }\n}\n\npublic class InheritanceDemo {\n    public static void main(String[] args) {\n        Student s = new Student();\n        s.name = \&quot;Harpreet\&quot;;\n        s.city = \&quot;Amritsar\&quot;;\n        s.rollNo = 101;\n\n        s.showPerson();\n        s.showStudent();\n    }\n}\n&quot;}, &quot;args&quot;: [], &quot;stdin&quot;: &quot;&quot;, &quot;inputs&quot;: {}, &quot;outputs&quot;: []}'>
+<h2 id="run">Run it yourself</h2>
+<p class="muted small">The program is compiled and run by a real Java compiler (javac) and Java virtual machine inside your browser. You can edit the code before running it. The first run takes a few seconds while Java loads.</p>
+<div class="editor"></div>
+<details class="opts">
+<summary>Program input</summary>
+<label class="lbl">Command-line arguments</label>
+<input class="io" data-args type="text" value="" placeholder="for example: Simran BCA" spellcheck="false">
+<label class="lbl">Keyboard input (System.in)</label>
+<p class="muted small">Leave empty if the program does not read from the keyboard.</p>
+<textarea class="io" data-stdin rows="2" spellcheck="false"></textarea>
+
+</details>
+<div class="run-bar">
+<button type="button" class="btn primary" data-run>Run Program</button>
+<button type="button" class="btn" data-reset>Reset code</button>
+<span class="status" role="status" aria-live="polite"></span>
+</div>
+<div class="term-wrap" hidden><div class="out-title">Output</div><pre class="term"></pre><div class="files-out"></div></div>
+</section>
+<section class="card"><h2>Compile and run on your computer</h2><p>Save the file(s) in one folder with exactly the names shown above, open a terminal in that folder and type:</p><pre class="plain">javac InheritanceDemo.java
+java InheritanceDemo</pre><p class="muted small">See <a href="setup.html">Setup</a> to install the JDK and Visual Studio Code.</p></section>
+<nav class="pn" aria-label="Previous and next"><a class="prev" href="e5-2.html"><span>← Previous</span>Exercise E5.2: Write a program in Java to overload constructors, and explain constructor chaining with this().</a><a class="next" href="p6-2.html"><span>Next →</span>Program 6.2: Single Inheritance</a></nav>
+</main>
+<footer class="foot"><div class="wrap">
+<p>Appendix to <em>Fundamentals of Java Programming</em> by Dr. Puneet Kumar.</p>
+<p class="small">Programs run in your own browser. Nothing you type is sent to any server.</p>
+</div></footer>
+<script src="assets/site.js"></script><script src="assets/runner.js"></script>
+</body>
+</html>

@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Program 5.20: Joining Strings · Java Practicals</title>
+<meta name="description" content="Strings are joined here with the + operator, the += operator and the concat() method, and with numbers as well.">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap top-in">
+    <a class="brand" href="index.html"><span class="logo" aria-hidden="true">J</span><span>Java Practicals</span></a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav id="nav" class="nav"><a href="index.html">Home</a><a href="setup.html">Setup</a><a href="chapters.html" aria-current=page>Programs</a><a href="labs.html">Lab Practicals</a><a href="compiler.html">Compiler</a><a href="downloads.html">Downloads</a></nav>
+    <form class="search" role="search" action="search.html">
+      <input type="search" name="q" placeholder="Search programs…" aria-label="Search programs" autocomplete="off">
+      <div class="search-pop" hidden></div>
+    </form>
+  </div>
+</header>
+<main id="main" class="wrap">
+<p class="crumbs"><a href="chapters.html">Chapter Programs</a> › <a href="ch05.html">Chapter 5</a></p>
+<p class="kicker">Chapter 5 · Classes</p>
+<h1><span class="num">Program 5.20</span> Joining Strings</h1>
+<p class="chips"><span class="chip book">From the book</span> <span class="chip ok">Runs in browser</span></p>
+<section class="card"><h2>Aim</h2><p>Strings are joined here with the + operator, the += operator and the concat() method, and with numbers as well.</p><p class="muted small">Book section: 5.9.2 String Concatenation</p></section>
+<section class="card"><h2>Program</h2><div class="codebox"><div class="pane" data-pane="0"><div class="code-head"><span class="fname">JoinDemo.java</span><span class="btns"><button type="button" class="btn sm" data-copy>Copy</button><button type="button" class="btn sm" data-download="JoinDemo.java">Download</button></span></div><pre class="code"><code><span class="kd">public</span><span class="w"> </span><span class="kd">class</span> <span class="nc">JoinDemo</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">public</span><span class="w"> </span><span class="kd">static</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">main</span><span class="p">(</span><span class="n">String</span><span class="o">[]</span><span class="w"> </span><span class="n">args</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">String</span><span class="w"> </span><span class="n">first</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"Harpreet"</span><span class="p">;</span>
+<span class="w">        </span><span class="n">String</span><span class="w"> </span><span class="n">last</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"Singh"</span><span class="p">;</span>
+<span class="w">        </span><span class="kt">int</span><span class="w"> </span><span class="n">rollNo</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">101</span><span class="p">;</span>
+<span class="w">        </span><span class="kt">double</span><span class="w"> </span><span class="n">fee</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">24500.5</span><span class="p">;</span>
+
+<span class="w">        </span><span class="n">String</span><span class="w"> </span><span class="n">fullName</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">first</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="s">" "</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">last</span><span class="p">;</span>
+<span class="w">        </span><span class="n">String</span><span class="w"> </span><span class="n">city</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"Amritsar"</span><span class="p">;</span>
+<span class="w">        </span><span class="n">city</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="s">", Punjab"</span><span class="p">;</span>
+<span class="w">        </span><span class="n">String</span><span class="w"> </span><span class="n">course</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"BCA"</span><span class="p">.</span><span class="na">concat</span><span class="p">(</span><span class="s">" Semester VI"</span><span class="p">);</span>
+
+<span class="w">        </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="n">fullName</span><span class="p">);</span>
+<span class="w">        </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="n">city</span><span class="p">);</span>
+<span class="w">        </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="n">course</span><span class="p">);</span>
+<span class="w">        </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="s">"Roll No: "</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">rollNo</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="s">", Fee: "</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">fee</span><span class="p">);</span>
+<span class="w">        </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="s">"Total: "</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">10</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">20</span><span class="p">);</span>
+<span class="w">        </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="s">"Total: "</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="p">(</span><span class="mi">10</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">20</span><span class="p">));</span>
+<span class="w">        </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="mi">10</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">20</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="s">" Total"</span><span class="p">);</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre><textarea class="raw" hidden readonly>public class JoinDemo {
+    public static void main(String[] args) {
+        String first = &quot;Harpreet&quot;;
+        String last = &quot;Singh&quot;;
+        int rollNo = 101;
+        double fee = 24500.5;
+
+        String fullName = first + &quot; &quot; + last;
+        String city = &quot;Amritsar&quot;;
+        city += &quot;, Punjab&quot;;
+        String course = &quot;BCA&quot;.concat(&quot; Semester VI&quot;);
+
+        System.out.println(fullName);
+        System.out.println(city);
+        System.out.println(course);
+        System.out.println(&quot;Roll No: &quot; + rollNo + &quot;, Fee: &quot; + fee);
+        System.out.println(&quot;Total: &quot; + 10 + 20);
+        System.out.println(&quot;Total: &quot; + (10 + 20));
+        System.out.println(10 + 20 + &quot; Total&quot;);
+    }
+}
+</textarea></div></div></section>
+<section class="card"><h2>Output</h2><p class="muted small">Actual output of the program, compiled and run with a real JDK while this website was being prepared.</p><div class="outbox"><pre class="out">Harpreet Singh
+Amritsar, Punjab
+BCA Semester VI
+Roll No: 101, Fee: 24500.5
+Total: 1020
+Total: 30
+30 Total
+</pre></div><p class="muted small">This output matches the output printed in the book.</p></section>
+<section class="card"><h2>How the program works</h2><p>The first line is formed by joining Harpreet, a space and Singh with the + operator. The += operator joins a comma, a space and Punjab to Amritsar for the second line, and concat() joins a space and Semester VI to BCA for the third line. In the fourth line, the int value 101 and the double value 24500.5 are converted into text and joined with the two strings. The last three lines follow the left-to-right rule: 10 and 20 are joined as text when they follow the string, they are added when they are placed within parentheses, and they are added when they come before the string.</p></section>
+<section class="card runner" data-runner='{&quot;id&quot;: &quot;p5-20&quot;, &quot;main&quot;: &quot;JoinDemo&quot;, &quot;files&quot;: {&quot;JoinDemo.java&quot;: &quot;public class JoinDemo {\n    public static void main(String[] args) {\n        String first = \&quot;Harpreet\&quot;;\n        String last = \&quot;Singh\&quot;;\n        int rollNo = 101;\n        double fee = 24500.5;\n\n        String fullName = first + \&quot; \&quot; + last;\n        String city = \&quot;Amritsar\&quot;;\n        city += \&quot;, Punjab\&quot;;\n        String course = \&quot;BCA\&quot;.concat(\&quot; Semester VI\&quot;);\n\n        System.out.println(fullName);\n        System.out.println(city);\n        System.out.println(course);\n        System.out.println(\&quot;Roll No: \&quot; + rollNo + \&quot;, Fee: \&quot; + fee);\n        System.out.println(\&quot;Total: \&quot; + 10 + 20);\n        System.out.println(\&quot;Total: \&quot; + (10 + 20));\n        System.out.println(10 + 20 + \&quot; Total\&quot;);\n    }\n}\n&quot;}, &quot;args&quot;: [], &quot;stdin&quot;: &quot;&quot;, &quot;inputs&quot;: {}, &quot;outputs&quot;: []}'>
+<h2 id="run">Run it yourself</h2>
+<p class="muted small">The program is compiled and run by a real Java compiler (javac) and Java virtual machine inside your browser. You can edit the code before running it. The first run takes a few seconds while Java loads.</p>
+<div class="editor"></div>
+<details class="opts">
+<summary>Program input</summary>
+<label class="lbl">Command-line arguments</label>
+<input class="io" data-args type="text" value="" placeholder="for example: Simran BCA" spellcheck="false">
+<label class="lbl">Keyboard input (System.in)</label>
+<p class="muted small">Leave empty if the program does not read from the keyboard.</p>
+<textarea class="io" data-stdin rows="2" spellcheck="false"></textarea>
+
+</details>
+<div class="run-bar">
+<button type="button" class="btn primary" data-run>Run Program</button>
+<button type="button" class="btn" data-reset>Reset code</button>
+<span class="status" role="status" aria-live="polite"></span>
+</div>
+<div class="term-wrap" hidden><div class="out-title">Output</div><pre class="term"></pre><div class="files-out"></div></div>
+</section>
+<section class="card"><h2>Compile and run on your computer</h2><p>Save the file(s) in one folder with exactly the names shown above, open a terminal in that folder and type:</p><pre class="plain">javac JoinDemo.java
+java JoinDemo</pre><p class="muted small">See <a href="setup.html">Setup</a> to install the JDK and Visual Studio Code.</p></section>
+<nav class="pn" aria-label="Previous and next"><a class="prev" href="p5-19.html"><span>← Previous</span>Program 5.19: Comparing Strings</a><a class="next" href="p5-21.html"><span>Next →</span>Program 5.21: Substring Operations on an E-Mail Address</a></nav>
+</main>
+<footer class="foot"><div class="wrap">
+<p>Appendix to <em>Fundamentals of Java Programming</em> by Dr. Puneet Kumar.</p>
+<p class="small">Programs run in your own browser. Nothing you type is sent to any server.</p>
+</div></footer>
+<script src="assets/site.js"></script><script src="assets/runner.js"></script>
+</body>
+</html>

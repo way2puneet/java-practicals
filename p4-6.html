@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Program 4.6: Comparing Strings in Dictionary Order · Java Practicals</title>
+<meta name="description" content="Pairs of names are compared with the compareTo() method, and the order of two names is then displayed.">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap top-in">
+    <a class="brand" href="index.html"><span class="logo" aria-hidden="true">J</span><span>Java Practicals</span></a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav id="nav" class="nav"><a href="index.html">Home</a><a href="setup.html">Setup</a><a href="chapters.html" aria-current=page>Programs</a><a href="labs.html">Lab Practicals</a><a href="compiler.html">Compiler</a><a href="downloads.html">Downloads</a></nav>
+    <form class="search" role="search" action="search.html">
+      <input type="search" name="q" placeholder="Search programs…" aria-label="Search programs" autocomplete="off">
+      <div class="search-pop" hidden></div>
+    </form>
+  </div>
+</header>
+<main id="main" class="wrap">
+<p class="crumbs"><a href="chapters.html">Chapter Programs</a> › <a href="ch04.html">Chapter 4</a></p>
+<p class="kicker">Chapter 4 · Strings</p>
+<h1><span class="num">Program 4.6</span> Comparing Strings in Dictionary Order</h1>
+<p class="chips"><span class="chip book">From the book</span> <span class="chip ok">Runs in browser</span></p>
+<section class="card"><h2>Aim</h2><p>Pairs of names are compared with the compareTo() method, and the order of two names is then displayed.</p><p class="muted small">Book section: 4.4.3 Using the compareTo() Method</p></section>
+<section class="card"><h2>Program</h2><div class="codebox"><div class="pane" data-pane="0"><div class="code-head"><span class="fname">CompareToDemo.java</span><span class="btns"><button type="button" class="btn sm" data-copy>Copy</button><button type="button" class="btn sm" data-download="CompareToDemo.java">Download</button></span></div><pre class="code"><code><span class="kd">public</span><span class="w"> </span><span class="kd">class</span> <span class="nc">CompareToDemo</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">public</span><span class="w"> </span><span class="kd">static</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">main</span><span class="p">(</span><span class="n">String</span><span class="o">[]</span><span class="w"> </span><span class="n">args</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="s">"Aman and Aman    : "</span>
+<span class="w">                </span><span class="o">+</span><span class="w"> </span><span class="s">"Aman"</span><span class="p">.</span><span class="na">compareTo</span><span class="p">(</span><span class="s">"Aman"</span><span class="p">));</span>
+<span class="w">        </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="s">"Aman and Amit    : "</span>
+<span class="w">                </span><span class="o">+</span><span class="w"> </span><span class="s">"Aman"</span><span class="p">.</span><span class="na">compareTo</span><span class="p">(</span><span class="s">"Amit"</span><span class="p">));</span>
+<span class="w">        </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="s">"Simran and Priya : "</span>
+<span class="w">                </span><span class="o">+</span><span class="w"> </span><span class="s">"Simran"</span><span class="p">.</span><span class="na">compareTo</span><span class="p">(</span><span class="s">"Priya"</span><span class="p">));</span>
+<span class="w">        </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="s">"Raj and Rajan    : "</span>
+<span class="w">                </span><span class="o">+</span><span class="w"> </span><span class="s">"Raj"</span><span class="p">.</span><span class="na">compareTo</span><span class="p">(</span><span class="s">"Rajan"</span><span class="p">));</span>
+<span class="w">        </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="s">"aman and Aman    : "</span>
+<span class="w">                </span><span class="o">+</span><span class="w"> </span><span class="s">"aman"</span><span class="p">.</span><span class="na">compareTo</span><span class="p">(</span><span class="s">"Aman"</span><span class="p">));</span>
+<span class="w">        </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="s">"Ignoring case    : "</span>
+<span class="w">                </span><span class="o">+</span><span class="w"> </span><span class="s">"aman"</span><span class="p">.</span><span class="na">compareToIgnoreCase</span><span class="p">(</span><span class="s">"Aman"</span><span class="p">));</span>
+
+<span class="w">        </span><span class="n">String</span><span class="w"> </span><span class="n">name1</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"Navjot"</span><span class="p">;</span>
+<span class="w">        </span><span class="n">String</span><span class="w"> </span><span class="n">name2</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"Manpreet"</span><span class="p">;</span>
+<span class="w">        </span><span class="kt">int</span><span class="w"> </span><span class="n">result</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">name1</span><span class="p">.</span><span class="na">compareTo</span><span class="p">(</span><span class="n">name2</span><span class="p">);</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">result</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="n">name1</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="s">" comes before "</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">name2</span><span class="p">);</span>
+<span class="w">        </span><span class="p">}</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">result</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="n">name1</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="s">" comes after "</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">name2</span><span class="p">);</span>
+<span class="w">        </span><span class="p">}</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="s">"Both names are equal"</span><span class="p">);</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre><textarea class="raw" hidden readonly>public class CompareToDemo {
+    public static void main(String[] args) {
+        System.out.println(&quot;Aman and Aman    : &quot;
+                + &quot;Aman&quot;.compareTo(&quot;Aman&quot;));
+        System.out.println(&quot;Aman and Amit    : &quot;
+                + &quot;Aman&quot;.compareTo(&quot;Amit&quot;));
+        System.out.println(&quot;Simran and Priya : &quot;
+                + &quot;Simran&quot;.compareTo(&quot;Priya&quot;));
+        System.out.println(&quot;Raj and Rajan    : &quot;
+                + &quot;Raj&quot;.compareTo(&quot;Rajan&quot;));
+        System.out.println(&quot;aman and Aman    : &quot;
+                + &quot;aman&quot;.compareTo(&quot;Aman&quot;));
+        System.out.println(&quot;Ignoring case    : &quot;
+                + &quot;aman&quot;.compareToIgnoreCase(&quot;Aman&quot;));
+
+        String name1 = &quot;Navjot&quot;;
+        String name2 = &quot;Manpreet&quot;;
+        int result = name1.compareTo(name2);
+        if (result &lt; 0) {
+            System.out.println(name1 + &quot; comes before &quot; + name2);
+        } else if (result &gt; 0) {
+            System.out.println(name1 + &quot; comes after &quot; + name2);
+        } else {
+            System.out.println(&quot;Both names are equal&quot;);
+        }
+    }
+}
+</textarea></div></div></section>
+<section class="card"><h2>Output</h2><p class="muted small">Actual output of the program, compiled and run with a real JDK while this website was being prepared.</p><div class="outbox"><pre class="out">Aman and Aman    : 0
+Aman and Amit    : -8
+Simran and Priya : 3
+Raj and Rajan    : -2
+aman and Aman    : 32
+Ignoring case    : 0
+Navjot comes after Manpreet
+</pre></div><p class="muted small">This output matches the output printed in the book.</p></section>
+<section class="card"><h2>How the program works</h2><p>The two strings of the first line are equal, so 0 is displayed. The second line displays -8, which is the difference between a (97) and i (105) at index 2. In the third line, the strings Simran and Priya differ at index 0, and the difference between S (83) and P (80) is 3. The fourth line displays -2, which is the difference between the lengths 3 and 5. The fifth line displays 32, the difference between a (97) and A (65), and the sixth line displays 0, because compareToIgnoreCase() treats the two letters as the same.</p>
+<p>For the names Navjot and Manpreet, the first characters N (78) and M (77) are different, so result gets the value 1. The first condition result &lt; 0 is false and the second condition result &gt; 0 is true, so the message Navjot comes after Manpreet is displayed.</p>
+<p>The three ways of comparing strings are set side by side in Table 4.3.</p></section>
+<section class="card runner" data-runner='{&quot;id&quot;: &quot;p4-6&quot;, &quot;main&quot;: &quot;CompareToDemo&quot;, &quot;files&quot;: {&quot;CompareToDemo.java&quot;: &quot;public class CompareToDemo {\n    public static void main(String[] args) {\n        System.out.println(\&quot;Aman and Aman    : \&quot;\n                + \&quot;Aman\&quot;.compareTo(\&quot;Aman\&quot;));\n        System.out.println(\&quot;Aman and Amit    : \&quot;\n                + \&quot;Aman\&quot;.compareTo(\&quot;Amit\&quot;));\n        System.out.println(\&quot;Simran and Priya : \&quot;\n                + \&quot;Simran\&quot;.compareTo(\&quot;Priya\&quot;));\n        System.out.println(\&quot;Raj and Rajan    : \&quot;\n                + \&quot;Raj\&quot;.compareTo(\&quot;Rajan\&quot;));\n        System.out.println(\&quot;aman and Aman    : \&quot;\n                + \&quot;aman\&quot;.compareTo(\&quot;Aman\&quot;));\n        System.out.println(\&quot;Ignoring case    : \&quot;\n                + \&quot;aman\&quot;.compareToIgnoreCase(\&quot;Aman\&quot;));\n\n        String name1 = \&quot;Navjot\&quot;;\n        String name2 = \&quot;Manpreet\&quot;;\n        int result = name1.compareTo(name2);\n        if (result &lt; 0) {\n            System.out.println(name1 + \&quot; comes before \&quot; + name2);\n        } else if (result &gt; 0) {\n            System.out.println(name1 + \&quot; comes after \&quot; + name2);\n        } else {\n            System.out.println(\&quot;Both names are equal\&quot;);\n        }\n    }\n}\n&quot;}, &quot;args&quot;: [], &quot;stdin&quot;: &quot;&quot;, &quot;inputs&quot;: {}, &quot;outputs&quot;: []}'>
+<h2 id="run">Run it yourself</h2>
+<p class="muted small">The program is compiled and run by a real Java compiler (javac) and Java virtual machine inside your browser. You can edit the code before running it. The first run takes a few seconds while Java loads.</p>
+<div class="editor"></div>
+<details class="opts">
+<summary>Program input</summary>
+<label class="lbl">Command-line arguments</label>
+<input class="io" data-args type="text" value="" placeholder="for example: Simran BCA" spellcheck="false">
+<label class="lbl">Keyboard input (System.in)</label>
+<p class="muted small">Leave empty if the program does not read from the keyboard.</p>
+<textarea class="io" data-stdin rows="2" spellcheck="false"></textarea>
+
+</details>
+<div class="run-bar">
+<button type="button" class="btn primary" data-run>Run Program</button>
+<button type="button" class="btn" data-reset>Reset code</button>
+<span class="status" role="status" aria-live="polite"></span>
+</div>
+<div class="term-wrap" hidden><div class="out-title">Output</div><pre class="term"></pre><div class="files-out"></div></div>
+</section>
+<section class="card"><h2>Compile and run on your computer</h2><p>Save the file(s) in one folder with exactly the names shown above, open a terminal in that folder and type:</p><pre class="plain">javac CompareToDemo.java
+java CompareToDemo</pre><p class="muted small">See <a href="setup.html">Setup</a> to install the JDK and Visual Studio Code.</p></section>
+<nav class="pn" aria-label="Previous and next"><a class="prev" href="p4-5.html"><span>← Previous</span>Program 4.5: Comparing References with the == Operator</a><a class="next" href="s4-D.html"><span>Next →</span>Snippet 4.D: Joining Strings with + and concat()</a></nav>
+</main>
+<footer class="foot"><div class="wrap">
+<p>Appendix to <em>Fundamentals of Java Programming</em> by Dr. Puneet Kumar.</p>
+<p class="small">Programs run in your own browser. Nothing you type is sent to any server.</p>
+</div></footer>
+<script src="assets/site.js"></script><script src="assets/runner.js"></script>
+</body>
+</html>

@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Program 5.8: Default Constructor · Java Practicals</title>
+<meta name="description" content="Every object of the class Account is given the same initial values by a default constructor written in the class.">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap top-in">
+    <a class="brand" href="index.html"><span class="logo" aria-hidden="true">J</span><span>Java Practicals</span></a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav id="nav" class="nav"><a href="index.html">Home</a><a href="setup.html">Setup</a><a href="chapters.html" aria-current=page>Programs</a><a href="labs.html">Lab Practicals</a><a href="compiler.html">Compiler</a><a href="downloads.html">Downloads</a></nav>
+    <form class="search" role="search" action="search.html">
+      <input type="search" name="q" placeholder="Search programs…" aria-label="Search programs" autocomplete="off">
+      <div class="search-pop" hidden></div>
+    </form>
+  </div>
+</header>
+<main id="main" class="wrap">
+<p class="crumbs"><a href="chapters.html">Chapter Programs</a> › <a href="ch05.html">Chapter 5</a></p>
+<p class="kicker">Chapter 5 · Classes</p>
+<h1><span class="num">Program 5.8</span> Default Constructor</h1>
+<p class="chips"><span class="chip book">From the book</span> <span class="chip ok">Runs in browser</span></p>
+<section class="card"><h2>Aim</h2><p>Every object of the class Account is given the same initial values by a default constructor written in the class.</p><p class="muted small">Book section: 5.5.1 Default Constructor</p></section>
+<section class="card"><h2>Program</h2><div class="codebox"><div class="pane" data-pane="0"><div class="code-head"><span class="fname">DefaultConstructorDemo.java</span><span class="btns"><button type="button" class="btn sm" data-copy>Copy</button><button type="button" class="btn sm" data-download="DefaultConstructorDemo.java">Download</button></span></div><pre class="code"><code><span class="kd">class</span> <span class="nc">Account</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">accNo</span><span class="p">;</span>
+<span class="w">    </span><span class="n">String</span><span class="w"> </span><span class="n">name</span><span class="p">;</span>
+<span class="w">    </span><span class="kt">double</span><span class="w"> </span><span class="n">balance</span><span class="p">;</span>
+
+<span class="w">    </span><span class="n">Account</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">accNo</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="w">        </span><span class="n">name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"Not assigned"</span><span class="p">;</span>
+<span class="w">        </span><span class="n">balance</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">1000.0</span><span class="p">;</span>
+<span class="w">        </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="s">"Constructor called"</span><span class="p">);</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="kt">void</span><span class="w"> </span><span class="nf">display</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="s">"Account No : "</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">accNo</span><span class="p">);</span>
+<span class="w">        </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="s">"Name       : "</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">name</span><span class="p">);</span>
+<span class="w">        </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="s">"Balance    : "</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">balance</span><span class="p">);</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+
+
+<span class="kd">public</span><span class="w"> </span><span class="kd">class</span> <span class="nc">DefaultConstructorDemo</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">public</span><span class="w"> </span><span class="kd">static</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">main</span><span class="p">(</span><span class="n">String</span><span class="o">[]</span><span class="w"> </span><span class="n">args</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">Account</span><span class="w"> </span><span class="n">a1</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">Account</span><span class="p">();</span>
+<span class="w">        </span><span class="n">a1</span><span class="p">.</span><span class="na">display</span><span class="p">();</span>
+
+<span class="w">        </span><span class="n">Account</span><span class="w"> </span><span class="n">a2</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">Account</span><span class="p">();</span>
+<span class="w">        </span><span class="n">a2</span><span class="p">.</span><span class="na">accNo</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">5002</span><span class="p">;</span>
+<span class="w">        </span><span class="n">a2</span><span class="p">.</span><span class="na">name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"Manpreet"</span><span class="p">;</span>
+<span class="w">        </span><span class="n">a2</span><span class="p">.</span><span class="na">display</span><span class="p">();</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre><textarea class="raw" hidden readonly>class Account {
+    int accNo;
+    String name;
+    double balance;
+
+    Account() {
+        accNo = 0;
+        name = &quot;Not assigned&quot;;
+        balance = 1000.0;
+        System.out.println(&quot;Constructor called&quot;);
+    }
+
+    void display() {
+        System.out.println(&quot;Account No : &quot; + accNo);
+        System.out.println(&quot;Name       : &quot; + name);
+        System.out.println(&quot;Balance    : &quot; + balance);
+    }
+}
+
+
+public class DefaultConstructorDemo {
+    public static void main(String[] args) {
+        Account a1 = new Account();
+        a1.display();
+
+        Account a2 = new Account();
+        a2.accNo = 5002;
+        a2.name = &quot;Manpreet&quot;;
+        a2.display();
+    }
+}
+</textarea></div></div></section>
+<section class="card"><h2>Output</h2><p class="muted small">Actual output of the program, compiled and run with a real JDK while this website was being prepared.</p><div class="outbox"><pre class="out">Constructor called
+Account No : 0
+Name       : Not assigned
+Balance    : 1000.0
+Constructor called
+Account No : 5002
+Name       : Manpreet
+Balance    : 1000.0
+</pre></div><p class="muted small">This output matches the output printed in the book.</p></section>
+<section class="card"><h2>How the program works</h2><p>The statement Account a1 = new Account(); creates an object and calls the constructor Account() automatically. The constructor stores 0, Not assigned and 1000.0 in the object and displays the line Constructor called, and a1.display() then shows these values. The same line appears a second time when a2 is created, which shows that the constructor is executed once for each object. The account number and the name of a2 are changed afterwards with the dot operator, while its balance remains 1000.0, the value given by the constructor.</p>
+<p>A default constructor cannot give different initial values to different objects. In Program 5.8, the account number and the name of a2 had to be stored by separate statements after the object was created.</p></section>
+<section class="card runner" data-runner='{&quot;id&quot;: &quot;p5-8&quot;, &quot;main&quot;: &quot;DefaultConstructorDemo&quot;, &quot;files&quot;: {&quot;DefaultConstructorDemo.java&quot;: &quot;class Account {\n    int accNo;\n    String name;\n    double balance;\n\n    Account() {\n        accNo = 0;\n        name = \&quot;Not assigned\&quot;;\n        balance = 1000.0;\n        System.out.println(\&quot;Constructor called\&quot;);\n    }\n\n    void display() {\n        System.out.println(\&quot;Account No : \&quot; + accNo);\n        System.out.println(\&quot;Name       : \&quot; + name);\n        System.out.println(\&quot;Balance    : \&quot; + balance);\n    }\n}\n\n\npublic class DefaultConstructorDemo {\n    public static void main(String[] args) {\n        Account a1 = new Account();\n        a1.display();\n\n        Account a2 = new Account();\n        a2.accNo = 5002;\n        a2.name = \&quot;Manpreet\&quot;;\n        a2.display();\n    }\n}\n&quot;}, &quot;args&quot;: [], &quot;stdin&quot;: &quot;&quot;, &quot;inputs&quot;: {}, &quot;outputs&quot;: []}'>
+<h2 id="run">Run it yourself</h2>
+<p class="muted small">The program is compiled and run by a real Java compiler (javac) and Java virtual machine inside your browser. You can edit the code before running it. The first run takes a few seconds while Java loads.</p>
+<div class="editor"></div>
+<details class="opts">
+<summary>Program input</summary>
+<label class="lbl">Command-line arguments</label>
+<input class="io" data-args type="text" value="" placeholder="for example: Simran BCA" spellcheck="false">
+<label class="lbl">Keyboard input (System.in)</label>
+<p class="muted small">Leave empty if the program does not read from the keyboard.</p>
+<textarea class="io" data-stdin rows="2" spellcheck="false"></textarea>
+
+</details>
+<div class="run-bar">
+<button type="button" class="btn primary" data-run>Run Program</button>
+<button type="button" class="btn" data-reset>Reset code</button>
+<span class="status" role="status" aria-live="polite"></span>
+</div>
+<div class="term-wrap" hidden><div class="out-title">Output</div><pre class="term"></pre><div class="files-out"></div></div>
+</section>
+<section class="card"><h2>Compile and run on your computer</h2><p>Save the file(s) in one folder with exactly the names shown above, open a terminal in that folder and type:</p><pre class="plain">javac DefaultConstructorDemo.java
+java DefaultConstructorDemo</pre><p class="muted small">See <a href="setup.html">Setup</a> to install the JDK and Visual Studio Code.</p></section>
+<nav class="pn" aria-label="Previous and next"><a class="prev" href="p5-7.html"><span>← Previous</span>Program 5.7: Methods That Take Parameters</a><a class="next" href="p5-9.html"><span>Next →</span>Program 5.9: Parameterized Constructor</a></nav>
+</main>
+<footer class="foot"><div class="wrap">
+<p>Appendix to <em>Fundamentals of Java Programming</em> by Dr. Puneet Kumar.</p>
+<p class="small">Programs run in your own browser. Nothing you type is sent to any server.</p>
+</div></footer>
+<script src="assets/site.js"></script><script src="assets/runner.js"></script>
+</body>
+</html>

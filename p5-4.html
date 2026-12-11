@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Program 5.4: Two Reference Variables and One Object · Java Practicals</title>
+<meta name="description" content="One object is reached here through two reference variables, and one of the variables is then set to null.">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap top-in">
+    <a class="brand" href="index.html"><span class="logo" aria-hidden="true">J</span><span>Java Practicals</span></a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav id="nav" class="nav"><a href="index.html">Home</a><a href="setup.html">Setup</a><a href="chapters.html" aria-current=page>Programs</a><a href="labs.html">Lab Practicals</a><a href="compiler.html">Compiler</a><a href="downloads.html">Downloads</a></nav>
+    <form class="search" role="search" action="search.html">
+      <input type="search" name="q" placeholder="Search programs…" aria-label="Search programs" autocomplete="off">
+      <div class="search-pop" hidden></div>
+    </form>
+  </div>
+</header>
+<main id="main" class="wrap">
+<p class="crumbs"><a href="chapters.html">Chapter Programs</a> › <a href="ch05.html">Chapter 5</a></p>
+<p class="kicker">Chapter 5 · Classes</p>
+<h1><span class="num">Program 5.4</span> Two Reference Variables and One Object</h1>
+<p class="chips"><span class="chip book">From the book</span> <span class="chip ok">Runs in browser</span></p>
+<section class="card"><h2>Aim</h2><p>One object is reached here through two reference variables, and one of the variables is then set to null.</p><p class="muted small">Book section: 5.3  Declaring Objects</p></section>
+<section class="card"><h2>Program</h2><div class="codebox"><div class="pane" data-pane="0"><div class="code-head"><span class="fname">ReferenceDemo.java</span><span class="btns"><button type="button" class="btn sm" data-copy>Copy</button><button type="button" class="btn sm" data-download="ReferenceDemo.java">Download</button></span></div><pre class="code"><code><span class="kd">class</span> <span class="nc">Student</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">rollNo</span><span class="p">;</span>
+<span class="w">    </span><span class="n">String</span><span class="w"> </span><span class="n">name</span><span class="p">;</span>
+<span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">marks</span><span class="p">;</span>
+<span class="p">}</span>
+
+<span class="kd">public</span><span class="w"> </span><span class="kd">class</span> <span class="nc">ReferenceDemo</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">public</span><span class="w"> </span><span class="kd">static</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">main</span><span class="p">(</span><span class="n">String</span><span class="o">[]</span><span class="w"> </span><span class="n">args</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">Student</span><span class="w"> </span><span class="n">s1</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">Student</span><span class="p">();</span>
+<span class="w">        </span><span class="n">s1</span><span class="p">.</span><span class="na">rollNo</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">101</span><span class="p">;</span>
+<span class="w">        </span><span class="n">s1</span><span class="p">.</span><span class="na">name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"Harpreet"</span><span class="p">;</span>
+<span class="w">        </span><span class="n">s1</span><span class="p">.</span><span class="na">marks</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">392</span><span class="p">;</span>
+
+<span class="w">        </span><span class="n">Student</span><span class="w"> </span><span class="n">s2</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">s1</span><span class="p">;</span><span class="w">    </span><span class="c1">// no new object is created</span>
+<span class="w">        </span><span class="n">s2</span><span class="p">.</span><span class="na">marks</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">400</span><span class="p">;</span>
+
+<span class="w">        </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="s">"Marks through s1 : "</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">s1</span><span class="p">.</span><span class="na">marks</span><span class="p">);</span>
+<span class="w">        </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="s">"Marks through s2 : "</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">s2</span><span class="p">.</span><span class="na">marks</span><span class="p">);</span>
+<span class="w">        </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="s">"s1 == s2         : "</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="p">(</span><span class="n">s1</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">s2</span><span class="p">));</span>
+
+<span class="w">        </span><span class="n">s2</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">null</span><span class="p">;</span>
+<span class="w">        </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="s">"s2 after null    : "</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">s2</span><span class="p">);</span>
+<span class="w">        </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="s">"Marks through s1 : "</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">s1</span><span class="p">.</span><span class="na">marks</span><span class="p">);</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre><textarea class="raw" hidden readonly>class Student {
+    int rollNo;
+    String name;
+    int marks;
+}
+
+public class ReferenceDemo {
+    public static void main(String[] args) {
+        Student s1 = new Student();
+        s1.rollNo = 101;
+        s1.name = &quot;Harpreet&quot;;
+        s1.marks = 392;
+
+        Student s2 = s1;    // no new object is created
+        s2.marks = 400;
+
+        System.out.println(&quot;Marks through s1 : &quot; + s1.marks);
+        System.out.println(&quot;Marks through s2 : &quot; + s2.marks);
+        System.out.println(&quot;s1 == s2         : &quot; + (s1 == s2));
+
+        s2 = null;
+        System.out.println(&quot;s2 after null    : &quot; + s2);
+        System.out.println(&quot;Marks through s1 : &quot; + s1.marks);
+    }
+}
+</textarea></div></div></section>
+<section class="card"><h2>Output</h2><p class="muted small">Actual output of the program, compiled and run with a real JDK while this website was being prepared.</p><div class="outbox"><pre class="out">Marks through s1 : 400
+Marks through s2 : 400
+s1 == s2         : true
+s2 after null    : null
+Marks through s1 : 400
+</pre></div><p class="muted small">This output matches the output printed in the book.</p></section>
+<section class="card"><h2>How the program works</h2><p>The keyword new is written only once, so the program has only one object. The statement Student s2 = s1; copies the reference held in s1 into s2. The statement s2.marks = 400; changes the marks of that single object, and the first two lines of the output therefore show 400 through both variables. The == operator compares the references held in s1 and s2, and it gives true because they are the same. The statement s2 = null; removes the reference from s2 only. The object itself is not affected, and the last line shows that it is still reached through s1.</p>
+<p>If two separate students are required, two objects must be created with new, as in Program 5.2. An object to which no reference variable refers can no longer be used by the program. The JVM finds such objects and releases their memory automatically, and this process is called garbage collection. A Java program therefore does not free the memory of an object with a statement of its own, as a C++ program does with delete.</p>
+<p>The objects created so far hold data, but every operation on that data has been written in main(). An operation becomes a part of the class itself when it is written as a method.</p></section>
+<section class="card runner" data-runner='{&quot;id&quot;: &quot;p5-4&quot;, &quot;main&quot;: &quot;ReferenceDemo&quot;, &quot;files&quot;: {&quot;ReferenceDemo.java&quot;: &quot;class Student {\n    int rollNo;\n    String name;\n    int marks;\n}\n\npublic class ReferenceDemo {\n    public static void main(String[] args) {\n        Student s1 = new Student();\n        s1.rollNo = 101;\n        s1.name = \&quot;Harpreet\&quot;;\n        s1.marks = 392;\n\n        Student s2 = s1;    // no new object is created\n        s2.marks = 400;\n\n        System.out.println(\&quot;Marks through s1 : \&quot; + s1.marks);\n        System.out.println(\&quot;Marks through s2 : \&quot; + s2.marks);\n        System.out.println(\&quot;s1 == s2         : \&quot; + (s1 == s2));\n\n        s2 = null;\n        System.out.println(\&quot;s2 after null    : \&quot; + s2);\n        System.out.println(\&quot;Marks through s1 : \&quot; + s1.marks);\n    }\n}\n&quot;}, &quot;args&quot;: [], &quot;stdin&quot;: &quot;&quot;, &quot;inputs&quot;: {}, &quot;outputs&quot;: []}'>
+<h2 id="run">Run it yourself</h2>
+<p class="muted small">The program is compiled and run by a real Java compiler (javac) and Java virtual machine inside your browser. You can edit the code before running it. The first run takes a few seconds while Java loads.</p>
+<div class="editor"></div>
+<details class="opts">
+<summary>Program input</summary>
+<label class="lbl">Command-line arguments</label>
+<input class="io" data-args type="text" value="" placeholder="for example: Simran BCA" spellcheck="false">
+<label class="lbl">Keyboard input (System.in)</label>
+<p class="muted small">Leave empty if the program does not read from the keyboard.</p>
+<textarea class="io" data-stdin rows="2" spellcheck="false"></textarea>
+
+</details>
+<div class="run-bar">
+<button type="button" class="btn primary" data-run>Run Program</button>
+<button type="button" class="btn" data-reset>Reset code</button>
+<span class="status" role="status" aria-live="polite"></span>
+</div>
+<div class="term-wrap" hidden><div class="out-title">Output</div><pre class="term"></pre><div class="files-out"></div></div>
+</section>
+<section class="card"><h2>Compile and run on your computer</h2><p>Save the file(s) in one folder with exactly the names shown above, open a terminal in that folder and type:</p><pre class="plain">javac ReferenceDemo.java
+java ReferenceDemo</pre><p class="muted small">See <a href="setup.html">Setup</a> to install the JDK and Visual Studio Code.</p></section>
+<nav class="pn" aria-label="Previous and next"><a class="prev" href="p5-3.html"><span>← Previous</span>Program 5.3: Default Values of Instance Variables</a><a class="next" href="s5-A.html"><span>Next →</span>Snippet 5.A: Declaring an Object in Two Steps</a></nav>
+</main>
+<footer class="foot"><div class="wrap">
+<p>Appendix to <em>Fundamentals of Java Programming</em> by Dr. Puneet Kumar.</p>
+<p class="small">Programs run in your own browser. Nothing you type is sent to any server.</p>
+</div></footer>
+<script src="assets/site.js"></script><script src="assets/runner.js"></script>
+</body>
+</html>

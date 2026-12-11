@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Program 6.6: A Multilevel Hierarchy of Three Classes · Java Practicals</title>
+<meta name="description" content="An object of the class Hosteller uses the members of the classes Person, Student and Hosteller.">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap top-in">
+    <a class="brand" href="index.html"><span class="logo" aria-hidden="true">J</span><span>Java Practicals</span></a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav id="nav" class="nav"><a href="index.html">Home</a><a href="setup.html">Setup</a><a href="chapters.html" aria-current=page>Programs</a><a href="labs.html">Lab Practicals</a><a href="compiler.html">Compiler</a><a href="downloads.html">Downloads</a></nav>
+    <form class="search" role="search" action="search.html">
+      <input type="search" name="q" placeholder="Search programs…" aria-label="Search programs" autocomplete="off">
+      <div class="search-pop" hidden></div>
+    </form>
+  </div>
+</header>
+<main id="main" class="wrap">
+<p class="crumbs"><a href="chapters.html">Chapter Programs</a> › <a href="ch06.html">Chapter 6</a></p>
+<p class="kicker">Chapter 6 · Inheritance</p>
+<h1><span class="num">Program 6.6</span> A Multilevel Hierarchy of Three Classes</h1>
+<p class="chips"><span class="chip book">From the book</span> <span class="chip ok">Runs in browser</span></p>
+<section class="card"><h2>Aim</h2><p>An object of the class Hosteller uses the members of the classes Person, Student and Hosteller.</p><p class="muted small">Book section: 6.5  Creating a Multilevel Hierarchy</p></section>
+<section class="card"><h2>Program</h2><div class="codebox"><div class="pane" data-pane="0"><div class="code-head"><span class="fname">MultilevelDemo.java</span><span class="btns"><button type="button" class="btn sm" data-copy>Copy</button><button type="button" class="btn sm" data-download="MultilevelDemo.java">Download</button></span></div><pre class="code"><code><span class="kd">class</span> <span class="nc">Person</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">String</span><span class="w"> </span><span class="n">name</span><span class="p">;</span>
+
+<span class="w">    </span><span class="kt">void</span><span class="w"> </span><span class="nf">showName</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="s">"Name    : "</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">name</span><span class="p">);</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+
+<span class="kd">class</span> <span class="nc">Student</span><span class="w"> </span><span class="kd">extends</span><span class="w"> </span><span class="n">Person</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">rollNo</span><span class="p">;</span>
+<span class="w">    </span><span class="n">String</span><span class="w"> </span><span class="n">course</span><span class="p">;</span>
+
+<span class="w">    </span><span class="kt">void</span><span class="w"> </span><span class="nf">showStudent</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="s">"Roll No : "</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">rollNo</span><span class="p">);</span>
+<span class="w">        </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="s">"Course  : "</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">course</span><span class="p">);</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+
+<span class="kd">class</span> <span class="nc">Hosteller</span><span class="w"> </span><span class="kd">extends</span><span class="w"> </span><span class="n">Student</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">String</span><span class="w"> </span><span class="n">hostel</span><span class="p">;</span>
+<span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">roomNo</span><span class="p">;</span>
+
+<span class="w">    </span><span class="kt">void</span><span class="w"> </span><span class="nf">showHostel</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="s">"Hostel  : "</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">hostel</span><span class="p">);</span>
+<span class="w">        </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="s">"Room No : "</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">roomNo</span><span class="p">);</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+
+<span class="kd">public</span><span class="w"> </span><span class="kd">class</span> <span class="nc">MultilevelDemo</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">public</span><span class="w"> </span><span class="kd">static</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">main</span><span class="p">(</span><span class="n">String</span><span class="o">[]</span><span class="w"> </span><span class="n">args</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">Hosteller</span><span class="w"> </span><span class="n">h</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">Hosteller</span><span class="p">();</span>
+<span class="w">        </span><span class="n">h</span><span class="p">.</span><span class="na">name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"Manpreet"</span><span class="p">;</span>
+<span class="w">        </span><span class="n">h</span><span class="p">.</span><span class="na">rollNo</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">115</span><span class="p">;</span>
+<span class="w">        </span><span class="n">h</span><span class="p">.</span><span class="na">course</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"BCA"</span><span class="p">;</span>
+<span class="w">        </span><span class="n">h</span><span class="p">.</span><span class="na">hostel</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"Ranjit Hostel"</span><span class="p">;</span>
+<span class="w">        </span><span class="n">h</span><span class="p">.</span><span class="na">roomNo</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">24</span><span class="p">;</span>
+
+<span class="w">        </span><span class="n">h</span><span class="p">.</span><span class="na">showName</span><span class="p">();</span>
+<span class="w">        </span><span class="n">h</span><span class="p">.</span><span class="na">showStudent</span><span class="p">();</span>
+<span class="w">        </span><span class="n">h</span><span class="p">.</span><span class="na">showHostel</span><span class="p">();</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre><textarea class="raw" hidden readonly>class Person {
+    String name;
+
+    void showName() {
+        System.out.println(&quot;Name    : &quot; + name);
+    }
+}
+
+class Student extends Person {
+    int rollNo;
+    String course;
+
+    void showStudent() {
+        System.out.println(&quot;Roll No : &quot; + rollNo);
+        System.out.println(&quot;Course  : &quot; + course);
+    }
+}
+
+class Hosteller extends Student {
+    String hostel;
+    int roomNo;
+
+    void showHostel() {
+        System.out.println(&quot;Hostel  : &quot; + hostel);
+        System.out.println(&quot;Room No : &quot; + roomNo);
+    }
+}
+
+public class MultilevelDemo {
+    public static void main(String[] args) {
+        Hosteller h = new Hosteller();
+        h.name = &quot;Manpreet&quot;;
+        h.rollNo = 115;
+        h.course = &quot;BCA&quot;;
+        h.hostel = &quot;Ranjit Hostel&quot;;
+        h.roomNo = 24;
+
+        h.showName();
+        h.showStudent();
+        h.showHostel();
+    }
+}
+</textarea></div></div></section>
+<section class="card"><h2>Output</h2><p class="muted small">Actual output of the program, compiled and run with a real JDK while this website was being prepared.</p><div class="outbox"><pre class="out">Name    : Manpreet
+Roll No : 115
+Course  : BCA
+Hostel  : Ranjit Hostel
+Room No : 24
+</pre></div><p class="muted small">This output matches the output printed in the book.</p></section>
+<section class="card"><h2>How the program works</h2><p>Only one object, h, is created, and it belongs to the lowest class, Hosteller. The five assignment statements store values in data members that are declared in three different classes: name in Person, rollNo and course in Student, and hostel and roomNo in Hosteller. The call h.showName() executes the method of Person and displays the first line. The call h.showStudent() executes the method of Student and displays the second and third lines, and the call h.showHostel() executes the method of Hosteller and displays the last two lines.</p>
+<p>The members accumulate as the hierarchy goes down. Each class has the members that it declares and, in addition, all the members of the classes above it, as given in Table 6.3.</p></section>
+<section class="card runner" data-runner='{&quot;id&quot;: &quot;p6-6&quot;, &quot;main&quot;: &quot;MultilevelDemo&quot;, &quot;files&quot;: {&quot;MultilevelDemo.java&quot;: &quot;class Person {\n    String name;\n\n    void showName() {\n        System.out.println(\&quot;Name    : \&quot; + name);\n    }\n}\n\nclass Student extends Person {\n    int rollNo;\n    String course;\n\n    void showStudent() {\n        System.out.println(\&quot;Roll No : \&quot; + rollNo);\n        System.out.println(\&quot;Course  : \&quot; + course);\n    }\n}\n\nclass Hosteller extends Student {\n    String hostel;\n    int roomNo;\n\n    void showHostel() {\n        System.out.println(\&quot;Hostel  : \&quot; + hostel);\n        System.out.println(\&quot;Room No : \&quot; + roomNo);\n    }\n}\n\npublic class MultilevelDemo {\n    public static void main(String[] args) {\n        Hosteller h = new Hosteller();\n        h.name = \&quot;Manpreet\&quot;;\n        h.rollNo = 115;\n        h.course = \&quot;BCA\&quot;;\n        h.hostel = \&quot;Ranjit Hostel\&quot;;\n        h.roomNo = 24;\n\n        h.showName();\n        h.showStudent();\n        h.showHostel();\n    }\n}\n&quot;}, &quot;args&quot;: [], &quot;stdin&quot;: &quot;&quot;, &quot;inputs&quot;: {}, &quot;outputs&quot;: []}'>
+<h2 id="run">Run it yourself</h2>
+<p class="muted small">The program is compiled and run by a real Java compiler (javac) and Java virtual machine inside your browser. You can edit the code before running it. The first run takes a few seconds while Java loads.</p>
+<div class="editor"></div>
+<details class="opts">
+<summary>Program input</summary>
+<label class="lbl">Command-line arguments</label>
+<input class="io" data-args type="text" value="" placeholder="for example: Simran BCA" spellcheck="false">
+<label class="lbl">Keyboard input (System.in)</label>
+<p class="muted small">Leave empty if the program does not read from the keyboard.</p>
+<textarea class="io" data-stdin rows="2" spellcheck="false"></textarea>
+
+</details>
+<div class="run-bar">
+<button type="button" class="btn primary" data-run>Run Program</button>
+<button type="button" class="btn" data-reset>Reset code</button>
+<span class="status" role="status" aria-live="polite"></span>
+</div>
+<div class="term-wrap" hidden><div class="out-title">Output</div><pre class="term"></pre><div class="files-out"></div></div>
+</section>
+<section class="card"><h2>Compile and run on your computer</h2><p>Save the file(s) in one folder with exactly the names shown above, open a terminal in that folder and type:</p><pre class="plain">javac MultilevelDemo.java
+java MultilevelDemo</pre><p class="muted small">See <a href="setup.html">Setup</a> to install the JDK and Visual Studio Code.</p></section>
+<nav class="pn" aria-label="Previous and next"><a class="prev" href="p6-5.html"><span>← Previous</span>Program 6.5: Reaching a Private Data Member through a Public Method</a><a class="next" href="p6-7.html"><span>Next →</span>Program 6.7: Order of Execution of Constructors</a></nav>
+</main>
+<footer class="foot"><div class="wrap">
+<p>Appendix to <em>Fundamentals of Java Programming</em> by Dr. Puneet Kumar.</p>
+<p class="small">Programs run in your own browser. Nothing you type is sent to any server.</p>
+</div></footer>
+<script src="assets/site.js"></script><script src="assets/runner.js"></script>
+</body>
+</html>

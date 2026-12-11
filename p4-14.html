@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Program 4.14: Returning the Delimiters as Tokens · Java Practicals</title>
+<meta name="description" content="An arithmetic expression is divided into tokens twice, first without the delimiters and then with them.">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap top-in">
+    <a class="brand" href="index.html"><span class="logo" aria-hidden="true">J</span><span>Java Practicals</span></a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav id="nav" class="nav"><a href="index.html">Home</a><a href="setup.html">Setup</a><a href="chapters.html" aria-current=page>Programs</a><a href="labs.html">Lab Practicals</a><a href="compiler.html">Compiler</a><a href="downloads.html">Downloads</a></nav>
+    <form class="search" role="search" action="search.html">
+      <input type="search" name="q" placeholder="Search programs…" aria-label="Search programs" autocomplete="off">
+      <div class="search-pop" hidden></div>
+    </form>
+  </div>
+</header>
+<main id="main" class="wrap">
+<p class="crumbs"><a href="chapters.html">Chapter Programs</a> › <a href="ch04.html">Chapter 4</a></p>
+<p class="kicker">Chapter 4 · Strings</p>
+<h1><span class="num">Program 4.14</span> Returning the Delimiters as Tokens</h1>
+<p class="chips"><span class="chip book">From the book</span> <span class="chip ok">Runs in browser</span></p>
+<section class="card"><h2>Aim</h2><p>An arithmetic expression is divided into tokens twice, first without the delimiters and then with them.</p><p class="muted small">Book section: 4.7  String Tokenizer</p></section>
+<section class="card"><h2>Program</h2><div class="codebox"><div class="pane" data-pane="0"><div class="code-head"><span class="fname">TokenReturnDelims.java</span><span class="btns"><button type="button" class="btn sm" data-copy>Copy</button><button type="button" class="btn sm" data-download="TokenReturnDelims.java">Download</button></span></div><pre class="code"><code><span class="kn">import</span><span class="w"> </span><span class="nn">java.util.StringTokenizer</span><span class="p">;</span>
+
+<span class="kd">public</span><span class="w"> </span><span class="kd">class</span> <span class="nc">TokenReturnDelims</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">public</span><span class="w"> </span><span class="kd">static</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">main</span><span class="p">(</span><span class="n">String</span><span class="o">[]</span><span class="w"> </span><span class="n">args</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">String</span><span class="w"> </span><span class="n">expression</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"45+30-12"</span><span class="p">;</span>
+
+<span class="w">        </span><span class="n">StringTokenizer</span><span class="w"> </span><span class="n">st1</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">StringTokenizer</span><span class="p">(</span><span class="n">expression</span><span class="p">,</span><span class="w"> </span><span class="s">"+-"</span><span class="p">);</span>
+<span class="w">        </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="s">"Without delimiters : "</span>
+<span class="w">                </span><span class="o">+</span><span class="w"> </span><span class="n">st1</span><span class="p">.</span><span class="na">countTokens</span><span class="p">()</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="s">" tokens"</span><span class="p">);</span>
+<span class="w">        </span><span class="k">while</span><span class="w"> </span><span class="p">(</span><span class="n">st1</span><span class="p">.</span><span class="na">hasMoreTokens</span><span class="p">())</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="n">st1</span><span class="p">.</span><span class="na">nextToken</span><span class="p">());</span>
+<span class="w">        </span><span class="p">}</span>
+
+<span class="w">        </span><span class="n">StringTokenizer</span><span class="w"> </span><span class="n">st2</span><span class="w"> </span><span class="o">=</span>
+<span class="w">                </span><span class="k">new</span><span class="w"> </span><span class="n">StringTokenizer</span><span class="p">(</span><span class="n">expression</span><span class="p">,</span><span class="w"> </span><span class="s">"+-"</span><span class="p">,</span><span class="w"> </span><span class="kc">true</span><span class="p">);</span>
+<span class="w">        </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="s">"With delimiters    : "</span>
+<span class="w">                </span><span class="o">+</span><span class="w"> </span><span class="n">st2</span><span class="p">.</span><span class="na">countTokens</span><span class="p">()</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="s">" tokens"</span><span class="p">);</span>
+<span class="w">        </span><span class="k">while</span><span class="w"> </span><span class="p">(</span><span class="n">st2</span><span class="p">.</span><span class="na">hasMoreTokens</span><span class="p">())</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="n">st2</span><span class="p">.</span><span class="na">nextToken</span><span class="p">());</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre><textarea class="raw" hidden readonly>import java.util.StringTokenizer;
+
+public class TokenReturnDelims {
+    public static void main(String[] args) {
+        String expression = &quot;45+30-12&quot;;
+
+        StringTokenizer st1 = new StringTokenizer(expression, &quot;+-&quot;);
+        System.out.println(&quot;Without delimiters : &quot;
+                + st1.countTokens() + &quot; tokens&quot;);
+        while (st1.hasMoreTokens()) {
+            System.out.println(st1.nextToken());
+        }
+
+        StringTokenizer st2 =
+                new StringTokenizer(expression, &quot;+-&quot;, true);
+        System.out.println(&quot;With delimiters    : &quot;
+                + st2.countTokens() + &quot; tokens&quot;);
+        while (st2.hasMoreTokens()) {
+            System.out.println(st2.nextToken());
+        }
+    }
+}
+</textarea></div></div></section>
+<section class="card"><h2>Output</h2><p class="muted small">Actual output of the program, compiled and run with a real JDK while this website was being prepared.</p><div class="outbox"><pre class="out">Without delimiters : 3 tokens
+45
+30
+12
+With delimiters    : 5 tokens
+45
++
+30
+-
+12
+</pre></div><p class="muted small">This output matches the output printed in the book.</p></section>
+<section class="card"><h2>How the program works</h2><p>The string tokenizer st1 is created with the delimiters + and -, which are not returned. It therefore has the three tokens 45, 30 and 12, and countTokens() returns 3. The string tokenizer st2 is created for the same string with returnDelims as true, so the two delimiters are also returned as tokens. It has five tokens, and the loop displays 45, +, 30, - and 12 in the order in which they occur in the string.</p>
+<p>The third constructor is thus useful when the delimiters themselves carry a meaning, as the operators of an arithmetic expression do.</p>
+<p>The StringTokenizer class is a legacy class, that is, a class of the early versions of Java that is retained so that older programs continue to work. For new programs, the split() method of the String class is generally recommended in its place. The split() method divides a string at a given delimiter and returns all the parts together as an array of strings:</p>
+<pre class="plain">String[] parts = &quot;101,Harpreet Singh,BCA,Amritsar&quot;.split(&quot;,&quot;);</pre>
+<p>In this array, parts[0] is 101 and parts[3] is Amritsar.</p>
+<p>SUMMARY</p>
+<ul><li>A string is a sequence of characters that is treated as a single unit. In Java, a string is an object of the String class of the java.lang package, and its characters are numbered from index 0 to one less than its length.</li><li>A string is declared in two ways: with a string literal and with the new keyword. A string literal is kept in the string constant pool, where two equal literals share one object, whereas the new keyword always creates a separate object in the heap.</li><li>A String variable is a reference variable. It holds the reference of a string object and not the characters of the string.</li><li>A String object is immutable, which means that its characters cannot be changed after it is created. Methods such as concat() and toUpperCase() return a new string, and the result is available only when it is assigned to a variable.</li><li>Strings are immutable so that they can be shared in the string constant pool, kept secure, used safely by several threads and passed safely to methods. The classes StringBuffer and StringBuilder provide mutable strings.</li><li>The equals() method compares the characters of two strings and is case-sensitive. The equalsIgnoreCase() method makes the same comparison without considering the case of the letters.</li><li>The == operator compares the references held in two String variables. It gives true only when both variables refer to the same object, so it is not used for comparing the content of strings.</li><li>The compareTo() method compares two strings in dictionary order. It returns zero when the strings are equal, a negative value when the first string comes before the second, and a positive value when it comes after.</li><li>The value returned by compareTo() is the difference of the Unicode values of the first unequal characters or, when no such characters exist, the difference of the lengths of the two strings.</li><li>String concatenation joins strings end to end. The + and += operators join a string with a string or with a value of any other type, and an expression with several + operators is evaluated from left to right.</li><li>The concat() method joins the string passed as its argument at the end of another string. It accepts only a string and returns the result as a new string.</li><li>The substring() method returns a part of a string. The form substring(beginIndex) extends to the end of the string, and the form substring(beginIndex, endIndex) ends at the index endIndex - 1. An invalid index raises StringIndexOutOfBoundsException.</li><li>A string tokenizer is an object of the StringTokenizer class of the java.util package. It divides a string into tokens at the delimiters, and its tokens are taken with the methods hasMoreTokens() and nextToken().</li><li>The StringTokenizer class is a legacy class, and the split() method of the String class is generally recommended for new programs.</li></ul>
+<p>GLOSSARY</p>
+<ul><li>String: A sequence of characters that is treated as a single unit; in Java, it is an object of the String class.</li><li>Index: The number that gives the position of a character in a string; the index of the first character is 0.</li><li>Reference variable: A variable that holds the reference (address) of an object and not the object itself.</li><li>String literal: A sequence of characters enclosed in double quotes, such as &quot;Amritsar&quot;.</li><li>Heap: The area of memory, managed by the JVM, in which the objects of a program are kept.</li><li>String constant pool: The special area of the heap in which string literals are kept, so that equal literals share one object.</li><li>Empty string: A string that has no characters and whose length is 0.</li><li>Immutable string: A string whose characters cannot be changed after the string object has been created.</li><li>String comparison: The operation of checking whether two strings are equal or which of them comes first in dictionary order.</li><li>Case-sensitive comparison: A comparison in which a capital letter and the corresponding small letter are treated as different characters.</li><li>Lexicographical order: The order in which words are arranged in a dictionary, decided by the Unicode values of the characters.</li><li>Unicode: The international standard that gives a unique number to every character.</li><li>String concatenation: The operation of joining two or more strings end to end to form a single string.</li><li>Substring: A part of a string that is made up of consecutive characters of that string.</li><li>Exception: An abnormal condition that arises while a program runs and disturbs its normal flow.</li><li>String tokenizer: An object of the StringTokenizer class that divides a string into tokens.</li><li>Token: A piece of a string that is separated from the other pieces by delimiters.</li><li>Delimiter: A character that marks the end of one token and the beginning of the next token.</li><li>Legacy class: A class of the early versions of Java that is retained so that older programs continue to work.</li></ul>
+<p>QUESTIONS</p></section>
+<section class="card runner" data-runner='{&quot;id&quot;: &quot;p4-14&quot;, &quot;main&quot;: &quot;TokenReturnDelims&quot;, &quot;files&quot;: {&quot;TokenReturnDelims.java&quot;: &quot;import java.util.StringTokenizer;\n\npublic class TokenReturnDelims {\n    public static void main(String[] args) {\n        String expression = \&quot;45+30-12\&quot;;\n\n        StringTokenizer st1 = new StringTokenizer(expression, \&quot;+-\&quot;);\n        System.out.println(\&quot;Without delimiters : \&quot;\n                + st1.countTokens() + \&quot; tokens\&quot;);\n        while (st1.hasMoreTokens()) {\n            System.out.println(st1.nextToken());\n        }\n\n        StringTokenizer st2 =\n                new StringTokenizer(expression, \&quot;+-\&quot;, true);\n        System.out.println(\&quot;With delimiters    : \&quot;\n                + st2.countTokens() + \&quot; tokens\&quot;);\n        while (st2.hasMoreTokens()) {\n            System.out.println(st2.nextToken());\n        }\n    }\n}\n&quot;}, &quot;args&quot;: [], &quot;stdin&quot;: &quot;&quot;, &quot;inputs&quot;: {}, &quot;outputs&quot;: []}'>
+<h2 id="run">Run it yourself</h2>
+<p class="muted small">The program is compiled and run by a real Java compiler (javac) and Java virtual machine inside your browser. You can edit the code before running it. The first run takes a few seconds while Java loads.</p>
+<div class="editor"></div>
+<details class="opts">
+<summary>Program input</summary>
+<label class="lbl">Command-line arguments</label>
+<input class="io" data-args type="text" value="" placeholder="for example: Simran BCA" spellcheck="false">
+<label class="lbl">Keyboard input (System.in)</label>
+<p class="muted small">Leave empty if the program does not read from the keyboard.</p>
+<textarea class="io" data-stdin rows="2" spellcheck="false"></textarea>
+
+</details>
+<div class="run-bar">
+<button type="button" class="btn primary" data-run>Run Program</button>
+<button type="button" class="btn" data-reset>Reset code</button>
+<span class="status" role="status" aria-live="polite"></span>
+</div>
+<div class="term-wrap" hidden><div class="out-title">Output</div><pre class="term"></pre><div class="files-out"></div></div>
+</section>
+<section class="card"><h2>Compile and run on your computer</h2><p>Save the file(s) in one folder with exactly the names shown above, open a terminal in that folder and type:</p><pre class="plain">javac TokenReturnDelims.java
+java TokenReturnDelims</pre><p class="muted small">See <a href="setup.html">Setup</a> to install the JDK and Visual Studio Code.</p></section>
+<nav class="pn" aria-label="Previous and next"><a class="prev" href="p4-13.html"><span>← Previous</span>Program 4.13: Dividing a Record with the Comma as the Delimiter</a><a class="next" href="s4-E.html"><span>Next →</span>Snippet 4.E: The Three Constructors of StringTokenizer</a></nav>
+</main>
+<footer class="foot"><div class="wrap">
+<p>Appendix to <em>Fundamentals of Java Programming</em> by Dr. Puneet Kumar.</p>
+<p class="small">Programs run in your own browser. Nothing you type is sent to any server.</p>
+</div></footer>
+<script src="assets/site.js"></script><script src="assets/runner.js"></script>
+</body>
+</html>

@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Program 4.3: Demonstrating the Immutable Nature of a String · Java Practicals</title>
+<meta name="description" content="The methods concat() and toUpperCase() are called on a string, first without assigning the result and then after assigning it.">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap top-in">
+    <a class="brand" href="index.html"><span class="logo" aria-hidden="true">J</span><span>Java Practicals</span></a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav id="nav" class="nav"><a href="index.html">Home</a><a href="setup.html">Setup</a><a href="chapters.html" aria-current=page>Programs</a><a href="labs.html">Lab Practicals</a><a href="compiler.html">Compiler</a><a href="downloads.html">Downloads</a></nav>
+    <form class="search" role="search" action="search.html">
+      <input type="search" name="q" placeholder="Search programs…" aria-label="Search programs" autocomplete="off">
+      <div class="search-pop" hidden></div>
+    </form>
+  </div>
+</header>
+<main id="main" class="wrap">
+<p class="crumbs"><a href="chapters.html">Chapter Programs</a> › <a href="ch04.html">Chapter 4</a></p>
+<p class="kicker">Chapter 4 · Strings</p>
+<h1><span class="num">Program 4.3</span> Demonstrating the Immutable Nature of a String</h1>
+<p class="chips"><span class="chip book">From the book</span> <span class="chip ok">Runs in browser</span></p>
+<section class="card"><h2>Aim</h2><p>The methods concat() and toUpperCase() are called on a string, first without assigning the result and then after assigning it.</p><p class="muted small">Book section: 4.3  Immutable String</p></section>
+<section class="card"><h2>Program</h2><div class="codebox"><div class="pane" data-pane="0"><div class="code-head"><span class="fname">ImmutableDemo.java</span><span class="btns"><button type="button" class="btn sm" data-copy>Copy</button><button type="button" class="btn sm" data-download="ImmutableDemo.java">Download</button></span></div><pre class="code"><code><span class="kd">public</span><span class="w"> </span><span class="kd">class</span> <span class="nc">ImmutableDemo</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">public</span><span class="w"> </span><span class="kd">static</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">main</span><span class="p">(</span><span class="n">String</span><span class="o">[]</span><span class="w"> </span><span class="n">args</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">String</span><span class="w"> </span><span class="n">name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"Harpreet"</span><span class="p">;</span>
+<span class="w">        </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="s">"Original string     : "</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">name</span><span class="p">);</span>
+
+<span class="w">        </span><span class="n">name</span><span class="p">.</span><span class="na">concat</span><span class="p">(</span><span class="s">" Singh"</span><span class="p">);</span>
+<span class="w">        </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="s">"After concat()      : "</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">name</span><span class="p">);</span>
+
+<span class="w">        </span><span class="n">name</span><span class="p">.</span><span class="na">toUpperCase</span><span class="p">();</span>
+<span class="w">        </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="s">"After toUpperCase() : "</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">name</span><span class="p">);</span>
+
+<span class="w">        </span><span class="n">String</span><span class="w"> </span><span class="n">upper</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">name</span><span class="p">.</span><span class="na">toUpperCase</span><span class="p">();</span>
+<span class="w">        </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="s">"New string          : "</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">upper</span><span class="p">);</span>
+<span class="w">        </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="s">"Original string     : "</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">name</span><span class="p">);</span>
+
+<span class="w">        </span><span class="n">name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">name</span><span class="p">.</span><span class="na">concat</span><span class="p">(</span><span class="s">" Singh"</span><span class="p">);</span>
+<span class="w">        </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="s">"After assignment    : "</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">name</span><span class="p">);</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre><textarea class="raw" hidden readonly>public class ImmutableDemo {
+    public static void main(String[] args) {
+        String name = &quot;Harpreet&quot;;
+        System.out.println(&quot;Original string     : &quot; + name);
+
+        name.concat(&quot; Singh&quot;);
+        System.out.println(&quot;After concat()      : &quot; + name);
+
+        name.toUpperCase();
+        System.out.println(&quot;After toUpperCase() : &quot; + name);
+
+        String upper = name.toUpperCase();
+        System.out.println(&quot;New string          : &quot; + upper);
+        System.out.println(&quot;Original string     : &quot; + name);
+
+        name = name.concat(&quot; Singh&quot;);
+        System.out.println(&quot;After assignment    : &quot; + name);
+    }
+}
+</textarea></div></div></section>
+<section class="card"><h2>Output</h2><p class="muted small">Actual output of the program, compiled and run with a real JDK while this website was being prepared.</p><div class="outbox"><pre class="out">Original string     : Harpreet
+After concat()      : Harpreet
+After toUpperCase() : Harpreet
+New string          : HARPREET
+Original string     : Harpreet
+After assignment    : Harpreet Singh
+</pre></div><p class="muted small">This output matches the output printed in the book.</p></section>
+<section class="card"><h2>How the program works</h2><p>The first line displays the original string Harpreet. The statement name.concat(&quot; Singh&quot;); creates the string Harpreet Singh, but the result is not assigned to any variable, so the second line again displays Harpreet. The statement name.toUpperCase(); behaves in the same way, and the third line also displays Harpreet.</p>
+<p>The statement String upper = name.toUpperCase(); stores the reference of the new string in the variable upper, so the fourth line displays HARPREET, while the fifth line shows that name is still Harpreet. The last assignment stores the result of concat() in name itself. The variable name now refers to the new object, and the sixth line displays Harpreet Singh.</p>
+<p>The memory before and after the statement name = name.concat(&quot; Singh&quot;); is shown in Fig. 4.3.</p></section>
+<section class="card runner" data-runner='{&quot;id&quot;: &quot;p4-3&quot;, &quot;main&quot;: &quot;ImmutableDemo&quot;, &quot;files&quot;: {&quot;ImmutableDemo.java&quot;: &quot;public class ImmutableDemo {\n    public static void main(String[] args) {\n        String name = \&quot;Harpreet\&quot;;\n        System.out.println(\&quot;Original string     : \&quot; + name);\n\n        name.concat(\&quot; Singh\&quot;);\n        System.out.println(\&quot;After concat()      : \&quot; + name);\n\n        name.toUpperCase();\n        System.out.println(\&quot;After toUpperCase() : \&quot; + name);\n\n        String upper = name.toUpperCase();\n        System.out.println(\&quot;New string          : \&quot; + upper);\n        System.out.println(\&quot;Original string     : \&quot; + name);\n\n        name = name.concat(\&quot; Singh\&quot;);\n        System.out.println(\&quot;After assignment    : \&quot; + name);\n    }\n}\n&quot;}, &quot;args&quot;: [], &quot;stdin&quot;: &quot;&quot;, &quot;inputs&quot;: {}, &quot;outputs&quot;: []}'>
+<h2 id="run">Run it yourself</h2>
+<p class="muted small">The program is compiled and run by a real Java compiler (javac) and Java virtual machine inside your browser. You can edit the code before running it. The first run takes a few seconds while Java loads.</p>
+<div class="editor"></div>
+<details class="opts">
+<summary>Program input</summary>
+<label class="lbl">Command-line arguments</label>
+<input class="io" data-args type="text" value="" placeholder="for example: Simran BCA" spellcheck="false">
+<label class="lbl">Keyboard input (System.in)</label>
+<p class="muted small">Leave empty if the program does not read from the keyboard.</p>
+<textarea class="io" data-stdin rows="2" spellcheck="false"></textarea>
+
+</details>
+<div class="run-bar">
+<button type="button" class="btn primary" data-run>Run Program</button>
+<button type="button" class="btn" data-reset>Reset code</button>
+<span class="status" role="status" aria-live="polite"></span>
+</div>
+<div class="term-wrap" hidden><div class="out-title">Output</div><pre class="term"></pre><div class="files-out"></div></div>
+</section>
+<section class="card"><h2>Compile and run on your computer</h2><p>Save the file(s) in one folder with exactly the names shown above, open a terminal in that folder and type:</p><pre class="plain">javac ImmutableDemo.java
+java ImmutableDemo</pre><p class="muted small">See <a href="setup.html">Setup</a> to install the JDK and Visual Studio Code.</p></section>
+<nav class="pn" aria-label="Previous and next"><a class="prev" href="p4-2.html"><span>← Previous</span>Program 4.2: Declaring Strings in Two Ways</a><a class="next" href="s4-B.html"><span>Next →</span>Snippet 4.B: The Result of concat() Must Be Stored</a></nav>
+</main>
+<footer class="foot"><div class="wrap">
+<p>Appendix to <em>Fundamentals of Java Programming</em> by Dr. Puneet Kumar.</p>
+<p class="small">Programs run in your own browser. Nothing you type is sent to any server.</p>
+</div></footer>
+<script src="assets/site.js"></script><script src="assets/runner.js"></script>
+</body>
+</html>

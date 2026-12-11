@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Program 5.9: Parameterized Constructor · Java Practicals</title>
+<meta name="description" content="Two accounts are created here with different initial values, which are passed to a parameterized constructor.">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap top-in">
+    <a class="brand" href="index.html"><span class="logo" aria-hidden="true">J</span><span>Java Practicals</span></a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav id="nav" class="nav"><a href="index.html">Home</a><a href="setup.html">Setup</a><a href="chapters.html" aria-current=page>Programs</a><a href="labs.html">Lab Practicals</a><a href="compiler.html">Compiler</a><a href="downloads.html">Downloads</a></nav>
+    <form class="search" role="search" action="search.html">
+      <input type="search" name="q" placeholder="Search programs…" aria-label="Search programs" autocomplete="off">
+      <div class="search-pop" hidden></div>
+    </form>
+  </div>
+</header>
+<main id="main" class="wrap">
+<p class="crumbs"><a href="chapters.html">Chapter Programs</a> › <a href="ch05.html">Chapter 5</a></p>
+<p class="kicker">Chapter 5 · Classes</p>
+<h1><span class="num">Program 5.9</span> Parameterized Constructor</h1>
+<p class="chips"><span class="chip book">From the book</span> <span class="chip ok">Runs in browser</span></p>
+<section class="card"><h2>Aim</h2><p>Two accounts are created here with different initial values, which are passed to a parameterized constructor.</p><p class="muted small">Book section: 5.5.2 Parameterized Constructor</p></section>
+<section class="card"><h2>Program</h2><div class="codebox"><div class="pane" data-pane="0"><div class="code-head"><span class="fname">ParamConstructorDemo.java</span><span class="btns"><button type="button" class="btn sm" data-copy>Copy</button><button type="button" class="btn sm" data-download="ParamConstructorDemo.java">Download</button></span></div><pre class="code"><code><span class="kd">class</span> <span class="nc">Account</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">accNo</span><span class="p">;</span>
+<span class="w">    </span><span class="n">String</span><span class="w"> </span><span class="n">name</span><span class="p">;</span>
+<span class="w">    </span><span class="kt">double</span><span class="w"> </span><span class="n">balance</span><span class="p">;</span>
+
+<span class="w">    </span><span class="n">Account</span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">a</span><span class="p">,</span><span class="w"> </span><span class="n">String</span><span class="w"> </span><span class="n">n</span><span class="p">,</span><span class="w"> </span><span class="kt">double</span><span class="w"> </span><span class="n">b</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">accNo</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">a</span><span class="p">;</span>
+<span class="w">        </span><span class="n">name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">n</span><span class="p">;</span>
+<span class="w">        </span><span class="n">balance</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">b</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="kt">void</span><span class="w"> </span><span class="nf">display</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="s">"Account No : "</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">accNo</span><span class="p">);</span>
+<span class="w">        </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="s">"Name       : "</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">name</span><span class="p">);</span>
+<span class="w">        </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="s">"Balance    : "</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">balance</span><span class="p">);</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+
+<span class="kd">public</span><span class="w"> </span><span class="kd">class</span> <span class="nc">ParamConstructorDemo</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">public</span><span class="w"> </span><span class="kd">static</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">main</span><span class="p">(</span><span class="n">String</span><span class="o">[]</span><span class="w"> </span><span class="n">args</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">Account</span><span class="w"> </span><span class="n">a1</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">Account</span><span class="p">(</span><span class="mi">5001</span><span class="p">,</span><span class="w"> </span><span class="s">"Gurpreet"</span><span class="p">,</span><span class="w"> </span><span class="mf">12000.0</span><span class="p">);</span>
+<span class="w">        </span><span class="n">Account</span><span class="w"> </span><span class="n">a2</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">Account</span><span class="p">(</span><span class="mi">5002</span><span class="p">,</span><span class="w"> </span><span class="s">"Manpreet"</span><span class="p">,</span><span class="w"> </span><span class="mf">8500.5</span><span class="p">);</span>
+
+<span class="w">        </span><span class="n">a1</span><span class="p">.</span><span class="na">display</span><span class="p">();</span>
+<span class="w">        </span><span class="n">a2</span><span class="p">.</span><span class="na">display</span><span class="p">();</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre><textarea class="raw" hidden readonly>class Account {
+    int accNo;
+    String name;
+    double balance;
+
+    Account(int a, String n, double b) {
+        accNo = a;
+        name = n;
+        balance = b;
+    }
+
+    void display() {
+        System.out.println(&quot;Account No : &quot; + accNo);
+        System.out.println(&quot;Name       : &quot; + name);
+        System.out.println(&quot;Balance    : &quot; + balance);
+    }
+}
+
+public class ParamConstructorDemo {
+    public static void main(String[] args) {
+        Account a1 = new Account(5001, &quot;Gurpreet&quot;, 12000.0);
+        Account a2 = new Account(5002, &quot;Manpreet&quot;, 8500.5);
+
+        a1.display();
+        a2.display();
+    }
+}
+</textarea></div></div></section>
+<section class="card"><h2>Output</h2><p class="muted small">Actual output of the program, compiled and run with a real JDK while this website was being prepared.</p><div class="outbox"><pre class="out">Account No : 5001
+Name       : Gurpreet
+Balance    : 12000.0
+Account No : 5002
+Name       : Manpreet
+Balance    : 8500.5
+</pre></div><p class="muted small">This output matches the output printed in the book.</p></section>
+<section class="card"><h2>How the program works</h2><p>When a1 is created, the arguments 5001, Gurpreet and 12000.0 are copied into the parameters a, n and b, and the constructor stores them in accNo, name and balance. The object a2 is created with the arguments 5002, Manpreet and 8500.5 in the same manner. The two calls of display() show that each object holds the values with which it was created.</p>
+<p>The compiler supplies the default constructor only when a class declares no constructor. Once any constructor is declared in a class, the compiler does not supply one. The class Account of Program 5.9 declares a parameterized constructor, so it has no constructor without parameters.</p></section>
+<section class="card runner" data-runner='{&quot;id&quot;: &quot;p5-9&quot;, &quot;main&quot;: &quot;ParamConstructorDemo&quot;, &quot;files&quot;: {&quot;ParamConstructorDemo.java&quot;: &quot;class Account {\n    int accNo;\n    String name;\n    double balance;\n\n    Account(int a, String n, double b) {\n        accNo = a;\n        name = n;\n        balance = b;\n    }\n\n    void display() {\n        System.out.println(\&quot;Account No : \&quot; + accNo);\n        System.out.println(\&quot;Name       : \&quot; + name);\n        System.out.println(\&quot;Balance    : \&quot; + balance);\n    }\n}\n\npublic class ParamConstructorDemo {\n    public static void main(String[] args) {\n        Account a1 = new Account(5001, \&quot;Gurpreet\&quot;, 12000.0);\n        Account a2 = new Account(5002, \&quot;Manpreet\&quot;, 8500.5);\n\n        a1.display();\n        a2.display();\n    }\n}\n&quot;}, &quot;args&quot;: [], &quot;stdin&quot;: &quot;&quot;, &quot;inputs&quot;: {}, &quot;outputs&quot;: []}'>
+<h2 id="run">Run it yourself</h2>
+<p class="muted small">The program is compiled and run by a real Java compiler (javac) and Java virtual machine inside your browser. You can edit the code before running it. The first run takes a few seconds while Java loads.</p>
+<div class="editor"></div>
+<details class="opts">
+<summary>Program input</summary>
+<label class="lbl">Command-line arguments</label>
+<input class="io" data-args type="text" value="" placeholder="for example: Simran BCA" spellcheck="false">
+<label class="lbl">Keyboard input (System.in)</label>
+<p class="muted small">Leave empty if the program does not read from the keyboard.</p>
+<textarea class="io" data-stdin rows="2" spellcheck="false"></textarea>
+
+</details>
+<div class="run-bar">
+<button type="button" class="btn primary" data-run>Run Program</button>
+<button type="button" class="btn" data-reset>Reset code</button>
+<span class="status" role="status" aria-live="polite"></span>
+</div>
+<div class="term-wrap" hidden><div class="out-title">Output</div><pre class="term"></pre><div class="files-out"></div></div>
+</section>
+<section class="card"><h2>Compile and run on your computer</h2><p>Save the file(s) in one folder with exactly the names shown above, open a terminal in that folder and type:</p><pre class="plain">javac ParamConstructorDemo.java
+java ParamConstructorDemo</pre><p class="muted small">See <a href="setup.html">Setup</a> to install the JDK and Visual Studio Code.</p></section>
+<section class="card"><h2>Common beginner error</h2><p>An object is created without arguments although the class has only a parameterized constructor. When the statement Account a3 = new Account(); is added to main() in Program 5.9, just before the statement a1.display();, the compiler displays the following message:</p>
+<pre class="plain">ParamConstructorDemo.java:24: error: constructor Account in class Account cannot be applied to given types;
+        Account a3 = new Account();
+                     ^
+  required: int,String,double
+  found:    no arguments
+  reason: actual and formal argument lists differ in length
+1 error</pre>
+<p>The message states that the only constructor of the class requires an int, a String and a double, whereas the statement supplies no arguments. The error is removed either by passing three arguments or by writing a constructor without parameters in the class in addition to the parameterized constructor. A class with more than one constructor is discussed in Section 5.7.</p>
+<p>The parameters of the constructor in Program 5.9 are named a, n and b, and these names do not show which values the parameters hold. The names accNo, name and balance are more meaningful, but they are already the names of the instance variables. The same names can be used for both with the help of the this keyword.</p></section>
+<nav class="pn" aria-label="Previous and next"><a class="prev" href="p5-8.html"><span>← Previous</span>Program 5.8: Default Constructor</a><a class="next" href="p5-10.html"><span>Next →</span>Program 5.10: Using this to Refer to Instance Variables</a></nav>
+</main>
+<footer class="foot"><div class="wrap">
+<p>Appendix to <em>Fundamentals of Java Programming</em> by Dr. Puneet Kumar.</p>
+<p class="small">Programs run in your own browser. Nothing you type is sent to any server.</p>
+</div></footer>
+<script src="assets/site.js"></script><script src="assets/runner.js"></script>
+</body>
+</html>

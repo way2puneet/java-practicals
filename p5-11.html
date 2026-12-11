@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Program 5.11: Passing and Returning the Current Object · Java Practicals</title>
+<meta name="description" content="The method deposit() returns the current object, and the method printPassbook() passes the current object to a method of another class.">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap top-in">
+    <a class="brand" href="index.html"><span class="logo" aria-hidden="true">J</span><span>Java Practicals</span></a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav id="nav" class="nav"><a href="index.html">Home</a><a href="setup.html">Setup</a><a href="chapters.html" aria-current=page>Programs</a><a href="labs.html">Lab Practicals</a><a href="compiler.html">Compiler</a><a href="downloads.html">Downloads</a></nav>
+    <form class="search" role="search" action="search.html">
+      <input type="search" name="q" placeholder="Search programs…" aria-label="Search programs" autocomplete="off">
+      <div class="search-pop" hidden></div>
+    </form>
+  </div>
+</header>
+<main id="main" class="wrap">
+<p class="crumbs"><a href="chapters.html">Chapter Programs</a> › <a href="ch05.html">Chapter 5</a></p>
+<p class="kicker">Chapter 5 · Classes</p>
+<h1><span class="num">Program 5.11</span> Passing and Returning the Current Object</h1>
+<p class="chips"><span class="chip book">From the book</span> <span class="chip ok">Runs in browser</span></p>
+<section class="card"><h2>Aim</h2><p>The method deposit() returns the current object, and the method printPassbook() passes the current object to a method of another class.</p><p class="muted small">Book section: 5.6  The this Keyword</p></section>
+<section class="card"><h2>Program</h2><div class="codebox"><div class="pane" data-pane="0"><div class="code-head"><span class="fname">ThisObjectDemo.java</span><span class="btns"><button type="button" class="btn sm" data-copy>Copy</button><button type="button" class="btn sm" data-download="ThisObjectDemo.java">Download</button></span></div><pre class="code"><code><span class="kd">class</span> <span class="nc">Passbook</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kt">void</span><span class="w"> </span><span class="nf">print</span><span class="p">(</span><span class="n">Account</span><span class="w"> </span><span class="n">a</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="s">"Account No : "</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">a</span><span class="p">.</span><span class="na">accNo</span><span class="p">);</span>
+<span class="w">        </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="s">"Balance    : "</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">a</span><span class="p">.</span><span class="na">balance</span><span class="p">);</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+
+<span class="kd">class</span> <span class="nc">Account</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">accNo</span><span class="p">;</span>
+<span class="w">    </span><span class="kt">double</span><span class="w"> </span><span class="n">balance</span><span class="p">;</span>
+
+<span class="w">    </span><span class="n">Account</span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">accNo</span><span class="p">,</span><span class="w"> </span><span class="kt">double</span><span class="w"> </span><span class="n">balance</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">this</span><span class="p">.</span><span class="na">accNo</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">accNo</span><span class="p">;</span>
+<span class="w">        </span><span class="k">this</span><span class="p">.</span><span class="na">balance</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">balance</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="n">Account</span><span class="w"> </span><span class="nf">deposit</span><span class="p">(</span><span class="kt">double</span><span class="w"> </span><span class="n">amount</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">balance</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">balance</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">amount</span><span class="p">;</span>
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="k">this</span><span class="p">;</span><span class="w">        </span><span class="c1">// returns the current object</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="kt">void</span><span class="w"> </span><span class="nf">printPassbook</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">Passbook</span><span class="w"> </span><span class="n">p</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">Passbook</span><span class="p">();</span>
+<span class="w">        </span><span class="n">p</span><span class="p">.</span><span class="na">print</span><span class="p">(</span><span class="k">this</span><span class="p">);</span><span class="w">      </span><span class="c1">// passes the current object</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+
+<span class="kd">public</span><span class="w"> </span><span class="kd">class</span> <span class="nc">ThisObjectDemo</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">public</span><span class="w"> </span><span class="kd">static</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">main</span><span class="p">(</span><span class="n">String</span><span class="o">[]</span><span class="w"> </span><span class="n">args</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">Account</span><span class="w"> </span><span class="n">a1</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">Account</span><span class="p">(</span><span class="mi">5001</span><span class="p">,</span><span class="w"> </span><span class="mf">12000.0</span><span class="p">);</span>
+
+<span class="w">        </span><span class="n">a1</span><span class="p">.</span><span class="na">deposit</span><span class="p">(</span><span class="mf">2000.0</span><span class="p">).</span><span class="na">deposit</span><span class="p">(</span><span class="mf">500.0</span><span class="p">);</span>
+<span class="w">        </span><span class="n">a1</span><span class="p">.</span><span class="na">printPassbook</span><span class="p">();</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre><textarea class="raw" hidden readonly>class Passbook {
+    void print(Account a) {
+        System.out.println(&quot;Account No : &quot; + a.accNo);
+        System.out.println(&quot;Balance    : &quot; + a.balance);
+    }
+}
+
+class Account {
+    int accNo;
+    double balance;
+
+    Account(int accNo, double balance) {
+        this.accNo = accNo;
+        this.balance = balance;
+    }
+
+    Account deposit(double amount) {
+        balance = balance + amount;
+        return this;        // returns the current object
+    }
+
+    void printPassbook() {
+        Passbook p = new Passbook();
+        p.print(this);      // passes the current object
+    }
+}
+
+public class ThisObjectDemo {
+    public static void main(String[] args) {
+        Account a1 = new Account(5001, 12000.0);
+
+        a1.deposit(2000.0).deposit(500.0);
+        a1.printPassbook();
+    }
+}
+</textarea></div></div></section>
+<section class="card"><h2>Output</h2><p class="muted small">Actual output of the program, compiled and run with a real JDK while this website was being prepared.</p><div class="outbox"><pre class="out">Account No : 5001
+Balance    : 14500.0
+</pre></div><p class="muted small">This output matches the output printed in the book.</p></section>
+<section class="card"><h2>How the program works</h2><p>The object a1 is created with a balance of 12000.0. The call a1.deposit(2000.0) raises the balance to 14000.0 and returns this, which is the reference of the same object. The second call deposit(500.0) is made on this returned reference, so the balance of the same account becomes 14500.0. In printPassbook(), the statement p.print(this); passes the current object to the parameter a of the method print(), which displays the account number 5001 and the balance 14500.0.</p></section>
+<section class="card runner" data-runner='{&quot;id&quot;: &quot;p5-11&quot;, &quot;main&quot;: &quot;ThisObjectDemo&quot;, &quot;files&quot;: {&quot;ThisObjectDemo.java&quot;: &quot;class Passbook {\n    void print(Account a) {\n        System.out.println(\&quot;Account No : \&quot; + a.accNo);\n        System.out.println(\&quot;Balance    : \&quot; + a.balance);\n    }\n}\n\nclass Account {\n    int accNo;\n    double balance;\n\n    Account(int accNo, double balance) {\n        this.accNo = accNo;\n        this.balance = balance;\n    }\n\n    Account deposit(double amount) {\n        balance = balance + amount;\n        return this;        // returns the current object\n    }\n\n    void printPassbook() {\n        Passbook p = new Passbook();\n        p.print(this);      // passes the current object\n    }\n}\n\npublic class ThisObjectDemo {\n    public static void main(String[] args) {\n        Account a1 = new Account(5001, 12000.0);\n\n        a1.deposit(2000.0).deposit(500.0);\n        a1.printPassbook();\n    }\n}\n&quot;}, &quot;args&quot;: [], &quot;stdin&quot;: &quot;&quot;, &quot;inputs&quot;: {}, &quot;outputs&quot;: []}'>
+<h2 id="run">Run it yourself</h2>
+<p class="muted small">The program is compiled and run by a real Java compiler (javac) and Java virtual machine inside your browser. You can edit the code before running it. The first run takes a few seconds while Java loads.</p>
+<div class="editor"></div>
+<details class="opts">
+<summary>Program input</summary>
+<label class="lbl">Command-line arguments</label>
+<input class="io" data-args type="text" value="" placeholder="for example: Simran BCA" spellcheck="false">
+<label class="lbl">Keyboard input (System.in)</label>
+<p class="muted small">Leave empty if the program does not read from the keyboard.</p>
+<textarea class="io" data-stdin rows="2" spellcheck="false"></textarea>
+
+</details>
+<div class="run-bar">
+<button type="button" class="btn primary" data-run>Run Program</button>
+<button type="button" class="btn" data-reset>Reset code</button>
+<span class="status" role="status" aria-live="polite"></span>
+</div>
+<div class="term-wrap" hidden><div class="out-title">Output</div><pre class="term"></pre><div class="files-out"></div></div>
+</section>
+<section class="card"><h2>Compile and run on your computer</h2><p>Save the file(s) in one folder with exactly the names shown above, open a terminal in that folder and type:</p><pre class="plain">javac ThisObjectDemo.java
+java ThisObjectDemo</pre><p class="muted small">See <a href="setup.html">Setup</a> to install the JDK and Visual Studio Code.</p></section>
+<nav class="pn" aria-label="Previous and next"><a class="prev" href="p5-10.html"><span>← Previous</span>Program 5.10: Using this to Refer to Instance Variables</a><a class="next" href="s5-C.html"><span>Next →</span>Snippet 5.C: What Goes Wrong Without this</a></nav>
+</main>
+<footer class="foot"><div class="wrap">
+<p>Appendix to <em>Fundamentals of Java Programming</em> by Dr. Puneet Kumar.</p>
+<p class="small">Programs run in your own browser. Nothing you type is sent to any server.</p>
+</div></footer>
+<script src="assets/site.js"></script><script src="assets/runner.js"></script>
+</body>
+</html>

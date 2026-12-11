@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Program 10.3: Retrieving Records from a Table · Java Practicals</title>
+<meta name="description" content="All the records of the student table are retrieved with the executeQuery() method and are displayed one row at a time.">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap top-in">
+    <a class="brand" href="index.html"><span class="logo" aria-hidden="true">J</span><span>Java Practicals</span></a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav id="nav" class="nav"><a href="index.html">Home</a><a href="setup.html">Setup</a><a href="chapters.html" aria-current=page>Programs</a><a href="labs.html">Lab Practicals</a><a href="compiler.html">Compiler</a><a href="downloads.html">Downloads</a></nav>
+    <form class="search" role="search" action="search.html">
+      <input type="search" name="q" placeholder="Search programs…" aria-label="Search programs" autocomplete="off">
+      <div class="search-pop" hidden></div>
+    </form>
+  </div>
+</header>
+<main id="main" class="wrap">
+<p class="crumbs"><a href="chapters.html">Chapter Programs</a> › <a href="ch10.html">Chapter 10</a></p>
+<p class="kicker">Chapter 10 · Database Connectivity</p>
+<h1><span class="num">Program 10.3</span> Retrieving Records from a Table</h1>
+<p class="chips"><span class="chip book">From the book</span> <span class="chip warn">Needs MySQL</span></p>
+<section class="card"><h2>Aim</h2><p>All the records of the student table are retrieved with the executeQuery() method and are displayed one row at a time.</p><p class="muted small">Book section: 10.5.4 Performing Database Operations</p></section>
+<section class="card"><h2>Program</h2><div class="codebox"><div class="pane" data-pane="0"><div class="code-head"><span class="fname">RetrieveRecords.java</span><span class="btns"><button type="button" class="btn sm" data-copy>Copy</button><button type="button" class="btn sm" data-download="RetrieveRecords.java">Download</button></span></div><pre class="code"><code><span class="kn">import</span><span class="w"> </span><span class="nn">java.sql.*</span><span class="p">;</span>
+
+<span class="kd">public</span><span class="w"> </span><span class="kd">class</span> <span class="nc">RetrieveRecords</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">public</span><span class="w"> </span><span class="kd">static</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">main</span><span class="p">(</span><span class="n">String</span><span class="o">[]</span><span class="w"> </span><span class="n">args</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">String</span><span class="w"> </span><span class="n">url</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"jdbc:mysql://localhost:3306/college"</span><span class="p">;</span>
+<span class="w">        </span><span class="n">String</span><span class="w"> </span><span class="n">sql</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"SELECT * FROM student ORDER BY rollno"</span><span class="p">;</span>
+<span class="w">        </span><span class="k">try</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="n">Class</span><span class="p">.</span><span class="na">forName</span><span class="p">(</span><span class="s">"com.mysql.cj.jdbc.Driver"</span><span class="p">);</span>
+<span class="w">            </span><span class="n">Connection</span><span class="w"> </span><span class="n">con</span><span class="w"> </span><span class="o">=</span>
+<span class="w">                </span><span class="n">DriverManager</span><span class="p">.</span><span class="na">getConnection</span><span class="p">(</span><span class="n">url</span><span class="p">,</span><span class="w"> </span><span class="s">"root"</span><span class="p">,</span><span class="w"> </span><span class="s">"root"</span><span class="p">);</span>
+<span class="w">            </span><span class="n">Statement</span><span class="w"> </span><span class="n">stmt</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">con</span><span class="p">.</span><span class="na">createStatement</span><span class="p">();</span>
+<span class="w">            </span><span class="n">ResultSet</span><span class="w"> </span><span class="n">rs</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">stmt</span><span class="p">.</span><span class="na">executeQuery</span><span class="p">(</span><span class="n">sql</span><span class="p">);</span>
+<span class="w">            </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="s">"Roll No  Course  Marks  Name"</span><span class="p">);</span>
+<span class="w">            </span><span class="kt">int</span><span class="w"> </span><span class="n">count</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+
+<span class="w">            </span><span class="k">while</span><span class="w"> </span><span class="p">(</span><span class="n">rs</span><span class="p">.</span><span class="na">next</span><span class="p">())</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                </span><span class="kt">int</span><span class="w"> </span><span class="n">rollno</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">rs</span><span class="p">.</span><span class="na">getInt</span><span class="p">(</span><span class="s">"rollno"</span><span class="p">);</span>
+<span class="w">                </span><span class="n">String</span><span class="w"> </span><span class="n">name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">rs</span><span class="p">.</span><span class="na">getString</span><span class="p">(</span><span class="s">"name"</span><span class="p">);</span>
+<span class="w">                </span><span class="n">String</span><span class="w"> </span><span class="n">course</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">rs</span><span class="p">.</span><span class="na">getString</span><span class="p">(</span><span class="s">"course"</span><span class="p">);</span>
+<span class="w">                </span><span class="kt">int</span><span class="w"> </span><span class="n">marks</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">rs</span><span class="p">.</span><span class="na">getInt</span><span class="p">(</span><span class="s">"marks"</span><span class="p">);</span>
+<span class="w">                </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="n">rollno</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="s">"      "</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">course</span>
+<span class="w">                    </span><span class="o">+</span><span class="w"> </span><span class="s">"     "</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">marks</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="s">"     "</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">name</span><span class="p">);</span>
+<span class="w">                </span><span class="n">count</span><span class="o">++</span><span class="p">;</span>
+<span class="w">            </span><span class="p">}</span>
+
+<span class="w">            </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="s">"Total records: "</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">count</span><span class="p">);</span>
+<span class="w">            </span><span class="n">rs</span><span class="p">.</span><span class="na">close</span><span class="p">();</span>
+<span class="w">            </span><span class="n">stmt</span><span class="p">.</span><span class="na">close</span><span class="p">();</span>
+<span class="w">            </span><span class="n">con</span><span class="p">.</span><span class="na">close</span><span class="p">();</span>
+<span class="w">        </span><span class="p">}</span><span class="w"> </span><span class="k">catch</span><span class="w"> </span><span class="p">(</span><span class="n">ClassNotFoundException</span><span class="w"> </span><span class="n">e</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="s">"Driver not found: "</span>
+<span class="w">                </span><span class="o">+</span><span class="w"> </span><span class="n">e</span><span class="p">.</span><span class="na">getMessage</span><span class="p">());</span>
+<span class="w">        </span><span class="p">}</span><span class="w"> </span><span class="k">catch</span><span class="w"> </span><span class="p">(</span><span class="n">SQLException</span><span class="w"> </span><span class="n">e</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="s">"Database error: "</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">e</span><span class="p">.</span><span class="na">getMessage</span><span class="p">());</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre><textarea class="raw" hidden readonly>import java.sql.*;
+
+public class RetrieveRecords {
+    public static void main(String[] args) {
+        String url = &quot;jdbc:mysql://localhost:3306/college&quot;;
+        String sql = &quot;SELECT * FROM student ORDER BY rollno&quot;;
+        try {
+            Class.forName(&quot;com.mysql.cj.jdbc.Driver&quot;);
+            Connection con =
+                DriverManager.getConnection(url, &quot;root&quot;, &quot;root&quot;);
+            Statement stmt = con.createStatement();
+            ResultSet rs = stmt.executeQuery(sql);
+            System.out.println(&quot;Roll No  Course  Marks  Name&quot;);
+            int count = 0;
+
+            while (rs.next()) {
+                int rollno = rs.getInt(&quot;rollno&quot;);
+                String name = rs.getString(&quot;name&quot;);
+                String course = rs.getString(&quot;course&quot;);
+                int marks = rs.getInt(&quot;marks&quot;);
+                System.out.println(rollno + &quot;      &quot; + course
+                    + &quot;     &quot; + marks + &quot;     &quot; + name);
+                count++;
+            }
+
+            System.out.println(&quot;Total records: &quot; + count);
+            rs.close();
+            stmt.close();
+            con.close();
+        } catch (ClassNotFoundException e) {
+            System.out.println(&quot;Driver not found: &quot;
+                + e.getMessage());
+        } catch (SQLException e) {
+            System.out.println(&quot;Database error: &quot; + e.getMessage());
+        }
+    }
+}
+</textarea></div></div><h3>SQL script for the database</h3><p class="muted small">Run this once in the MySQL client before running the program: <code>mysql -u root -p &lt; college_setup.sql</code></p><div class="codebox"><div class="pane" data-pane="0"><div class="code-head"><span class="fname">college_setup.sql</span><span class="btns"><button type="button" class="btn sm" data-copy>Copy</button><button type="button" class="btn sm" data-download="college_setup.sql">Download</button></span></div><pre class="code"><code><span class="c1">-- college_setup.sql : database used by the JDBC practicals</span>
+<span class="c1">-- Run in the MySQL client:  mysql -u root -p &lt; college_setup.sql</span>
+<span class="k">CREATE</span><span class="w"> </span><span class="k">DATABASE</span><span class="w"> </span><span class="k">IF</span><span class="w"> </span><span class="k">NOT</span><span class="w"> </span><span class="k">EXISTS</span><span class="w"> </span><span class="n">college</span><span class="p">;</span>
+<span class="n">USE</span><span class="w"> </span><span class="n">college</span><span class="p">;</span>
+
+<span class="k">DROP</span><span class="w"> </span><span class="k">TABLE</span><span class="w"> </span><span class="k">IF</span><span class="w"> </span><span class="k">EXISTS</span><span class="w"> </span><span class="n">student</span><span class="p">;</span>
+<span class="k">CREATE</span><span class="w"> </span><span class="k">TABLE</span><span class="w"> </span><span class="n">student</span><span class="w"> </span><span class="p">(</span>
+<span class="w">    </span><span class="n">rollno</span><span class="w"> </span><span class="nb">INT</span><span class="w"> </span><span class="k">PRIMARY</span><span class="w"> </span><span class="k">KEY</span><span class="p">,</span>
+<span class="w">    </span><span class="n">name</span><span class="w">   </span><span class="nb">VARCHAR</span><span class="p">(</span><span class="mi">30</span><span class="p">),</span>
+<span class="w">    </span><span class="n">course</span><span class="w"> </span><span class="nb">VARCHAR</span><span class="p">(</span><span class="mi">10</span><span class="p">),</span>
+<span class="w">    </span><span class="n">marks</span><span class="w">  </span><span class="nb">INT</span>
+<span class="p">);</span>
+
+<span class="k">INSERT</span><span class="w"> </span><span class="k">INTO</span><span class="w"> </span><span class="n">student</span><span class="w"> </span><span class="k">VALUES</span><span class="w"> </span><span class="p">(</span><span class="mi">101</span><span class="p">,</span><span class="w"> </span><span class="s1">'Harpreet Gill'</span><span class="p">,</span><span class="w"> </span><span class="s1">'BCA'</span><span class="p">,</span><span class="w"> </span><span class="mi">78</span><span class="p">);</span>
+<span class="k">INSERT</span><span class="w"> </span><span class="k">INTO</span><span class="w"> </span><span class="n">student</span><span class="w"> </span><span class="k">VALUES</span><span class="w"> </span><span class="p">(</span><span class="mi">102</span><span class="p">,</span><span class="w"> </span><span class="s1">'Simran Kaur'</span><span class="p">,</span><span class="w">   </span><span class="s1">'BCA'</span><span class="p">,</span><span class="w"> </span><span class="mi">85</span><span class="p">);</span>
+<span class="k">INSERT</span><span class="w"> </span><span class="k">INTO</span><span class="w"> </span><span class="n">student</span><span class="w"> </span><span class="k">VALUES</span><span class="w"> </span><span class="p">(</span><span class="mi">103</span><span class="p">,</span><span class="w"> </span><span class="s1">'Aman Singh'</span><span class="p">,</span><span class="w">    </span><span class="s1">'BBA'</span><span class="p">,</span><span class="w"> </span><span class="mi">64</span><span class="p">);</span>
+<span class="k">INSERT</span><span class="w"> </span><span class="k">INTO</span><span class="w"> </span><span class="n">student</span><span class="w"> </span><span class="k">VALUES</span><span class="w"> </span><span class="p">(</span><span class="mi">104</span><span class="p">,</span><span class="w"> </span><span class="s1">'Manpreet Kaur'</span><span class="p">,</span><span class="w"> </span><span class="s1">'BCA'</span><span class="p">,</span><span class="w"> </span><span class="mi">91</span><span class="p">);</span>
+<span class="k">INSERT</span><span class="w"> </span><span class="k">INTO</span><span class="w"> </span><span class="n">student</span><span class="w"> </span><span class="k">VALUES</span><span class="w"> </span><span class="p">(</span><span class="mi">105</span><span class="p">,</span><span class="w"> </span><span class="s1">'Rohit Sharma'</span><span class="p">,</span><span class="w">  </span><span class="s1">'BBA'</span><span class="p">,</span><span class="w"> </span><span class="mi">58</span><span class="p">);</span>
+
+<span class="k">SELECT</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">student</span><span class="p">;</span>
+</code></pre><textarea class="raw" hidden readonly>-- college_setup.sql : database used by the JDBC practicals
+-- Run in the MySQL client:  mysql -u root -p &lt; college_setup.sql
+CREATE DATABASE IF NOT EXISTS college;
+USE college;
+
+DROP TABLE IF EXISTS student;
+CREATE TABLE student (
+    rollno INT PRIMARY KEY,
+    name   VARCHAR(30),
+    course VARCHAR(10),
+    marks  INT
+);
+
+INSERT INTO student VALUES (101, &#x27;Harpreet Gill&#x27;, &#x27;BCA&#x27;, 78);
+INSERT INTO student VALUES (102, &#x27;Simran Kaur&#x27;,   &#x27;BCA&#x27;, 85);
+INSERT INTO student VALUES (103, &#x27;Aman Singh&#x27;,    &#x27;BBA&#x27;, 64);
+INSERT INTO student VALUES (104, &#x27;Manpreet Kaur&#x27;, &#x27;BCA&#x27;, 91);
+INSERT INTO student VALUES (105, &#x27;Rohit Sharma&#x27;,  &#x27;BBA&#x27;, 58);
+
+SELECT * FROM student;
+</textarea></div></div></section>
+<section class="card"><h2>Output</h2><p class="note">Output recorded in the textbook (the author’s run on MySQL). It has not been produced on this website, because the website cannot connect to a database server.</p><div class="outbox"><pre class="out">Roll No  Course  Marks  Name
+101      BCA     78     Harpreet Gill
+102      BCA     85     Simran Kaur
+103      BBA     64     Aman Singh
+104      BCA     91     Manpreet Kaur
+105      BBA     58     Rohit Sharma
+106      BCA     88     Navjot Sidhu
+107      BBA     72     Gurpreet Singh
+Total records: 7</pre></div></section>
+<section class="card"><h2>How the program works</h2><p>The SELECT statement is executed by the executeQuery() method, which returns the seven rows of the table in the object rs. The clause ORDER BY rollno arranges these rows in the increasing order of roll numbers. The heading line is displayed before the loop begins.</p>
+<p>The while loop is repeated as long as rs.next() returns true. In each repetition, the four get methods read the columns of the current row by their names, the println() statement displays them in one line, and the variable count is increased by 1. The columns are displayed in an order different from their order in the table, which is possible because each column is read by its name. After the seventh row, rs.next() returns false, the loop ends, and the last line displays the value 7 of count. The rows of roll numbers 106 and 107 are the rows that were added by Program 10.2.</p></section>
+<section class="card needs">
+<h2 id="run">Run it on your computer</h2>
+<p><span class="chip warn">Needs MySQL</span> This program connects to a MySQL database server. A browser cannot reach a database server, so it has no Run button here. Run it on your own computer:</p>
+<ol>
+<li>Install MySQL Server and download MySQL Connector/J (see <a href="setup.html#mysql">Setup → MySQL and JDBC</a>).</li>
+<li>Create the <code>college</code> database by running <a href="downloads/college_setup.sql" download>college_setup.sql</a>.</li>
+<li>Change the user name and password in the program if yours are different from <code>root</code>/<code>root</code>.</li>
+<li>Compile and run it with the commands given below.</li>
+</ol>
+</section>
+<section class="card"><h2>Compile and run on your computer</h2><p>Save the file(s) in one folder with exactly the names shown above, open a terminal in that folder and type:</p><pre class="plain">javac RetrieveRecords.java
+java -cp .;mysql-connector-j-26.10.0.jar RetrieveRecords      (Windows)
+java -cp .:mysql-connector-j-26.10.0.jar RetrieveRecords      (Linux/macOS)</pre><p class="muted small">See <a href="setup.html">Setup</a> to install the JDK and Visual Studio Code.</p></section>
+<nav class="pn" aria-label="Previous and next"><a class="prev" href="p10-2.html"><span>← Previous</span>Program 10.2: Inserting Records into a Table</a><a class="next" href="p10-4.html"><span>Next →</span>Program 10.4: Updating a Record of a Table</a></nav>
+</main>
+<footer class="foot"><div class="wrap">
+<p>Appendix to <em>Fundamentals of Java Programming</em> by Dr. Puneet Kumar.</p>
+<p class="small">Programs run in your own browser. Nothing you type is sent to any server.</p>
+</div></footer>
+<script src="assets/site.js"></script>
+</body>
+</html>

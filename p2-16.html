@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Program 2.16: Using the Three Types of Comments · Java Practicals</title>
+<meta name="description" content="All the three types of comments are used in the following program, which calculates the percentage of marks of a student.">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap top-in">
+    <a class="brand" href="index.html"><span class="logo" aria-hidden="true">J</span><span>Java Practicals</span></a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav id="nav" class="nav"><a href="index.html">Home</a><a href="setup.html">Setup</a><a href="chapters.html" aria-current=page>Programs</a><a href="labs.html">Lab Practicals</a><a href="compiler.html">Compiler</a><a href="downloads.html">Downloads</a></nav>
+    <form class="search" role="search" action="search.html">
+      <input type="search" name="q" placeholder="Search programs…" aria-label="Search programs" autocomplete="off">
+      <div class="search-pop" hidden></div>
+    </form>
+  </div>
+</header>
+<main id="main" class="wrap">
+<p class="crumbs"><a href="chapters.html">Chapter Programs</a> › <a href="ch02.html">Chapter 2</a></p>
+<p class="kicker">Chapter 2 · Java Language Fundamentals</p>
+<h1><span class="num">Program 2.16</span> Using the Three Types of Comments</h1>
+<p class="chips"><span class="chip book">From the book</span> <span class="chip ok">Runs in browser</span></p>
+<section class="card"><h2>Aim</h2><p>All the three types of comments are used in the following program, which calculates the percentage of marks of a student.</p><p class="muted small">Book section: 2.8  Comments</p></section>
+<section class="card"><h2>Program</h2><div class="codebox"><div class="pane" data-pane="0"><div class="code-head"><span class="fname">CommentDemo.java</span><span class="btns"><button type="button" class="btn sm" data-copy>Copy</button><button type="button" class="btn sm" data-download="CommentDemo.java">Download</button></span></div><pre class="code"><code><span class="cm">/**</span>
+<span class="cm"> * Calculates the percentage of marks of a student.</span>
+<span class="cm"> * @author Harpreet Kaur</span>
+<span class="cm"> * @version 1.0</span>
+<span class="cm"> */</span>
+<span class="kd">public</span><span class="w"> </span><span class="kd">class</span> <span class="nc">CommentDemo</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">public</span><span class="w"> </span><span class="kd">static</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">main</span><span class="p">(</span><span class="n">String</span><span class="o">[]</span><span class="w"> </span><span class="n">args</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="cm">/* Marks obtained in three subjects,</span>
+<span class="cm">           each out of 100 */</span>
+<span class="w">        </span><span class="kt">int</span><span class="w"> </span><span class="n">english</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">78</span><span class="p">,</span><span class="w"> </span><span class="n">dbms</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">84</span><span class="p">,</span><span class="w"> </span><span class="n">networks</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">69</span><span class="p">;</span>
+<span class="w">        </span><span class="kt">int</span><span class="w"> </span><span class="n">total</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">english</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">dbms</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">networks</span><span class="p">;</span><span class="w">   </span><span class="c1">// sum of the marks</span>
+<span class="w">        </span><span class="kt">double</span><span class="w"> </span><span class="n">percentage</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">total</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mf">3.0</span><span class="p">;</span>
+<span class="w">        </span><span class="c1">// System.out.println("Checking: " + english);</span>
+<span class="w">        </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="s">"Total: "</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">total</span><span class="p">);</span>
+<span class="w">        </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="s">"Percentage: "</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">percentage</span><span class="p">);</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre><textarea class="raw" hidden readonly>/**
+ * Calculates the percentage of marks of a student.
+ * @author Harpreet Kaur
+ * @version 1.0
+ */
+public class CommentDemo {
+    public static void main(String[] args) {
+        /* Marks obtained in three subjects,
+           each out of 100 */
+        int english = 78, dbms = 84, networks = 69;
+        int total = english + dbms + networks;   // sum of the marks
+        double percentage = total / 3.0;
+        // System.out.println(&quot;Checking: &quot; + english);
+        System.out.println(&quot;Total: &quot; + total);
+        System.out.println(&quot;Percentage: &quot; + percentage);
+    }
+}
+</textarea></div></div></section>
+<section class="card"><h2>Output</h2><p class="muted small">Actual output of the program, compiled and run with a real JDK while this website was being prepared.</p><div class="outbox"><pre class="out">Total: 231
+Percentage: 77.0
+</pre></div><p class="muted small">This output matches the output printed in the book.</p></section>
+<section class="card"><h2>How the program works</h2><p>The program displays only two lines, because the compiler ignores all the comments. The documentation comment written before the class, the multi-line comment and the single-line comment written after the calculation of total produce no output. The println() statement for Checking: begins with //, so it is also treated as a comment and no such line appears in the output.</p>
+<p>The sum of 78, 84 and 69 is 231, which is displayed in the first line. This sum is divided by 3.0, which is a floating-point literal, so the result is a floating-point value and 77.0 is displayed.</p>
+<p>SUMMARY</p>
+<ul><li>A token is the smallest meaningful unit of a Java program. The five kinds of tokens are keywords, identifiers, literals, operators and separators.</li><li>A data type specifies the kind of value that a variable holds, the memory that the value occupies and the operations that can be performed on it. The data types of Java are either primitive or non-primitive.</li><li>Java has eight primitive data types. The integer types are byte, short, int and long of 8, 16, 32 and 64 bits, the floating-point types are float of 32 bits and double of 64 bits, the character type is char of 16 bits and the boolean type is boolean. The size of each type is the same on every platform.</li><li>The char type stores the Unicode number of a character, so a character can take part in arithmetic. The boolean type has only the values true and false, which are not numbers.</li><li>A keyword is a word whose meaning is fixed by the language. Java has 50 reserved keywords written in lowercase letters, of which const and goto are not used. The words true, false and null are literals and not keywords.</li><li>An identifier is a name given by the programmer. It may contain letters, digits, the underscore and the dollar sign, it must not begin with a digit, it cannot be a keyword and it is case-sensitive.</li><li>By convention, the name of a class begins with a capital letter, the names of methods and variables begin with a small letter, the name of a constant is written in capital letters and the name of a package is written in small letters.</li><li>A variable is a named memory location that holds a value of a particular data type. It is declared before it is used, it may be initialized in its declaration, and it becomes a constant when it is declared with the keyword final.</li><li>A literal is a constant value written directly in a program. The six kinds of literals are integer, floating-point, character, string, boolean and null literals.</li><li>An integer literal can be written in decimal, octal, hexadecimal or binary form and takes the suffix L for the long type. A floating-point literal is of the double type unless it has the suffix f. Escape sequences such as \n and \t stand for characters that cannot be typed directly.</li><li>An operator performs an operation on its operands, and a combination of operators and operands is an expression. Operators are unary, binary or ternary according to the number of their operands.</li><li>The division of two integers discards the fractional part, and the remainder given by % takes the sign of its left operand. The relational and logical operators give boolean results, and &amp;&amp; and || follow short-circuit evaluation.</li><li>The prefix form of ++ and -- changes the variable before its value is used, whereas the postfix form changes the variable after its value is used. The bitwise operators work on the bits of integers; &gt;&gt; fills the vacant positions with the sign bit and &gt;&gt;&gt; fills them with 0.</li><li>Precedence decides which operator of an expression is applied first, associativity decides the direction for operators of the same precedence, and parentheses change this order. Comments are of three types, namely single-line, multi-line and documentation comments, and all of them are ignored by the compiler.</li></ul>
+<p>GLOSSARY</p>
+<ul><li>Token: The smallest meaningful unit of a Java program.</li><li>Data type: A specification of the kind of value that a variable can hold, the memory that the value occupies and the operations that can be performed on it.</li><li>Primitive data type: A basic data type that is built into the language and holds one simple value.</li><li>Unicode: An international standard that assigns a unique number to every character of almost all the written languages of the world.</li><li>Keyword: A word whose meaning is fixed by the Java language and which cannot be used as an identifier.</li><li>Identifier: A name given by the programmer to a variable, a method, a class or any other part of a program.</li><li>Naming convention: A commonly accepted practice for choosing identifiers, which is not checked by the compiler.</li><li>Variable: A named memory location that holds a value of a particular data type.</li><li>Declaration: A statement that gives the data type and the name of a variable to the compiler.</li><li>Initialization: The storing of the first value in a variable.</li><li>Constant: A variable declared with the keyword final, in which a value can be stored only once.</li><li>Literal: A constant value that is written directly in a program.</li><li>Escape sequence: A backslash followed by a character, which together stand for one character that cannot be typed directly.</li><li>Operator: A symbol that performs a specific operation on one or more values.</li><li>Operand: A value on which an operator works.</li><li>Expression: A combination of operators and operands that produces a single value.</li><li>Short-circuit evaluation: The property by which the right operand of &amp;&amp; or || is evaluated only when it is needed to decide the result.</li><li>Precedence: The priority of an operator, which decides the order in which the different operators of an expression are applied.</li><li>Associativity: The direction, left to right or right to left, in which operators of the same precedence are applied.</li><li>Comment: A note written in a program for the people who read it, which is ignored by the compiler.</li></ul>
+<p>QUESTIONS</p></section>
+<section class="card runner" data-runner='{&quot;id&quot;: &quot;p2-16&quot;, &quot;main&quot;: &quot;CommentDemo&quot;, &quot;files&quot;: {&quot;CommentDemo.java&quot;: &quot;/**\n * Calculates the percentage of marks of a student.\n * @author Harpreet Kaur\n * @version 1.0\n */\npublic class CommentDemo {\n    public static void main(String[] args) {\n        /* Marks obtained in three subjects,\n           each out of 100 */\n        int english = 78, dbms = 84, networks = 69;\n        int total = english + dbms + networks;   // sum of the marks\n        double percentage = total / 3.0;\n        // System.out.println(\&quot;Checking: \&quot; + english);\n        System.out.println(\&quot;Total: \&quot; + total);\n        System.out.println(\&quot;Percentage: \&quot; + percentage);\n    }\n}\n&quot;}, &quot;args&quot;: [], &quot;stdin&quot;: &quot;&quot;, &quot;inputs&quot;: {}, &quot;outputs&quot;: []}'>
+<h2 id="run">Run it yourself</h2>
+<p class="muted small">The program is compiled and run by a real Java compiler (javac) and Java virtual machine inside your browser. You can edit the code before running it. The first run takes a few seconds while Java loads.</p>
+<div class="editor"></div>
+<details class="opts">
+<summary>Program input</summary>
+<label class="lbl">Command-line arguments</label>
+<input class="io" data-args type="text" value="" placeholder="for example: Simran BCA" spellcheck="false">
+<label class="lbl">Keyboard input (System.in)</label>
+<p class="muted small">Leave empty if the program does not read from the keyboard.</p>
+<textarea class="io" data-stdin rows="2" spellcheck="false"></textarea>
+
+</details>
+<div class="run-bar">
+<button type="button" class="btn primary" data-run>Run Program</button>
+<button type="button" class="btn" data-reset>Reset code</button>
+<span class="status" role="status" aria-live="polite"></span>
+</div>
+<div class="term-wrap" hidden><div class="out-title">Output</div><pre class="term"></pre><div class="files-out"></div></div>
+</section>
+<section class="card"><h2>Compile and run on your computer</h2><p>Save the file(s) in one folder with exactly the names shown above, open a terminal in that folder and type:</p><pre class="plain">javac CommentDemo.java
+java CommentDemo</pre><p class="muted small">See <a href="setup.html">Setup</a> to install the JDK and Visual Studio Code.</p></section>
+<nav class="pn" aria-label="Previous and next"><a class="prev" href="p2-15.html"><span>← Previous</span>Program 2.15: Effect of Precedence and Parentheses</a><a class="next" href="s2-H.html"><span>Next →</span>Snippet 2.H: The Three Kinds of Comments</a></nav>
+</main>
+<footer class="foot"><div class="wrap">
+<p>Appendix to <em>Fundamentals of Java Programming</em> by Dr. Puneet Kumar.</p>
+<p class="small">Programs run in your own browser. Nothing you type is sent to any server.</p>
+</div></footer>
+<script src="assets/site.js"></script><script src="assets/runner.js"></script>
+</body>
+</html>

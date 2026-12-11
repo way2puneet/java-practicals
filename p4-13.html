@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Program 4.13: Dividing a Record with the Comma as the Delimiter · Java Practicals</title>
+<meta name="description" content="The record of a student is divided into its four values with the second constructor.">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap top-in">
+    <a class="brand" href="index.html"><span class="logo" aria-hidden="true">J</span><span>Java Practicals</span></a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav id="nav" class="nav"><a href="index.html">Home</a><a href="setup.html">Setup</a><a href="chapters.html" aria-current=page>Programs</a><a href="labs.html">Lab Practicals</a><a href="compiler.html">Compiler</a><a href="downloads.html">Downloads</a></nav>
+    <form class="search" role="search" action="search.html">
+      <input type="search" name="q" placeholder="Search programs…" aria-label="Search programs" autocomplete="off">
+      <div class="search-pop" hidden></div>
+    </form>
+  </div>
+</header>
+<main id="main" class="wrap">
+<p class="crumbs"><a href="chapters.html">Chapter Programs</a> › <a href="ch04.html">Chapter 4</a></p>
+<p class="kicker">Chapter 4 · Strings</p>
+<h1><span class="num">Program 4.13</span> Dividing a Record with the Comma as the Delimiter</h1>
+<p class="chips"><span class="chip book">From the book</span> <span class="chip ok">Runs in browser</span></p>
+<section class="card"><h2>Aim</h2><p>The record of a student is divided into its four values with the second constructor.</p><p class="muted small">Book section: 4.7  String Tokenizer</p></section>
+<section class="card"><h2>Program</h2><div class="codebox"><div class="pane" data-pane="0"><div class="code-head"><span class="fname">TokenCustom.java</span><span class="btns"><button type="button" class="btn sm" data-copy>Copy</button><button type="button" class="btn sm" data-download="TokenCustom.java">Download</button></span></div><pre class="code"><code><span class="kn">import</span><span class="w"> </span><span class="nn">java.util.StringTokenizer</span><span class="p">;</span>
+
+<span class="kd">public</span><span class="w"> </span><span class="kd">class</span> <span class="nc">TokenCustom</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">public</span><span class="w"> </span><span class="kd">static</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">main</span><span class="p">(</span><span class="n">String</span><span class="o">[]</span><span class="w"> </span><span class="n">args</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">String</span><span class="w"> </span><span class="n">record</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"101,Harpreet Singh,BCA,Amritsar"</span><span class="p">;</span>
+<span class="w">        </span><span class="n">StringTokenizer</span><span class="w"> </span><span class="n">st</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">StringTokenizer</span><span class="p">(</span><span class="n">record</span><span class="p">,</span><span class="w"> </span><span class="s">","</span><span class="p">);</span>
+
+<span class="w">        </span><span class="n">String</span><span class="w"> </span><span class="n">rollNo</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">st</span><span class="p">.</span><span class="na">nextToken</span><span class="p">();</span>
+<span class="w">        </span><span class="n">String</span><span class="w"> </span><span class="n">name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">st</span><span class="p">.</span><span class="na">nextToken</span><span class="p">();</span>
+<span class="w">        </span><span class="n">String</span><span class="w"> </span><span class="n">course</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">st</span><span class="p">.</span><span class="na">nextToken</span><span class="p">();</span>
+<span class="w">        </span><span class="n">String</span><span class="w"> </span><span class="n">city</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">st</span><span class="p">.</span><span class="na">nextToken</span><span class="p">();</span>
+
+<span class="w">        </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="s">"Roll No. : "</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">rollNo</span><span class="p">);</span>
+<span class="w">        </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="s">"Name     : "</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">name</span><span class="p">);</span>
+<span class="w">        </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="s">"Course   : "</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">course</span><span class="p">);</span>
+<span class="w">        </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="s">"City     : "</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">city</span><span class="p">);</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre><textarea class="raw" hidden readonly>import java.util.StringTokenizer;
+
+public class TokenCustom {
+    public static void main(String[] args) {
+        String record = &quot;101,Harpreet Singh,BCA,Amritsar&quot;;
+        StringTokenizer st = new StringTokenizer(record, &quot;,&quot;);
+
+        String rollNo = st.nextToken();
+        String name = st.nextToken();
+        String course = st.nextToken();
+        String city = st.nextToken();
+
+        System.out.println(&quot;Roll No. : &quot; + rollNo);
+        System.out.println(&quot;Name     : &quot; + name);
+        System.out.println(&quot;Course   : &quot; + course);
+        System.out.println(&quot;City     : &quot; + city);
+    }
+}
+</textarea></div></div></section>
+<section class="card"><h2>Output</h2><p class="muted small">Actual output of the program, compiled and run with a real JDK while this website was being prepared.</p><div class="outbox"><pre class="out">Roll No. : 101
+Name     : Harpreet Singh
+Course   : BCA
+City     : Amritsar
+</pre></div><p class="muted small">This output matches the output printed in the book.</p></section>
+<section class="card"><h2>How the program works</h2><p>Only the comma is a delimiter in this program, so the space inside Harpreet Singh does not divide the name into two tokens. The record is known to contain exactly four values, so nextToken() is called four times without a loop. The four calls return 101, Harpreet Singh, BCA and Amritsar in this order, and the four values are displayed with their labels.</p>
+<p>The following points describe the behavior of a string tokenizer with delimiters:</p>
+<p>A delimiter is not returned as a token unless the argument returnDelims is true.</p>
+<p>When the delimiters are not returned, two or more delimiters that occur side by side are treated as one separator, so a string tokenizer does not return an empty token. The string &quot;101,,BCA&quot; gives only the two tokens 101 and BCA.</p>
+<p>Every token is returned as a string, even when it consists of digits only.</p>
+<p>The original string is not changed by the string tokenizer.</p>
+<p>The delimiters can also be changed while the tokens are being taken, with the method nextToken(String delim).</p>
+<p>The following statements show such a change:</p>
+<pre class="plain">StringTokenizer st =
+        new StringTokenizer(&quot;Harpreet Singh,BCA,Amritsar&quot;);
+String name = st.nextToken(&quot;,&quot;);
+String course = st.nextToken();</pre>
+<p>This string tokenizer is created with the default delimiters, under which the first token would be Harpreet. The call st.nextToken(&quot;,&quot;) changes the delimiter to the comma and returns Harpreet Singh. The comma remains the delimiter afterwards, so the next call returns BCA.</p></section>
+<section class="card runner" data-runner='{&quot;id&quot;: &quot;p4-13&quot;, &quot;main&quot;: &quot;TokenCustom&quot;, &quot;files&quot;: {&quot;TokenCustom.java&quot;: &quot;import java.util.StringTokenizer;\n\npublic class TokenCustom {\n    public static void main(String[] args) {\n        String record = \&quot;101,Harpreet Singh,BCA,Amritsar\&quot;;\n        StringTokenizer st = new StringTokenizer(record, \&quot;,\&quot;);\n\n        String rollNo = st.nextToken();\n        String name = st.nextToken();\n        String course = st.nextToken();\n        String city = st.nextToken();\n\n        System.out.println(\&quot;Roll No. : \&quot; + rollNo);\n        System.out.println(\&quot;Name     : \&quot; + name);\n        System.out.println(\&quot;Course   : \&quot; + course);\n        System.out.println(\&quot;City     : \&quot; + city);\n    }\n}\n&quot;}, &quot;args&quot;: [], &quot;stdin&quot;: &quot;&quot;, &quot;inputs&quot;: {}, &quot;outputs&quot;: []}'>
+<h2 id="run">Run it yourself</h2>
+<p class="muted small">The program is compiled and run by a real Java compiler (javac) and Java virtual machine inside your browser. You can edit the code before running it. The first run takes a few seconds while Java loads.</p>
+<div class="editor"></div>
+<details class="opts">
+<summary>Program input</summary>
+<label class="lbl">Command-line arguments</label>
+<input class="io" data-args type="text" value="" placeholder="for example: Simran BCA" spellcheck="false">
+<label class="lbl">Keyboard input (System.in)</label>
+<p class="muted small">Leave empty if the program does not read from the keyboard.</p>
+<textarea class="io" data-stdin rows="2" spellcheck="false"></textarea>
+
+</details>
+<div class="run-bar">
+<button type="button" class="btn primary" data-run>Run Program</button>
+<button type="button" class="btn" data-reset>Reset code</button>
+<span class="status" role="status" aria-live="polite"></span>
+</div>
+<div class="term-wrap" hidden><div class="out-title">Output</div><pre class="term"></pre><div class="files-out"></div></div>
+</section>
+<section class="card"><h2>Compile and run on your computer</h2><p>Save the file(s) in one folder with exactly the names shown above, open a terminal in that folder and type:</p><pre class="plain">javac TokenCustom.java
+java TokenCustom</pre><p class="muted small">See <a href="setup.html">Setup</a> to install the JDK and Visual Studio Code.</p></section>
+<nav class="pn" aria-label="Previous and next"><a class="prev" href="p4-12.html"><span>← Previous</span>Program 4.12: Dividing a Sentence into Words</a><a class="next" href="p4-14.html"><span>Next →</span>Program 4.14: Returning the Delimiters as Tokens</a></nav>
+</main>
+<footer class="foot"><div class="wrap">
+<p>Appendix to <em>Fundamentals of Java Programming</em> by Dr. Puneet Kumar.</p>
+<p class="small">Programs run in your own browser. Nothing you type is sent to any server.</p>
+</div></footer>
+<script src="assets/site.js"></script><script src="assets/runner.js"></script>
+</body>
+</html>

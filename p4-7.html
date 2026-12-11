@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Program 4.7: Joining Strings with the + and += Operators · Java Practicals</title>
+<meta name="description" content="A full name and an address are built in this program from smaller strings.">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap top-in">
+    <a class="brand" href="index.html"><span class="logo" aria-hidden="true">J</span><span>Java Practicals</span></a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav id="nav" class="nav"><a href="index.html">Home</a><a href="setup.html">Setup</a><a href="chapters.html" aria-current=page>Programs</a><a href="labs.html">Lab Practicals</a><a href="compiler.html">Compiler</a><a href="downloads.html">Downloads</a></nav>
+    <form class="search" role="search" action="search.html">
+      <input type="search" name="q" placeholder="Search programs…" aria-label="Search programs" autocomplete="off">
+      <div class="search-pop" hidden></div>
+    </form>
+  </div>
+</header>
+<main id="main" class="wrap">
+<p class="crumbs"><a href="chapters.html">Chapter Programs</a> › <a href="ch04.html">Chapter 4</a></p>
+<p class="kicker">Chapter 4 · Strings</p>
+<h1><span class="num">Program 4.7</span> Joining Strings with the + and += Operators</h1>
+<p class="chips"><span class="chip book">From the book</span> <span class="chip ok">Runs in browser</span></p>
+<section class="card"><h2>Aim</h2><p>A full name and an address are built in this program from smaller strings.</p><p class="muted small">Book section: 4.5.1 Using the + Operator</p></section>
+<section class="card"><h2>Program</h2><div class="codebox"><div class="pane" data-pane="0"><div class="code-head"><span class="fname">PlusConcat.java</span><span class="btns"><button type="button" class="btn sm" data-copy>Copy</button><button type="button" class="btn sm" data-download="PlusConcat.java">Download</button></span></div><pre class="code"><code><span class="kd">public</span><span class="w"> </span><span class="kd">class</span> <span class="nc">PlusConcat</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">public</span><span class="w"> </span><span class="kd">static</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">main</span><span class="p">(</span><span class="n">String</span><span class="o">[]</span><span class="w"> </span><span class="n">args</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">String</span><span class="w"> </span><span class="n">firstName</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"Gurpreet"</span><span class="p">;</span>
+<span class="w">        </span><span class="n">String</span><span class="w"> </span><span class="n">lastName</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"Singh"</span><span class="p">;</span>
+<span class="w">        </span><span class="n">String</span><span class="w"> </span><span class="n">fullName</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">firstName</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="s">" "</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">lastName</span><span class="p">;</span>
+<span class="w">        </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="s">"Full name : "</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">fullName</span><span class="p">);</span>
+
+<span class="w">        </span><span class="n">String</span><span class="w"> </span><span class="n">address</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"Lawrence Road"</span><span class="p">;</span>
+<span class="w">        </span><span class="n">address</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="s">", Amritsar"</span><span class="p">;</span>
+<span class="w">        </span><span class="n">address</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="s">", Punjab"</span><span class="p">;</span>
+<span class="w">        </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="s">"Address   : "</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">address</span><span class="p">);</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre><textarea class="raw" hidden readonly>public class PlusConcat {
+    public static void main(String[] args) {
+        String firstName = &quot;Gurpreet&quot;;
+        String lastName = &quot;Singh&quot;;
+        String fullName = firstName + &quot; &quot; + lastName;
+        System.out.println(&quot;Full name : &quot; + fullName);
+
+        String address = &quot;Lawrence Road&quot;;
+        address += &quot;, Amritsar&quot;;
+        address += &quot;, Punjab&quot;;
+        System.out.println(&quot;Address   : &quot; + address);
+    }
+}
+</textarea></div></div></section>
+<section class="card"><h2>Output</h2><p class="muted small">Actual output of the program, compiled and run with a real JDK while this website was being prepared.</p><div class="outbox"><pre class="out">Full name : Gurpreet Singh
+Address   : Lawrence Road, Amritsar, Punjab
+</pre></div><p class="muted small">This output matches the output printed in the book.</p></section>
+<section class="card"><h2>How the program works</h2><p>The expression firstName + &quot; &quot; + lastName joins Gurpreet, one space and Singh, and the first line displays Gurpreet Singh. The variable address first refers to Lawrence Road. The first += statement makes it refer to the new string Lawrence Road, Amritsar, and the second += statement makes it refer to Lawrence Road, Amritsar, Punjab, which is displayed in the second line.</p>
+<p>A string can also be joined with a value that is not a string. When one operand of the + operator is a string and the other operand is a value of another type, such as int, double, char or boolean, Java first converts that value into its string form and then joins the two.</p>
+<p>For example:</p>
+<pre class="plain">int rollNo = 45;
+String line = &quot;Roll number &quot; + rollNo;</pre>
+<p>In this fragment, the value 45 is converted into the string &quot;45&quot;, and line refers to the string &quot;Roll number 45&quot;. The output statements of the earlier programs join a text with a value in the same way.</p>
+<p>An expression that contains several + operators is evaluated from left to right, and the meaning of each + is decided by its own two operands. A + between two numbers performs addition, whereas a + that has a string as at least one of its operands performs concatenation. Table 4.4 shows the evaluation of three such expressions.</p></section>
+<section class="card runner" data-runner='{&quot;id&quot;: &quot;p4-7&quot;, &quot;main&quot;: &quot;PlusConcat&quot;, &quot;files&quot;: {&quot;PlusConcat.java&quot;: &quot;public class PlusConcat {\n    public static void main(String[] args) {\n        String firstName = \&quot;Gurpreet\&quot;;\n        String lastName = \&quot;Singh\&quot;;\n        String fullName = firstName + \&quot; \&quot; + lastName;\n        System.out.println(\&quot;Full name : \&quot; + fullName);\n\n        String address = \&quot;Lawrence Road\&quot;;\n        address += \&quot;, Amritsar\&quot;;\n        address += \&quot;, Punjab\&quot;;\n        System.out.println(\&quot;Address   : \&quot; + address);\n    }\n}\n&quot;}, &quot;args&quot;: [], &quot;stdin&quot;: &quot;&quot;, &quot;inputs&quot;: {}, &quot;outputs&quot;: []}'>
+<h2 id="run">Run it yourself</h2>
+<p class="muted small">The program is compiled and run by a real Java compiler (javac) and Java virtual machine inside your browser. You can edit the code before running it. The first run takes a few seconds while Java loads.</p>
+<div class="editor"></div>
+<details class="opts">
+<summary>Program input</summary>
+<label class="lbl">Command-line arguments</label>
+<input class="io" data-args type="text" value="" placeholder="for example: Simran BCA" spellcheck="false">
+<label class="lbl">Keyboard input (System.in)</label>
+<p class="muted small">Leave empty if the program does not read from the keyboard.</p>
+<textarea class="io" data-stdin rows="2" spellcheck="false"></textarea>
+
+</details>
+<div class="run-bar">
+<button type="button" class="btn primary" data-run>Run Program</button>
+<button type="button" class="btn" data-reset>Reset code</button>
+<span class="status" role="status" aria-live="polite"></span>
+</div>
+<div class="term-wrap" hidden><div class="out-title">Output</div><pre class="term"></pre><div class="files-out"></div></div>
+</section>
+<section class="card"><h2>Compile and run on your computer</h2><p>Save the file(s) in one folder with exactly the names shown above, open a terminal in that folder and type:</p><pre class="plain">javac PlusConcat.java
+java PlusConcat</pre><p class="muted small">See <a href="setup.html">Setup</a> to install the JDK and Visual Studio Code.</p></section>
+<nav class="pn" aria-label="Previous and next"><a class="prev" href="s4-D.html"><span>← Previous</span>Snippet 4.D: Joining Strings with + and concat()</a><a class="next" href="p4-8.html"><span>Next →</span>Program 4.8: Joining Strings with Values of Other Types</a></nav>
+</main>
+<footer class="foot"><div class="wrap">
+<p>Appendix to <em>Fundamentals of Java Programming</em> by Dr. Puneet Kumar.</p>
+<p class="small">Programs run in your own browser. Nothing you type is sent to any server.</p>
+</div></footer>
+<script src="assets/site.js"></script><script src="assets/runner.js"></script>
+</body>
+</html>

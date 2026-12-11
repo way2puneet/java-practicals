@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Practical D10: Updating Records · Java Practicals</title>
+<meta name="description" content="To update the marks of a student and give grace marks to all students below a limit, using PreparedStatement.">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap top-in">
+    <a class="brand" href="index.html"><span class="logo" aria-hidden="true">J</span><span>Java Practicals</span></a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav id="nav" class="nav"><a href="index.html">Home</a><a href="setup.html">Setup</a><a href="chapters.html">Programs</a><a href="labs.html" aria-current=page>Lab Practicals</a><a href="compiler.html">Compiler</a><a href="downloads.html">Downloads</a></nav>
+    <form class="search" role="search" action="search.html">
+      <input type="search" name="q" placeholder="Search programs…" aria-label="Search programs" autocomplete="off">
+      <div class="search-pop" hidden></div>
+    </form>
+  </div>
+</header>
+<main id="main" class="wrap">
+<p class="crumbs"><a href="labs.html">Lab Practicals</a> › <a href="labs.html#sec-d">Section D</a></p>
+<p class="kicker">Section D · Input/Output and Database Connectivity</p>
+<h1><span class="num">Practical D10</span> Updating Records</h1>
+<p class="chips"><span class="chip lab">Syllabus-based practical</span> <span class="chip warn">Needs MySQL</span></p>
+<p class="note">This practical is based on the topic “Updating existing database records” of the GNDU syllabus. It was prepared for this website and is not an official list issued by the university.</p>
+<section class="card"><h2>Aim</h2><p>To update the marks of a student and give grace marks to all students below a limit, using PreparedStatement.</p><h2>Requirements</h2><ul><li>Eclipse Temurin JDK 25 LTS (or JDK 8+)</li><li>MySQL Community Server 8.4 LTS or later, running on port 3306</li><li>MySQL Connector/J (mysql-connector-j-26.10.0.jar) downloaded from dev.mysql.com</li><li>The database college created with college_setup.sql (see Downloads)</li></ul></section>
+<section class="card"><h2>Program</h2><div class="codebox"><div class="pane" data-pane="0"><div class="code-head"><span class="fname">UpdateMarks.java</span><span class="btns"><button type="button" class="btn sm" data-copy>Copy</button><button type="button" class="btn sm" data-download="UpdateMarks.java">Download</button></span></div><pre class="code"><code><span class="kn">import</span><span class="w"> </span><span class="nn">java.sql.*</span><span class="p">;</span>
+
+<span class="kd">public</span><span class="w"> </span><span class="kd">class</span> <span class="nc">UpdateMarks</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">public</span><span class="w"> </span><span class="kd">static</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">main</span><span class="p">(</span><span class="n">String</span><span class="o">[]</span><span class="w"> </span><span class="n">args</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">try</span><span class="w"> </span><span class="p">(</span><span class="n">Connection</span><span class="w"> </span><span class="n">con</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">DriverManager</span><span class="p">.</span><span class="na">getConnection</span><span class="p">(</span>
+<span class="w">                </span><span class="s">"jdbc:mysql://localhost:3306/college"</span><span class="p">,</span><span class="w"> </span><span class="s">"root"</span><span class="p">,</span><span class="w"> </span><span class="s">"root"</span><span class="p">))</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="n">PreparedStatement</span><span class="w"> </span><span class="n">one</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">con</span><span class="p">.</span><span class="na">prepareStatement</span><span class="p">(</span>
+<span class="w">                    </span><span class="s">"UPDATE student SET marks = ? WHERE rollno = ?"</span><span class="p">);</span>
+<span class="w">            </span><span class="n">one</span><span class="p">.</span><span class="na">setInt</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">70</span><span class="p">);</span>
+<span class="w">            </span><span class="n">one</span><span class="p">.</span><span class="na">setInt</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="mi">103</span><span class="p">);</span>
+<span class="w">            </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="s">"Corrected rows : "</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">one</span><span class="p">.</span><span class="na">executeUpdate</span><span class="p">());</span>
+
+<span class="w">            </span><span class="n">PreparedStatement</span><span class="w"> </span><span class="n">grace</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">con</span><span class="p">.</span><span class="na">prepareStatement</span><span class="p">(</span>
+<span class="w">                    </span><span class="s">"UPDATE student SET marks = marks + ? WHERE marks &lt; ?"</span><span class="p">);</span>
+<span class="w">            </span><span class="n">grace</span><span class="p">.</span><span class="na">setInt</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">5</span><span class="p">);</span>
+<span class="w">            </span><span class="n">grace</span><span class="p">.</span><span class="na">setInt</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="mi">60</span><span class="p">);</span>
+<span class="w">            </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="s">"Grace given to : "</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">grace</span><span class="p">.</span><span class="na">executeUpdate</span><span class="p">()</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="s">" student(s)"</span><span class="p">);</span>
+
+<span class="w">            </span><span class="n">PreparedStatement</span><span class="w"> </span><span class="n">none</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">con</span><span class="p">.</span><span class="na">prepareStatement</span><span class="p">(</span>
+<span class="w">                    </span><span class="s">"UPDATE student SET marks = 99 WHERE rollno = ?"</span><span class="p">);</span>
+<span class="w">            </span><span class="n">none</span><span class="p">.</span><span class="na">setInt</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">999</span><span class="p">);</span>
+<span class="w">            </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="s">"Rows for 999   : "</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">none</span><span class="p">.</span><span class="na">executeUpdate</span><span class="p">());</span>
+<span class="w">        </span><span class="p">}</span><span class="w"> </span><span class="k">catch</span><span class="w"> </span><span class="p">(</span><span class="n">SQLException</span><span class="w"> </span><span class="n">e</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="s">"Database error: "</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">e</span><span class="p">.</span><span class="na">getMessage</span><span class="p">());</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre><textarea class="raw" hidden readonly>import java.sql.*;
+
+public class UpdateMarks {
+    public static void main(String[] args) {
+        try (Connection con = DriverManager.getConnection(
+                &quot;jdbc:mysql://localhost:3306/college&quot;, &quot;root&quot;, &quot;root&quot;)) {
+            PreparedStatement one = con.prepareStatement(
+                    &quot;UPDATE student SET marks = ? WHERE rollno = ?&quot;);
+            one.setInt(1, 70);
+            one.setInt(2, 103);
+            System.out.println(&quot;Corrected rows : &quot; + one.executeUpdate());
+
+            PreparedStatement grace = con.prepareStatement(
+                    &quot;UPDATE student SET marks = marks + ? WHERE marks &lt; ?&quot;);
+            grace.setInt(1, 5);
+            grace.setInt(2, 60);
+            System.out.println(&quot;Grace given to : &quot; + grace.executeUpdate() + &quot; student(s)&quot;);
+
+            PreparedStatement none = con.prepareStatement(
+                    &quot;UPDATE student SET marks = 99 WHERE rollno = ?&quot;);
+            none.setInt(1, 999);
+            System.out.println(&quot;Rows for 999   : &quot; + none.executeUpdate());
+        } catch (SQLException e) {
+            System.out.println(&quot;Database error: &quot; + e.getMessage());
+        }
+    }
+}
+</textarea></div></div><h3>SQL script for the database</h3><p class="muted small">Run this once in the MySQL client before running the program: <code>mysql -u root -p &lt; college_setup.sql</code></p><div class="codebox"><div class="pane" data-pane="0"><div class="code-head"><span class="fname">college_setup.sql</span><span class="btns"><button type="button" class="btn sm" data-copy>Copy</button><button type="button" class="btn sm" data-download="college_setup.sql">Download</button></span></div><pre class="code"><code><span class="c1">-- college_setup.sql : database used by the JDBC practicals</span>
+<span class="c1">-- Run in the MySQL client:  mysql -u root -p &lt; college_setup.sql</span>
+<span class="k">CREATE</span><span class="w"> </span><span class="k">DATABASE</span><span class="w"> </span><span class="k">IF</span><span class="w"> </span><span class="k">NOT</span><span class="w"> </span><span class="k">EXISTS</span><span class="w"> </span><span class="n">college</span><span class="p">;</span>
+<span class="n">USE</span><span class="w"> </span><span class="n">college</span><span class="p">;</span>
+
+<span class="k">DROP</span><span class="w"> </span><span class="k">TABLE</span><span class="w"> </span><span class="k">IF</span><span class="w"> </span><span class="k">EXISTS</span><span class="w"> </span><span class="n">student</span><span class="p">;</span>
+<span class="k">CREATE</span><span class="w"> </span><span class="k">TABLE</span><span class="w"> </span><span class="n">student</span><span class="w"> </span><span class="p">(</span>
+<span class="w">    </span><span class="n">rollno</span><span class="w"> </span><span class="nb">INT</span><span class="w"> </span><span class="k">PRIMARY</span><span class="w"> </span><span class="k">KEY</span><span class="p">,</span>
+<span class="w">    </span><span class="n">name</span><span class="w">   </span><span class="nb">VARCHAR</span><span class="p">(</span><span class="mi">30</span><span class="p">),</span>
+<span class="w">    </span><span class="n">course</span><span class="w"> </span><span class="nb">VARCHAR</span><span class="p">(</span><span class="mi">10</span><span class="p">),</span>
+<span class="w">    </span><span class="n">marks</span><span class="w">  </span><span class="nb">INT</span>
+<span class="p">);</span>
+
+<span class="k">INSERT</span><span class="w"> </span><span class="k">INTO</span><span class="w"> </span><span class="n">student</span><span class="w"> </span><span class="k">VALUES</span><span class="w"> </span><span class="p">(</span><span class="mi">101</span><span class="p">,</span><span class="w"> </span><span class="s1">'Harpreet Gill'</span><span class="p">,</span><span class="w"> </span><span class="s1">'BCA'</span><span class="p">,</span><span class="w"> </span><span class="mi">78</span><span class="p">);</span>
+<span class="k">INSERT</span><span class="w"> </span><span class="k">INTO</span><span class="w"> </span><span class="n">student</span><span class="w"> </span><span class="k">VALUES</span><span class="w"> </span><span class="p">(</span><span class="mi">102</span><span class="p">,</span><span class="w"> </span><span class="s1">'Simran Kaur'</span><span class="p">,</span><span class="w">   </span><span class="s1">'BCA'</span><span class="p">,</span><span class="w"> </span><span class="mi">85</span><span class="p">);</span>
+<span class="k">INSERT</span><span class="w"> </span><span class="k">INTO</span><span class="w"> </span><span class="n">student</span><span class="w"> </span><span class="k">VALUES</span><span class="w"> </span><span class="p">(</span><span class="mi">103</span><span class="p">,</span><span class="w"> </span><span class="s1">'Aman Singh'</span><span class="p">,</span><span class="w">    </span><span class="s1">'BBA'</span><span class="p">,</span><span class="w"> </span><span class="mi">64</span><span class="p">);</span>
+<span class="k">INSERT</span><span class="w"> </span><span class="k">INTO</span><span class="w"> </span><span class="n">student</span><span class="w"> </span><span class="k">VALUES</span><span class="w"> </span><span class="p">(</span><span class="mi">104</span><span class="p">,</span><span class="w"> </span><span class="s1">'Manpreet Kaur'</span><span class="p">,</span><span class="w"> </span><span class="s1">'BCA'</span><span class="p">,</span><span class="w"> </span><span class="mi">91</span><span class="p">);</span>
+<span class="k">INSERT</span><span class="w"> </span><span class="k">INTO</span><span class="w"> </span><span class="n">student</span><span class="w"> </span><span class="k">VALUES</span><span class="w"> </span><span class="p">(</span><span class="mi">105</span><span class="p">,</span><span class="w"> </span><span class="s1">'Rohit Sharma'</span><span class="p">,</span><span class="w">  </span><span class="s1">'BBA'</span><span class="p">,</span><span class="w"> </span><span class="mi">58</span><span class="p">);</span>
+
+<span class="k">SELECT</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">student</span><span class="p">;</span>
+</code></pre><textarea class="raw" hidden readonly>-- college_setup.sql : database used by the JDBC practicals
+-- Run in the MySQL client:  mysql -u root -p &lt; college_setup.sql
+CREATE DATABASE IF NOT EXISTS college;
+USE college;
+
+DROP TABLE IF EXISTS student;
+CREATE TABLE student (
+    rollno INT PRIMARY KEY,
+    name   VARCHAR(30),
+    course VARCHAR(10),
+    marks  INT
+);
+
+INSERT INTO student VALUES (101, &#x27;Harpreet Gill&#x27;, &#x27;BCA&#x27;, 78);
+INSERT INTO student VALUES (102, &#x27;Simran Kaur&#x27;,   &#x27;BCA&#x27;, 85);
+INSERT INTO student VALUES (103, &#x27;Aman Singh&#x27;,    &#x27;BBA&#x27;, 64);
+INSERT INTO student VALUES (104, &#x27;Manpreet Kaur&#x27;, &#x27;BCA&#x27;, 91);
+INSERT INTO student VALUES (105, &#x27;Rohit Sharma&#x27;,  &#x27;BBA&#x27;, 58);
+
+SELECT * FROM student;
+</textarea></div></div></section>
+<section class="card"><h2>Output</h2><p class="note">No output is shown for this program, because it has not been run against a MySQL server for this website, and outputs are never made up. Run it on your computer after creating the <code>college</code> database; the explanation below describes what it prints.</p></section>
+<section class="card"><h2>Explanation</h2><ul><li>executeUpdate() returns the number of rows changed. The first update changes exactly one row; the second changes every row with marks below 60.</li><li>When the WHERE clause matches no row (roll number 999), no error occurs and the count is 0 — the program should check the count to tell the user.</li></ul></section>
+<section class="card needs">
+<h2 id="run">Run it on your computer</h2>
+<p><span class="chip warn">Needs MySQL</span> This program connects to a MySQL database server. A browser cannot reach a database server, so it has no Run button here. Run it on your own computer:</p>
+<ol>
+<li>Install MySQL Server and download MySQL Connector/J (see <a href="setup.html#mysql">Setup → MySQL and JDBC</a>).</li>
+<li>Create the <code>college</code> database by running <a href="downloads/college_setup.sql" download>college_setup.sql</a>.</li>
+<li>Change the user name and password in the program if yours are different from <code>root</code>/<code>root</code>.</li>
+<li>Compile and run it with the commands given below.</li>
+</ol>
+</section>
+<section class="card"><h2>Compile and run on your computer</h2><p>Save the file(s) in one folder with exactly the names shown above, open a terminal in that folder and type:</p><pre class="plain">javac UpdateMarks.java
+java -cp .;mysql-connector-j-26.10.0.jar UpdateMarks      (Windows)
+java -cp .:mysql-connector-j-26.10.0.jar UpdateMarks      (Linux / macOS)</pre><p class="muted small">See <a href="setup.html">Setup</a> to install the JDK and Visual Studio Code.</p></section>
+<section class="card"><h2>Common errors</h2><div class="tablewrap"><table><thead><tr><th>Error or problem</th><th>How to fix it</th></tr></thead><tbody><tr><td><code>All rows changed</code></td><td>An UPDATE without WHERE changes every row; always check the condition.</td></tr><tr><td><code>Rows updated = 0 unexpectedly</code></td><td>The WHERE value does not exist; check the roll number.</td></tr></tbody></table></div></section>
+<section class="card"><h2>Viva questions</h2><details class="qa"><summary>Which SQL statement changes existing rows?</summary><p>UPDATE ... SET ... WHERE ....</p></details><details class="qa"><summary>What does executeUpdate() return for UPDATE?</summary><p>The number of rows affected.</p></details><details class="qa"><summary>What happens when WHERE matches no row?</summary><p>Nothing is changed and 0 is returned; no exception.</p></details><details class="qa"><summary>How can several updates be made all-or-nothing?</summary><p>Use a transaction: setAutoCommit(false), then commit() or rollback().</p></details></section>
+<nav class="pn" aria-label="Previous and next"><a class="prev" href="lab-d9.html"><span>← Previous</span>Practical D9: Retrieving Records with executeQuery() and ResultSet</a><a class="next" href="lab-d11.html"><span>Next →</span>Practical D11: Deleting Records Safely with a Transaction</a></nav>
+</main>
+<footer class="foot"><div class="wrap">
+<p>Appendix to <em>Fundamentals of Java Programming</em> by Dr. Puneet Kumar.</p>
+<p class="small">Programs run in your own browser. Nothing you type is sent to any server.</p>
+</div></footer>
+<script src="assets/site.js"></script>
+</body>
+</html>

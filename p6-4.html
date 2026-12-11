@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Program 6.4: Using Inherited Data Members and Methods · Java Practicals</title>
+<meta name="description" content="The subclass SavingsAccount calculates the interest on the inherited balance and deposits it with the inherited method.">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap top-in">
+    <a class="brand" href="index.html"><span class="logo" aria-hidden="true">J</span><span>Java Practicals</span></a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav id="nav" class="nav"><a href="index.html">Home</a><a href="setup.html">Setup</a><a href="chapters.html" aria-current=page>Programs</a><a href="labs.html">Lab Practicals</a><a href="compiler.html">Compiler</a><a href="downloads.html">Downloads</a></nav>
+    <form class="search" role="search" action="search.html">
+      <input type="search" name="q" placeholder="Search programs…" aria-label="Search programs" autocomplete="off">
+      <div class="search-pop" hidden></div>
+    </form>
+  </div>
+</header>
+<main id="main" class="wrap">
+<p class="crumbs"><a href="chapters.html">Chapter Programs</a> › <a href="ch06.html">Chapter 6</a></p>
+<p class="kicker">Chapter 6 · Inheritance</p>
+<h1><span class="num">Program 6.4</span> Using Inherited Data Members and Methods</h1>
+<p class="chips"><span class="chip book">From the book</span> <span class="chip ok">Runs in browser</span></p>
+<section class="card"><h2>Aim</h2><p>The subclass SavingsAccount calculates the interest on the inherited balance and deposits it with the inherited method.</p><p class="muted small">Book section: 6.4  Inheriting Data Members and Methods</p></section>
+<section class="card"><h2>Program</h2><div class="codebox"><div class="pane" data-pane="0"><div class="code-head"><span class="fname">MemberDemo.java</span><span class="btns"><button type="button" class="btn sm" data-copy>Copy</button><button type="button" class="btn sm" data-download="MemberDemo.java">Download</button></span></div><pre class="code"><code><span class="kd">class</span> <span class="nc">Account</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">accountNo</span><span class="p">;</span>
+<span class="w">    </span><span class="kt">double</span><span class="w"> </span><span class="n">balance</span><span class="p">;</span>
+
+<span class="w">    </span><span class="kt">void</span><span class="w"> </span><span class="nf">deposit</span><span class="p">(</span><span class="kt">double</span><span class="w"> </span><span class="n">amount</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">balance</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">balance</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">amount</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="kt">void</span><span class="w"> </span><span class="nf">showBalance</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="s">"Balance    : "</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">balance</span><span class="p">);</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+
+<span class="kd">class</span> <span class="nc">SavingsAccount</span><span class="w"> </span><span class="kd">extends</span><span class="w"> </span><span class="n">Account</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kt">double</span><span class="w"> </span><span class="n">rate</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">4.0</span><span class="p">;</span>
+
+<span class="w">    </span><span class="kt">void</span><span class="w"> </span><span class="nf">addInterest</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="kt">double</span><span class="w"> </span><span class="n">interest</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">balance</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">rate</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mi">100</span><span class="p">;</span>
+<span class="w">        </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="s">"Interest   : "</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">interest</span><span class="p">);</span>
+<span class="w">        </span><span class="n">deposit</span><span class="p">(</span><span class="n">interest</span><span class="p">);</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+
+<span class="kd">public</span><span class="w"> </span><span class="kd">class</span> <span class="nc">MemberDemo</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">public</span><span class="w"> </span><span class="kd">static</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">main</span><span class="p">(</span><span class="n">String</span><span class="o">[]</span><span class="w"> </span><span class="n">args</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">SavingsAccount</span><span class="w"> </span><span class="n">sa</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">SavingsAccount</span><span class="p">();</span>
+<span class="w">        </span><span class="n">sa</span><span class="p">.</span><span class="na">accountNo</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">5001</span><span class="p">;</span>
+<span class="w">        </span><span class="n">sa</span><span class="p">.</span><span class="na">deposit</span><span class="p">(</span><span class="mi">20000</span><span class="p">);</span>
+
+<span class="w">        </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="s">"Account No : "</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">sa</span><span class="p">.</span><span class="na">accountNo</span><span class="p">);</span>
+<span class="w">        </span><span class="n">sa</span><span class="p">.</span><span class="na">showBalance</span><span class="p">();</span>
+<span class="w">        </span><span class="n">sa</span><span class="p">.</span><span class="na">addInterest</span><span class="p">();</span>
+<span class="w">        </span><span class="n">sa</span><span class="p">.</span><span class="na">showBalance</span><span class="p">();</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre><textarea class="raw" hidden readonly>class Account {
+    int accountNo;
+    double balance;
+
+    void deposit(double amount) {
+        balance = balance + amount;
+    }
+
+    void showBalance() {
+        System.out.println(&quot;Balance    : &quot; + balance);
+    }
+}
+
+class SavingsAccount extends Account {
+    double rate = 4.0;
+
+    void addInterest() {
+        double interest = balance * rate / 100;
+        System.out.println(&quot;Interest   : &quot; + interest);
+        deposit(interest);
+    }
+}
+
+public class MemberDemo {
+    public static void main(String[] args) {
+        SavingsAccount sa = new SavingsAccount();
+        sa.accountNo = 5001;
+        sa.deposit(20000);
+
+        System.out.println(&quot;Account No : &quot; + sa.accountNo);
+        sa.showBalance();
+        sa.addInterest();
+        sa.showBalance();
+    }
+}
+</textarea></div></div></section>
+<section class="card"><h2>Output</h2><p class="muted small">Actual output of the program, compiled and run with a real JDK while this website was being prepared.</p><div class="outbox"><pre class="out">Account No : 5001
+Balance    : 20000.0
+Interest   : 800.0
+Balance    : 20800.0
+</pre></div><p class="muted small">This output matches the output printed in the book.</p></section>
+<section class="card"><h2>How the program works</h2><p>The statement sa.accountNo = 5001; stores a value in an inherited data member, and the call sa.deposit(20000) executes an inherited method, which makes the balance 20000.0. These two values are displayed in the first two lines. The method addInterest() belongs to the subclass, but it uses the inherited data member balance directly by its name. It calculates the interest as 20000 × 4 / 100 = 800.0 and displays it in the third line. The method then calls the inherited method deposit() with this amount, so the last line displays the new balance, 20800.0.</p>
+<p>The members that are available in the object sa are shown in Fig. 6.8.</p>
+<p>The data members of Account in Program 6.4 have default access, so any class of the program can change the balance directly. In practice, the balance of an account is declared private, so that it changes only through the methods of its own class. The subclass can then no longer use the data member by its name.</p></section>
+<section class="card runner" data-runner='{&quot;id&quot;: &quot;p6-4&quot;, &quot;main&quot;: &quot;MemberDemo&quot;, &quot;files&quot;: {&quot;MemberDemo.java&quot;: &quot;class Account {\n    int accountNo;\n    double balance;\n\n    void deposit(double amount) {\n        balance = balance + amount;\n    }\n\n    void showBalance() {\n        System.out.println(\&quot;Balance    : \&quot; + balance);\n    }\n}\n\nclass SavingsAccount extends Account {\n    double rate = 4.0;\n\n    void addInterest() {\n        double interest = balance * rate / 100;\n        System.out.println(\&quot;Interest   : \&quot; + interest);\n        deposit(interest);\n    }\n}\n\npublic class MemberDemo {\n    public static void main(String[] args) {\n        SavingsAccount sa = new SavingsAccount();\n        sa.accountNo = 5001;\n        sa.deposit(20000);\n\n        System.out.println(\&quot;Account No : \&quot; + sa.accountNo);\n        sa.showBalance();\n        sa.addInterest();\n        sa.showBalance();\n    }\n}\n&quot;}, &quot;args&quot;: [], &quot;stdin&quot;: &quot;&quot;, &quot;inputs&quot;: {}, &quot;outputs&quot;: []}'>
+<h2 id="run">Run it yourself</h2>
+<p class="muted small">The program is compiled and run by a real Java compiler (javac) and Java virtual machine inside your browser. You can edit the code before running it. The first run takes a few seconds while Java loads.</p>
+<div class="editor"></div>
+<details class="opts">
+<summary>Program input</summary>
+<label class="lbl">Command-line arguments</label>
+<input class="io" data-args type="text" value="" placeholder="for example: Simran BCA" spellcheck="false">
+<label class="lbl">Keyboard input (System.in)</label>
+<p class="muted small">Leave empty if the program does not read from the keyboard.</p>
+<textarea class="io" data-stdin rows="2" spellcheck="false"></textarea>
+
+</details>
+<div class="run-bar">
+<button type="button" class="btn primary" data-run>Run Program</button>
+<button type="button" class="btn" data-reset>Reset code</button>
+<span class="status" role="status" aria-live="polite"></span>
+</div>
+<div class="term-wrap" hidden><div class="out-title">Output</div><pre class="term"></pre><div class="files-out"></div></div>
+</section>
+<section class="card"><h2>Compile and run on your computer</h2><p>Save the file(s) in one folder with exactly the names shown above, open a terminal in that folder and type:</p><pre class="plain">javac MemberDemo.java
+java MemberDemo</pre><p class="muted small">See <a href="setup.html">Setup</a> to install the JDK and Visual Studio Code.</p></section>
+<nav class="pn" aria-label="Previous and next"><a class="prev" href="s6-B.html"><span>← Previous</span>Snippet 6.B: Multiple Inheritance Through Two Interfaces</a><a class="next" href="p6-5.html"><span>Next →</span>Program 6.5: Reaching a Private Data Member through a Public Method</a></nav>
+</main>
+<footer class="foot"><div class="wrap">
+<p>Appendix to <em>Fundamentals of Java Programming</em> by Dr. Puneet Kumar.</p>
+<p class="small">Programs run in your own browser. Nothing you type is sent to any server.</p>
+</div></footer>
+<script src="assets/site.js"></script><script src="assets/runner.js"></script>
+</body>
+</html>

@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Program 5.21: Substring Operations on an E-Mail Address · Java Practicals</title>
+<meta name="description" content="The user name and the domain are separated from an e-mail address here, and the other methods of Table 5.7 are applied to the same address.">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap top-in">
+    <a class="brand" href="index.html"><span class="logo" aria-hidden="true">J</span><span>Java Practicals</span></a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav id="nav" class="nav"><a href="index.html">Home</a><a href="setup.html">Setup</a><a href="chapters.html" aria-current=page>Programs</a><a href="labs.html">Lab Practicals</a><a href="compiler.html">Compiler</a><a href="downloads.html">Downloads</a></nav>
+    <form class="search" role="search" action="search.html">
+      <input type="search" name="q" placeholder="Search programs…" aria-label="Search programs" autocomplete="off">
+      <div class="search-pop" hidden></div>
+    </form>
+  </div>
+</header>
+<main id="main" class="wrap">
+<p class="crumbs"><a href="chapters.html">Chapter Programs</a> › <a href="ch05.html">Chapter 5</a></p>
+<p class="kicker">Chapter 5 · Classes</p>
+<h1><span class="num">Program 5.21</span> Substring Operations on an E-Mail Address</h1>
+<p class="chips"><span class="chip book">From the book</span> <span class="chip ok">Runs in browser</span></p>
+<section class="card"><h2>Aim</h2><p>The user name and the domain are separated from an e-mail address here, and the other methods of Table 5.7 are applied to the same address.</p><p class="muted small">Book section: 5.9.3 Substring Operations</p></section>
+<section class="card"><h2>Program</h2><div class="codebox"><div class="pane" data-pane="0"><div class="code-head"><span class="fname">SubstringDemo.java</span><span class="btns"><button type="button" class="btn sm" data-copy>Copy</button><button type="button" class="btn sm" data-download="SubstringDemo.java">Download</button></span></div><pre class="code"><code><span class="kd">public</span><span class="w"> </span><span class="kd">class</span> <span class="nc">SubstringDemo</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">public</span><span class="w"> </span><span class="kd">static</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">main</span><span class="p">(</span><span class="n">String</span><span class="o">[]</span><span class="w"> </span><span class="n">args</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">String</span><span class="w"> </span><span class="n">email</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"simran@citycollege.edu"</span><span class="p">;</span>
+<span class="w">        </span><span class="kt">int</span><span class="w"> </span><span class="n">at</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">email</span><span class="p">.</span><span class="na">indexOf</span><span class="p">(</span><span class="sc">'@'</span><span class="p">);</span>
+
+<span class="w">        </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="s">"Position of @    : "</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">at</span><span class="p">);</span>
+<span class="w">        </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="s">"User name        : "</span>
+<span class="w">                </span><span class="o">+</span><span class="w"> </span><span class="n">email</span><span class="p">.</span><span class="na">substring</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="n">at</span><span class="p">));</span>
+<span class="w">        </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="s">"Domain           : "</span>
+<span class="w">                </span><span class="o">+</span><span class="w"> </span><span class="n">email</span><span class="p">.</span><span class="na">substring</span><span class="p">(</span><span class="n">at</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="p">));</span>
+<span class="w">        </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="s">"First character  : "</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">email</span><span class="p">.</span><span class="na">charAt</span><span class="p">(</span><span class="mi">0</span><span class="p">));</span>
+<span class="w">        </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="s">"First e          : "</span>
+<span class="w">                </span><span class="o">+</span><span class="w"> </span><span class="n">email</span><span class="p">.</span><span class="na">indexOf</span><span class="p">(</span><span class="sc">'e'</span><span class="p">));</span>
+<span class="w">        </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="s">"Last e           : "</span>
+<span class="w">                </span><span class="o">+</span><span class="w"> </span><span class="n">email</span><span class="p">.</span><span class="na">lastIndexOf</span><span class="p">(</span><span class="sc">'e'</span><span class="p">));</span>
+<span class="w">        </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="s">"Position of city : "</span>
+<span class="w">                </span><span class="o">+</span><span class="w"> </span><span class="n">email</span><span class="p">.</span><span class="na">indexOf</span><span class="p">(</span><span class="s">"city"</span><span class="p">));</span>
+<span class="w">        </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="s">"Position of xyz  : "</span>
+<span class="w">                </span><span class="o">+</span><span class="w"> </span><span class="n">email</span><span class="p">.</span><span class="na">indexOf</span><span class="p">(</span><span class="s">"xyz"</span><span class="p">));</span>
+<span class="w">        </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="s">"Has college      : "</span>
+<span class="w">                </span><span class="o">+</span><span class="w"> </span><span class="n">email</span><span class="p">.</span><span class="na">contains</span><span class="p">(</span><span class="s">"college"</span><span class="p">));</span>
+<span class="w">        </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="s">"After replace    : "</span>
+<span class="w">                </span><span class="o">+</span><span class="w"> </span><span class="n">email</span><span class="p">.</span><span class="na">replace</span><span class="p">(</span><span class="s">"edu"</span><span class="p">,</span><span class="w"> </span><span class="s">"ac.in"</span><span class="p">));</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre><textarea class="raw" hidden readonly>public class SubstringDemo {
+    public static void main(String[] args) {
+        String email = &quot;simran@citycollege.edu&quot;;
+        int at = email.indexOf(&#x27;@&#x27;);
+
+        System.out.println(&quot;Position of @    : &quot; + at);
+        System.out.println(&quot;User name        : &quot;
+                + email.substring(0, at));
+        System.out.println(&quot;Domain           : &quot;
+                + email.substring(at + 1));
+        System.out.println(&quot;First character  : &quot; + email.charAt(0));
+        System.out.println(&quot;First e          : &quot;
+                + email.indexOf(&#x27;e&#x27;));
+        System.out.println(&quot;Last e           : &quot;
+                + email.lastIndexOf(&#x27;e&#x27;));
+        System.out.println(&quot;Position of city : &quot;
+                + email.indexOf(&quot;city&quot;));
+        System.out.println(&quot;Position of xyz  : &quot;
+                + email.indexOf(&quot;xyz&quot;));
+        System.out.println(&quot;Has college      : &quot;
+                + email.contains(&quot;college&quot;));
+        System.out.println(&quot;After replace    : &quot;
+                + email.replace(&quot;edu&quot;, &quot;ac.in&quot;));
+    }
+}
+</textarea></div></div></section>
+<section class="card"><h2>Output</h2><p class="muted small">Actual output of the program, compiled and run with a real JDK while this website was being prepared.</p><div class="outbox"><pre class="out">Position of @    : 6
+User name        : simran
+Domain           : citycollege.edu
+First character  : s
+First e          : 15
+Last e           : 19
+Position of city : 7
+Position of xyz  : -1
+Has college      : true
+After replace    : simran@citycollege.ac.in
+</pre></div><p class="muted small">This output matches the output printed in the book.</p></section>
+<section class="card"><h2>How the program works</h2><p>The six letters of simran occupy the index positions 0 to 5, so indexOf(&#x27;@&#x27;) returns 6, which is stored in at. The call email.substring(0, at) returns the characters from index 0 to index 5, which form the user name. The call email.substring(at + 1) returns the characters from index 7 to the end, which form the domain. The call charAt(0) returns the first character, s.</p>
+<p>The letter e occurs three times in the address, at the index positions 15, 17 and 19, so indexOf(&#x27;e&#x27;) returns 15 and lastIndexOf(&#x27;e&#x27;) returns 19. The substring city begins at index 7. The substring xyz is not present, so indexOf(&quot;xyz&quot;) returns -1, whereas contains(&quot;college&quot;) returns true. The call replace(&quot;edu&quot;, &quot;ac.in&quot;) returns a new string in which edu is replaced by ac.in, and the string email itself remains unchanged.</p>
+<p>SUMMARY</p>
+<ul><li>A class is a user-defined data type and a template that defines the form of an object. It keeps the data of an entity and the methods that work on that data together under one name.</li><li>A class is declared with the keyword class, a name and a body within braces. The variables declared in the body are the instance variables, or data members, and the data members and methods together are the members of the class.</li><li>An object is an instance of a class. Each object has its own copy of the instance variables, and its members are used with the dot operator.</li><li>An object is declared in two steps: a reference variable of the class type is declared, and the object is allocated with the new operator. Both steps are generally combined, as in Student s1 = new Student();.</li><li>A reference variable holds the reference of an object and not the object itself. The literal null means that the variable refers to no object, and assigning one reference variable to another makes both refer to the same object.</li><li>The instance variables of a new object receive default values: 0 for the integer types, 0.0 for the floating-point types, false for boolean and null for a class type.</li><li>A method is a block of code inside a class that performs a task. It has a return type, a name, a parameter list and a body, and it returns a value to its caller with the return statement.</li><li>A parameter is a variable declared in the method definition, and an argument is the value passed in the method call. The arguments are copied into the parameters in order.</li><li>A constructor has the same name as its class, has no return type and is called automatically when an object is created. Its purpose is to initialize the object.</li><li>A default constructor has no parameters. The compiler supplies one only when the class declares no constructor. A parameterized constructor receives the initial values of the object as arguments.</li><li>The this keyword refers to the current object. It is used to reach an instance variable hidden by a parameter of the same name, to pass the current object as an argument, to return the current object and, as this(), to call another constructor of the same class.</li><li>Constructor overloading is the declaration of several constructors with different parameter lists in one class. In constructor chaining, one constructor calls another with this(), which is written as the first statement.</li><li>A nested class is a class defined within another class. It is either a static nested class or an inner class, and an inner class is a member inner class, a local inner class or an anonymous inner class.</li><li>The String class is a ready-made class whose objects are immutable. Its methods compare strings (equals(), compareTo()), join strings (concat(), along with the + operator) and work on a part of a string (substring(), indexOf(), replace()).</li></ul>
+<p>GLOSSARY</p>
+<ul><li>Class: A template that defines the data members and the methods common to all objects of one kind.</li><li>Object: An instance of a class, which holds its own values in the instance variables defined by the class.</li><li>Instance variable: A variable declared inside a class but outside every method, of which each object has its own copy.</li><li>Method: A block of code inside a class that has a name and performs a specific task.</li><li>Dot operator: The operator (.) that joins the name of an object with the name of a member in order to use that member.</li><li>Reference variable: A variable that holds the reference (address) of an object and not the object itself.</li><li>new operator: The operator that allocates memory for an object while the program runs and returns the reference of that object.</li><li>null: The literal which shows that a reference variable does not refer to any object.</li><li>Parameter: A variable declared within the parentheses of a method definition, which receives a value when the method is called.</li><li>Argument: A value passed to a method in the method call.</li><li>Constructor: A special member that has the same name as its class, has no return type and is called automatically when an object is created.</li><li>Default constructor: A constructor that has no parameters; the compiler supplies it when a class declares no constructor.</li><li>Parameterized constructor: A constructor that has one or more parameters, through which the initial values of an object are passed.</li><li>this keyword: A reference to the current object, available inside the methods and constructors that work on an object.</li><li>Constructor overloading: The declaration of two or more constructors in the same class with different parameter lists.</li><li>Constructor chaining: The process in which one constructor calls another constructor of the same class with this().</li><li>Nested class: A class that is defined within the body of another class.</li><li>Static nested class: A nested class declared with the keyword static, whose object is created without an object of the outer class.</li><li>Inner class: A nested class declared without the keyword static, each object of which is associated with an object of the outer class.</li><li>Anonymous inner class: An inner class that has no name and is declared and instantiated in a single expression.</li></ul>
+<p>QUESTIONS</p></section>
+<section class="card runner" data-runner='{&quot;id&quot;: &quot;p5-21&quot;, &quot;main&quot;: &quot;SubstringDemo&quot;, &quot;files&quot;: {&quot;SubstringDemo.java&quot;: &quot;public class SubstringDemo {\n    public static void main(String[] args) {\n        String email = \&quot;simran@citycollege.edu\&quot;;\n        int at = email.indexOf(&#x27;@&#x27;);\n\n        System.out.println(\&quot;Position of @    : \&quot; + at);\n        System.out.println(\&quot;User name        : \&quot;\n                + email.substring(0, at));\n        System.out.println(\&quot;Domain           : \&quot;\n                + email.substring(at + 1));\n        System.out.println(\&quot;First character  : \&quot; + email.charAt(0));\n        System.out.println(\&quot;First e          : \&quot;\n                + email.indexOf(&#x27;e&#x27;));\n        System.out.println(\&quot;Last e           : \&quot;\n                + email.lastIndexOf(&#x27;e&#x27;));\n        System.out.println(\&quot;Position of city : \&quot;\n                + email.indexOf(\&quot;city\&quot;));\n        System.out.println(\&quot;Position of xyz  : \&quot;\n                + email.indexOf(\&quot;xyz\&quot;));\n        System.out.println(\&quot;Has college      : \&quot;\n                + email.contains(\&quot;college\&quot;));\n        System.out.println(\&quot;After replace    : \&quot;\n                + email.replace(\&quot;edu\&quot;, \&quot;ac.in\&quot;));\n    }\n}\n&quot;}, &quot;args&quot;: [], &quot;stdin&quot;: &quot;&quot;, &quot;inputs&quot;: {}, &quot;outputs&quot;: []}'>
+<h2 id="run">Run it yourself</h2>
+<p class="muted small">The program is compiled and run by a real Java compiler (javac) and Java virtual machine inside your browser. You can edit the code before running it. The first run takes a few seconds while Java loads.</p>
+<div class="editor"></div>
+<details class="opts">
+<summary>Program input</summary>
+<label class="lbl">Command-line arguments</label>
+<input class="io" data-args type="text" value="" placeholder="for example: Simran BCA" spellcheck="false">
+<label class="lbl">Keyboard input (System.in)</label>
+<p class="muted small">Leave empty if the program does not read from the keyboard.</p>
+<textarea class="io" data-stdin rows="2" spellcheck="false"></textarea>
+
+</details>
+<div class="run-bar">
+<button type="button" class="btn primary" data-run>Run Program</button>
+<button type="button" class="btn" data-reset>Reset code</button>
+<span class="status" role="status" aria-live="polite"></span>
+</div>
+<div class="term-wrap" hidden><div class="out-title">Output</div><pre class="term"></pre><div class="files-out"></div></div>
+</section>
+<section class="card"><h2>Compile and run on your computer</h2><p>Save the file(s) in one folder with exactly the names shown above, open a terminal in that folder and type:</p><pre class="plain">javac SubstringDemo.java
+java SubstringDemo</pre><p class="muted small">See <a href="setup.html">Setup</a> to install the JDK and Visual Studio Code.</p></section>
+<nav class="pn" aria-label="Previous and next"><a class="prev" href="p5-20.html"><span>← Previous</span>Program 5.20: Joining Strings</a><a class="next" href="e5-1.html"><span>Next →</span>Exercise E5.1: Explain the default constructor and the parameterized constructor. Write a program in Java for each of them.</a></nav>
+</main>
+<footer class="foot"><div class="wrap">
+<p>Appendix to <em>Fundamentals of Java Programming</em> by Dr. Puneet Kumar.</p>
+<p class="small">Programs run in your own browser. Nothing you type is sent to any server.</p>
+</div></footer>
+<script src="assets/site.js"></script><script src="assets/runner.js"></script>
+</body>
+</html>
