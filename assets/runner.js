@@ -220,7 +220,7 @@
         setRunning(btn, false); wrap.hidden = false;
         status.textContent = render(term, filesBox, r) + (r.ms !== undefined ? ' (' + (r.cms / 1000).toFixed(1) + ' s to compile, ' + (r.ms / 1000).toFixed(1) + ' s to run)' : '');
         if (r.ok && untouched() && recorded !== null && norm(r.text) !== recorded) {
-          term.insertAdjacentHTML('beforeend', '\n<span class="sys">This differs from the output shown above, which was produced by a desktop JDK. The Java in the browser is not identical: some exception messages (such as “/ by zero”) are missing, so getMessage() can print null; error traces have no line numbers; and thread states, the order of thread output and timings can differ.</span>');
+          term.insertAdjacentHTML('beforeend', '\n<span class="sys">This differs from the output shown above, which was produced by a desktop JDK. The Java in the browser is not identical: some exception messages (such as “/ by zero”) are missing, so getMessage() can print null; error traces have no line numbers; thread states, the order of thread output and timings can differ; and file sizes can be reported only after a file is closed.</span>');
         }
       }
     };
