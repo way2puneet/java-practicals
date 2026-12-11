@@ -27,10 +27,9 @@ index.html  setup.html  chapters.html  ch01.html … ch10.html  labs.html
 <id>.html          one page per program (p5-12 = Program 5.12, lab-c8 = practical C8)
 compiler.html  downloads.html  inventory.html  coverage.html  search.html
 assets/            style.css, site.js, runner.js, search-index.js
-img/               setup screenshots (from Chapter 1 of the book)
+img/               setup screenshots (JDK and VS Code from Chapter 1 of the book; MySQL, Connector/J and JDBC steps captured live)
 lib/               javac8-*.jar, jp-launcher-*.jar, README.md
 downloads/         chapter-NN.zip, lab-practicals.zip, java-practicals-all.zip, college_setup.sql
-missing-screenshots.md   screenshots still to be taken for the MySQL part of setup.html
 ```
 
 ## Deploying
