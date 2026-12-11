@@ -142,7 +142,7 @@ INSERT INTO student VALUES (105, &#x27;Rohit Sharma&#x27;,  &#x27;BBA&#x27;, 58)
 
 SELECT * FROM student;
 </textarea></div></div></section>
-<section class="card"><h2>Output</h2><p class="note">Output recorded in the textbook (the author’s run on MySQL). It has not been produced on this website, because the website cannot connect to a database server.</p><div class="outbox"><pre class="out">Roll No  Course  Marks  Name
+<section class="card"><h2>Output</h2><p class="muted small">Actual output of the program, run against a real MySQL 8.0 server with the <code>college</code> database created by <code>college_setup.sql</code>; Programs 10.1 to 10.6 were run one after another in this order, as in the book.</p><div class="outbox"><pre class="out">Roll No  Course  Marks  Name
 101      BCA     78     Harpreet Gill
 102      BCA     85     Simran Kaur
 103      BBA     64     Aman Singh
@@ -150,7 +150,8 @@ SELECT * FROM student;
 105      BBA     58     Rohit Sharma
 106      BCA     88     Navjot Sidhu
 107      BBA     72     Gurpreet Singh
-Total records: 7</pre></div></section>
+Total records: 7
+</pre></div><p class="muted small">This output matches the output printed in the book.</p></section>
 <section class="card"><h2>How the program works</h2><p>The SELECT statement is executed by the executeQuery() method, which returns the seven rows of the table in the object rs. The clause ORDER BY rollno arranges these rows in the increasing order of roll numbers. The heading line is displayed before the loop begins.</p>
 <p>The while loop is repeated as long as rs.next() returns true. In each repetition, the four get methods read the columns of the current row by their names, the println() statement displays them in one line, and the variable count is increased by 1. The columns are displayed in an order different from their order in the table, which is possible because each column is read by its name. After the seventh row, rs.next() returns false, the loop ends, and the last line displays the value 7 of count. The rows of roll numbers 106 and 107 are the rows that were added by Program 10.2.</p></section>
 <section class="card needs">
@@ -169,7 +170,7 @@ java -cp .:mysql-connector-j-26.10.0.jar RetrieveRecords      (Linux/macOS)</pre
 <nav class="pn" aria-label="Previous and next"><a class="prev" href="p10-2.html"><span>← Previous</span>Program 10.2: Inserting Records into a Table</a><a class="next" href="p10-4.html"><span>Next →</span>Program 10.4: Updating a Record of a Table</a></nav>
 </main>
 <footer class="foot"><div class="wrap">
-<p class="foot-c">Companion website to the textbook <em>Fundamentals of Java Programming</em> Dr. Puneet Kumar.</p>
+<p class="foot-c">Companion website to the textbook <em>Fundamentals of Java Programming</em> by Dr. Puneet Kumar.</p>
 </div></footer>
 <script src="assets/site.js"></script>
 </body>

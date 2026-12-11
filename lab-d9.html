@@ -125,7 +125,19 @@ INSERT INTO student VALUES (105, &#x27;Rohit Sharma&#x27;,  &#x27;BBA&#x27;, 58)
 
 SELECT * FROM student;
 </textarea></div></div></section>
-<section class="card"><h2>Output</h2><p class="note">No output is shown for this program, because it has not been run against a MySQL server for this website, and outputs are never made up. Run it on your computer after creating the <code>college</code> database; the explanation below describes what it prints.</p></section>
+<section class="card"><h2>Output</h2><p class="muted small">Actual output of the program, run against a real MySQL 8.0 server. The <code>college</code> database was first created with <code>college_setup.sql</code>, and Practicals D6 to D12 were then run one after another in this order, so each one sees the changes made by the earlier ones.</p><div class="outbox"><pre class="out">Roll    Name             Course  Marks
+101     Harpreet Gill    BCA     78
+102     Simran Kaur      BCA     85
+103     Aman Singh       BBA     64
+104     Manpreet Kaur    BCA     91
+105     Rohit Sharma     BBA     58
+106     Gurleen Kaur     BCA     88
+107     Jaskaran Singh   BBA     72
+108     Ishita Verma     BCA     95
+8 rows
+BCA: 5 students, average 87.40
+BBA: 3 students, average 64.67
+</pre></div></section>
 <section class="card"><h2>Explanation</h2><ul><li>executeQuery() returns a ResultSet whose cursor starts before the first row. Each call of next() moves to the next row and returns false after the last one.</li><li>Columns can be read by name (getInt(&quot;rollno&quot;)) or by position starting at 1 (getString(1)). The second query uses GROUP BY to find the count and average marks of each course.</li></ul></section>
 <section class="card needs">
 <h2 id="run">Run it on your computer</h2>
@@ -145,7 +157,7 @@ java -cp .:mysql-connector-j-26.10.0.jar ShowStudents      (Linux / macOS)</pre>
 <nav class="pn" aria-label="Previous and next"><a class="prev" href="lab-d8.html"><span>← Previous</span>Practical D8: Inserting Records with PreparedStatement</a><a class="next" href="lab-d10.html"><span>Next →</span>Practical D10: Updating Records</a></nav>
 </main>
 <footer class="foot"><div class="wrap">
-<p class="foot-c">Companion website to the textbook <em>Fundamentals of Java Programming</em> Dr. Puneet Kumar.</p>
+<p class="foot-c">Companion website to the textbook <em>Fundamentals of Java Programming</em> by Dr. Puneet Kumar.</p>
 </div></footer>
 <script src="assets/site.js"></script>
 </body>

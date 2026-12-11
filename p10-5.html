@@ -136,7 +136,7 @@ INSERT INTO student VALUES (105, &#x27;Rohit Sharma&#x27;,  &#x27;BBA&#x27;, 58)
 
 SELECT * FROM student;
 </textarea></div></div></section>
-<section class="card"><h2>Output</h2><p class="note">Output recorded in the textbook (the author’s run on MySQL). It has not been produced on this website, because the website cannot connect to a database server.</p><div class="outbox"><pre class="out">Rows deleted at first  : 1
+<section class="card"><h2>Output</h2><p class="muted small">Actual output of the program, run against a real MySQL 8.0 server with the <code>college</code> database created by <code>college_setup.sql</code>; Programs 10.1 to 10.6 were run one after another in this order, as in the book.</p><div class="outbox"><pre class="out">Rows deleted at first  : 1
 Rows deleted on repeat : 0
 Records left in the table:
 101  Harpreet Gill
@@ -144,7 +144,8 @@ Records left in the table:
 103  Aman Singh
 104  Manpreet Kaur
 106  Navjot Sidhu
-107  Gurpreet Singh</pre></div></section>
+107  Gurpreet Singh
+</pre></div><p class="muted small">This output matches the output printed in the book.</p></section>
 <section class="card"><h2>How the program works</h2><p>The first call of executeUpdate() removes the row of roll number 105 and returns 1, which is displayed in the first line. When the same statement is executed again, no row with roll number 105 is present, so the method returns 0. No exception is thrown in this case, because a DELETE statement that matches no row is not an error.</p>
 <p>The query then retrieves the roll numbers and names of the six rows that remain. Inside the loop, getInt(1) reads the first column of the result and getString(2) reads the second column, so the columns are named here by their positions.</p></section>
 <section class="card needs">
@@ -163,7 +164,7 @@ java -cp .:mysql-connector-j-26.10.0.jar DeleteRecord      (Linux/macOS)</pre><p
 <nav class="pn" aria-label="Previous and next"><a class="prev" href="p10-4.html"><span>← Previous</span>Program 10.4: Updating a Record of a Table</a><a class="next" href="p10-6.html"><span>Next →</span>Program 10.6: Inserting and Retrieving Records with a PreparedStatement</a></nav>
 </main>
 <footer class="foot"><div class="wrap">
-<p class="foot-c">Companion website to the textbook <em>Fundamentals of Java Programming</em> Dr. Puneet Kumar.</p>
+<p class="foot-c">Companion website to the textbook <em>Fundamentals of Java Programming</em> by Dr. Puneet Kumar.</p>
 </div></footer>
 <script src="assets/site.js"></script>
 </body>

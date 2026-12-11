@@ -123,7 +123,20 @@ INSERT INTO student VALUES (105, &#x27;Rohit Sharma&#x27;,  &#x27;BBA&#x27;, 58)
 
 SELECT * FROM student;
 </textarea></div></div></section>
-<section class="card"><h2>Output</h2><p class="note">No output is shown for this program, because it has not been run against a MySQL server for this website, and outputs are never made up. Run it on your computer after creating the <code>college</code> database; the explanation below describes what it prints.</p></section>
+<section class="card"><h2>Output</h2><p class="muted small">Actual output of the program, run against a real MySQL 8.0 server. The <code>college</code> database was first created with <code>college_setup.sql</code>, and Practicals D6 to D12 were then run one after another in this order, so each one sees the changes made by the earlier ones.</p><div class="outbox"><pre class="out">Failed  : SELECT * FROM students
+  Message    : Table &#x27;college.students&#x27; doesn&#x27;t exist
+  SQLState   : 42S02
+  Error code : 1146
+Failed  : INSERT INTO student VALUES (101, &#x27;Duplicate&#x27;, &#x27;BCA&#x27;, 50)
+  Message    : Duplicate entry &#x27;101&#x27; for key &#x27;student.PRIMARY&#x27;
+  SQLState   : 23000
+  Error code : 1062
+Failed  : SELEC rollno FROM student
+  Message    : You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near &#x27;SELEC rollno FROM student&#x27; at line 1
+  SQLState   : 42000
+  Error code : 1064
+OK      : SELECT COUNT(*) FROM student
+</pre></div></section>
 <section class="card"><h2>Explanation</h2><ul><li>Each mistake causes an SQLException: a missing table, a duplicate primary key and a syntax error. getMessage() explains the problem, getSQLState() gives the standard five-character code, and getErrorCode() gives MySQL&#x27;s own number (for example 1146, 1062 and 1064).</li><li>The outer try handles a failure to connect, so the program never ends with an unhandled exception.</li></ul></section>
 <section class="card needs">
 <h2 id="run">Run it on your computer</h2>
@@ -143,7 +156,7 @@ java -cp .:mysql-connector-j-26.10.0.jar SqlErrors      (Linux / macOS)</pre><p 
 <nav class="pn" aria-label="Previous and next"><a class="prev" href="lab-d11.html"><span>← Previous</span>Practical D11: Deleting Records Safely with a Transaction</a><span></span></nav>
 </main>
 <footer class="foot"><div class="wrap">
-<p class="foot-c">Companion website to the textbook <em>Fundamentals of Java Programming</em> Dr. Puneet Kumar.</p>
+<p class="foot-c">Companion website to the textbook <em>Fundamentals of Java Programming</em> by Dr. Puneet Kumar.</p>
 </div></footer>
 <script src="assets/site.js"></script>
 </body>

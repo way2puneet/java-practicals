@@ -142,9 +142,10 @@ INSERT INTO student VALUES (105, &#x27;Rohit Sharma&#x27;,  &#x27;BBA&#x27;, 58)
 
 SELECT * FROM student;
 </textarea></div></div></section>
-<section class="card"><h2>Output</h2><p class="note">Output recorded in the textbook (the author’s run on MySQL). It has not been produced on this website, because the website cannot connect to a database server.</p><div class="outbox"><pre class="out">Marks before update : 64
+<section class="card"><h2>Output</h2><p class="muted small">Actual output of the program, run against a real MySQL 8.0 server with the <code>college</code> database created by <code>college_setup.sql</code>; Programs 10.1 to 10.6 were run one after another in this order, as in the book.</p><div class="outbox"><pre class="out">Marks before update : 64
 Rows updated        : 1
-Marks after update  : 70</pre></div></section>
+Marks after update  : 70
+</pre></div><p class="muted small">This output matches the output printed in the book.</p></section>
 <section class="card"><h2>How the program works</h2><p>The SELECT statement kept in query retrieves the marks of roll number 103. Its result has one row, so rs.next() returns true, and the if statement displays the value 64 in the first line. The executeUpdate() method then executes the UPDATE statement. Only one row satisfies the condition rollno = 103, so the method returns 1, which is displayed in the second line. The same query is executed once more, and the third line displays the new value 70.</p>
 <p>If the WHERE clause is left out of an UPDATE statement, every row of the table is changed, and the method returns the total number of rows of the table.</p></section>
 <section class="card needs">
@@ -163,7 +164,7 @@ java -cp .:mysql-connector-j-26.10.0.jar UpdateRecord      (Linux/macOS)</pre><p
 <nav class="pn" aria-label="Previous and next"><a class="prev" href="p10-3.html"><span>← Previous</span>Program 10.3: Retrieving Records from a Table</a><a class="next" href="p10-5.html"><span>Next →</span>Program 10.5: Deleting a Record from a Table</a></nav>
 </main>
 <footer class="foot"><div class="wrap">
-<p class="foot-c">Companion website to the textbook <em>Fundamentals of Java Programming</em> Dr. Puneet Kumar.</p>
+<p class="foot-c">Companion website to the textbook <em>Fundamentals of Java Programming</em> by Dr. Puneet Kumar.</p>
 </div></footer>
 <script src="assets/site.js"></script>
 </body>

@@ -121,7 +121,12 @@ INSERT INTO student VALUES (105, &#x27;Rohit Sharma&#x27;,  &#x27;BBA&#x27;, 58)
 
 SELECT * FROM student;
 </textarea></div></div></section>
-<section class="card"><h2>Output</h2><p class="note">No output is shown for this program, because it has not been run against a MySQL server for this website, and outputs are never made up. Run it on your computer after creating the <code>college</code> database; the explanation below describes what it prints.</p></section>
+<section class="card"><h2>Output</h2><p class="muted small">Actual output of the program, run against a real MySQL 8.0 server. The <code>college</code> database was first created with <code>college_setup.sql</code>, and Practicals D6 to D12 were then run one after another in this order, so each one sees the changes made by the earlier ones.</p><div class="outbox"><pre class="out">Driver loaded
+Connected to : MySQL 8.0.46-0ubuntu0.24.04.6
+Driver       : MySQL Connector/J mysql-connector-j-26.10.0 (Revision: fac9201148ebe3f84a5754cb86ebbacaf1cdce7f)
+Database     : college
+Connection closed
+</pre></div><p class="note small">The server and driver lines show the versions used for this run; on your computer they show the versions you have installed.</p></section>
 <section class="card"><h2>Explanation</h2><ul><li>Class.forName() loads the driver class (optional since JDBC 4, but it gives a clear error if the JAR is missing). DriverManager.getConnection() opens the connection using the URL jdbc:mysql://host:port/database.</li><li>DatabaseMetaData describes the server and the driver. Closing the connection releases it on the server.</li></ul></section>
 <section class="card needs">
 <h2 id="run">Run it on your computer</h2>
@@ -141,7 +146,7 @@ java -cp .:mysql-connector-j-26.10.0.jar TestConnection      (Linux / macOS)</pr
 <nav class="pn" aria-label="Previous and next"><a class="prev" href="lab-d5.html"><span>← Previous</span>Practical D5: Copying a File and Verifying the Copy</a><a class="next" href="lab-d7.html"><span>Next →</span>Practical D7: Creating a Database and a Table from Java</a></nav>
 </main>
 <footer class="foot"><div class="wrap">
-<p class="foot-c">Companion website to the textbook <em>Fundamentals of Java Programming</em> Dr. Puneet Kumar.</p>
+<p class="foot-c">Companion website to the textbook <em>Fundamentals of Java Programming</em> by Dr. Puneet Kumar.</p>
 </div></footer>
 <script src="assets/site.js"></script>
 </body>

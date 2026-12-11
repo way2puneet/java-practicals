@@ -160,13 +160,14 @@ INSERT INTO student VALUES (105, &#x27;Rohit Sharma&#x27;,  &#x27;BBA&#x27;, 58)
 
 SELECT * FROM student;
 </textarea></div></div></section>
-<section class="card"><h2>Output</h2><p class="note">Output recorded in the textbook (the author’s run on MySQL). It has not been produced on this website, because the website cannot connect to a database server.</p><div class="outbox"><pre class="out">Rows inserted: 2
+<section class="card"><h2>Output</h2><p class="muted small">Actual output of the program, run against a real MySQL 8.0 server with the <code>college</code> database created by <code>college_setup.sql</code>; Programs 10.1 to 10.6 were run one after another in this order, as in the book.</p><div class="outbox"><pre class="out">Rows inserted: 2
 Students with more than 80 marks:
 102  85  Simran Kaur
 104  91  Manpreet Kaur
 106  88  Navjot Sidhu
 108  81  Jaspreet Singh
-109  93  Priya Sharma</pre></div></section>
+109  93  Priya Sharma
+</pre></div><p class="muted small">This output matches the output printed in the book.</p></section>
 <section class="card"><h2>How the program works</h2><p>The first PreparedStatement object holds an INSERT statement with four question marks. The four set methods supply the values 108, Jaspreet Singh, BCA and 81, and executeUpdate() adds this row and returns 1. The set methods are then called again with the values of roll number 109, and the same object is executed a second time. The sum of the two returned values, which is 2, is displayed in the first line.</p>
 <p>The second PreparedStatement object holds a SELECT statement with one question mark, which the call setInt(1, 80) replaces with the value 80. The executeQuery() method returns the rows in which the marks are more than 80, and the loop displays the roll number, the marks and the name of each such row. The rows of roll numbers 101, 103 and 107 hold 78, 70 and 72 marks, so they are not displayed.</p>
 <p>The differences between the two interfaces are given in Table 10.8.</p></section>
@@ -186,7 +187,7 @@ java -cp .:mysql-connector-j-26.10.0.jar PreparedDemo      (Linux/macOS)</pre><p
 <nav class="pn" aria-label="Previous and next"><a class="prev" href="p10-5.html"><span>← Previous</span>Program 10.5: Deleting a Record from a Table</a><a class="next" href="lab-a1.html"><span>Next →</span>Practical A1: Structure of a Java Program</a></nav>
 </main>
 <footer class="foot"><div class="wrap">
-<p class="foot-c">Companion website to the textbook <em>Fundamentals of Java Programming</em> Dr. Puneet Kumar.</p>
+<p class="foot-c">Companion website to the textbook <em>Fundamentals of Java Programming</em> by Dr. Puneet Kumar.</p>
 </div></footer>
 <script src="assets/site.js"></script>
 </body>

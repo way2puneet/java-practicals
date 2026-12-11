@@ -127,7 +127,9 @@ INSERT INTO student VALUES (105, &#x27;Rohit Sharma&#x27;,  &#x27;BBA&#x27;, 58)
 
 SELECT * FROM student;
 </textarea></div></div></section>
-<section class="card"><h2>Output</h2><p class="note">No output is shown for this program, because it has not been run against a MySQL server for this website, and outputs are never made up. Run it on your computer after creating the <code>college</code> database; the explanation below describes what it prints.</p></section>
+<section class="card"><h2>Output</h2><p class="muted small">Actual output of the program, run against a real MySQL 8.0 server. The <code>college</code> database was first created with <code>college_setup.sql</code>, and Practicals D6 to D12 were then run one after another in this order, so each one sees the changes made by the earlier ones.</p><div class="outbox"><pre class="out">Roll number 105 deleted and committed
+2 BBA row(s) would be deleted - rolling back
+</pre></div></section>
 <section class="card"><h2>Explanation</h2><ul><li>setAutoCommit(false) starts a transaction: changes are not saved until commit(). The single row is deleted and committed.</li><li>The second DELETE removes the BBA rows only inside the transaction; rollback() cancels it, so those rows remain in the table.</li></ul></section>
 <section class="card needs">
 <h2 id="run">Run it on your computer</h2>
@@ -147,7 +149,7 @@ java -cp .:mysql-connector-j-26.10.0.jar DeleteStudent      (Linux / macOS)</pre
 <nav class="pn" aria-label="Previous and next"><a class="prev" href="lab-d10.html"><span>← Previous</span>Practical D10: Updating Records</a><a class="next" href="lab-d12.html"><span>Next →</span>Practical D12: Handling SQLException</a></nav>
 </main>
 <footer class="foot"><div class="wrap">
-<p class="foot-c">Companion website to the textbook <em>Fundamentals of Java Programming</em> Dr. Puneet Kumar.</p>
+<p class="foot-c">Companion website to the textbook <em>Fundamentals of Java Programming</em> by Dr. Puneet Kumar.</p>
 </div></footer>
 <script src="assets/site.js"></script>
 </body>

@@ -123,7 +123,10 @@ INSERT INTO student VALUES (105, &#x27;Rohit Sharma&#x27;,  &#x27;BBA&#x27;, 58)
 
 SELECT * FROM student;
 </textarea></div></div></section>
-<section class="card"><h2>Output</h2><p class="note">No output is shown for this program, because it has not been run against a MySQL server for this website, and outputs are never made up. Run it on your computer after creating the <code>college</code> database; the explanation below describes what it prints.</p></section>
+<section class="card"><h2>Output</h2><p class="muted small">Actual output of the program, run against a real MySQL 8.0 server. The <code>college</code> database was first created with <code>college_setup.sql</code>, and Practicals D6 to D12 were then run one after another in this order, so each one sees the changes made by the earlier ones.</p><div class="outbox"><pre class="out">Corrected rows : 1
+Grace given to : 1 student(s)
+Rows for 999   : 0
+</pre></div></section>
 <section class="card"><h2>Explanation</h2><ul><li>executeUpdate() returns the number of rows changed. The first update changes exactly one row; the second changes every row with marks below 60.</li><li>When the WHERE clause matches no row (roll number 999), no error occurs and the count is 0 — the program should check the count to tell the user.</li></ul></section>
 <section class="card needs">
 <h2 id="run">Run it on your computer</h2>
@@ -143,7 +146,7 @@ java -cp .:mysql-connector-j-26.10.0.jar UpdateMarks      (Linux / macOS)</pre><
 <nav class="pn" aria-label="Previous and next"><a class="prev" href="lab-d9.html"><span>← Previous</span>Practical D9: Retrieving Records with executeQuery() and ResultSet</a><a class="next" href="lab-d11.html"><span>Next →</span>Practical D11: Deleting Records Safely with a Transaction</a></nav>
 </main>
 <footer class="foot"><div class="wrap">
-<p class="foot-c">Companion website to the textbook <em>Fundamentals of Java Programming</em> Dr. Puneet Kumar.</p>
+<p class="foot-c">Companion website to the textbook <em>Fundamentals of Java Programming</em> by Dr. Puneet Kumar.</p>
 </div></footer>
 <script src="assets/site.js"></script>
 </body>

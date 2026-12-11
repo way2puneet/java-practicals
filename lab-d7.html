@@ -125,7 +125,13 @@ INSERT INTO student VALUES (105, &#x27;Rohit Sharma&#x27;,  &#x27;BBA&#x27;, 58)
 
 SELECT * FROM student;
 </textarea></div></div></section>
-<section class="card"><h2>Output</h2><p class="note">No output is shown for this program, because it has not been run against a MySQL server for this website, and outputs are never made up. Run it on your computer after creating the <code>college</code> database; the explanation below describes what it prints.</p></section>
+<section class="card"><h2>Output</h2><p class="muted small">Actual output of the program, run against a real MySQL 8.0 server. The <code>college</code> database was first created with <code>college_setup.sql</code>, and Practicals D6 to D12 were then run one after another in this order, so each one sees the changes made by the earlier ones.</p><div class="outbox"><pre class="out">Database library and table book created
+Column       Type
+book_id      INT(10)
+title        VARCHAR(60)
+author       VARCHAR(40)
+price        DECIMAL(8)
+</pre></div></section>
 <section class="card"><h2>Explanation</h2><ul><li>The connection URL ends at the server (no database name), because the database does not exist yet. DDL statements such as CREATE DATABASE and CREATE TABLE are run with executeUpdate(), which returns 0 for them.</li><li>getColumns() of DatabaseMetaData lists the columns of the new table with their types and sizes.</li></ul></section>
 <section class="card needs">
 <h2 id="run">Run it on your computer</h2>
@@ -145,7 +151,7 @@ java -cp .:mysql-connector-j-26.10.0.jar CreateTables      (Linux / macOS)</pre>
 <nav class="pn" aria-label="Previous and next"><a class="prev" href="lab-d6.html"><span>← Previous</span>Practical D6: Connecting Java to MySQL</a><a class="next" href="lab-d8.html"><span>Next →</span>Practical D8: Inserting Records with PreparedStatement</a></nav>
 </main>
 <footer class="foot"><div class="wrap">
-<p class="foot-c">Companion website to the textbook <em>Fundamentals of Java Programming</em> Dr. Puneet Kumar.</p>
+<p class="foot-c">Companion website to the textbook <em>Fundamentals of Java Programming</em> by Dr. Puneet Kumar.</p>
 </div></footer>
 <script src="assets/site.js"></script>
 </body>
