@@ -8,6 +8,5 @@ The setup page shows a clearly marked placeholder for each of these. Take the sc
 | mysql-port | Type and Networking screen showing port 3306 | 6.1 Install MySQL Server |
 | mysql-root-password | Accounts and Roles screen with the root password | 6.1 Install MySQL Server |
 | mysql-service | Windows Service screen of the MySQL installer | 6.1 Install MySQL Server |
-| vscode-referenced-libraries | Adding the Connector/J JAR under Referenced Libraries in Visual Studio Code | 6.4 Compile and run a JDBC program |
 
-These screens appear only when the installer runs on Windows (and in Visual Studio Code with a JDK installed), so they could not be captured for the website. The screenshots of the MySQL and Connector/J download pages and of the MySQL client are real captures; all other screenshots on the setup page are taken from Chapter 1 of the book (Figs. 1.5–1.40).
+These screens appear only when the MySQL installer runs on Windows, so they could not be captured for the website. The screenshots of the MySQL and Connector/J download pages, the MySQL client and Visual Studio Code (Referenced Libraries) are real captures; all other screenshots on the setup page are taken from Chapter 1 of the book (Figs. 1.5–1.40).
