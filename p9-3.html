@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Program 9.3: Reading a File into a Byte Array · Java Practicals</title>
+<meta name="description" content="A byte array of the size given by the available() method is created, and the whole file address.txt is read into it with one call to the read() method.">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap top-in">
+    <a class="brand" href="index.html"><span class="logo" aria-hidden="true">J</span><span>Java Practicals</span></a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav id="nav" class="nav"><a href="index.html">Home</a><a href="setup.html">Setup</a><a href="chapters.html" aria-current=page>Programs</a><a href="labs.html">Lab Practicals</a><a href="compiler.html">Compiler</a><a href="downloads.html">Downloads</a></nav>
+    <form class="search" role="search" action="search.html">
+      <input type="search" name="q" placeholder="Search programs…" aria-label="Search programs" autocomplete="off">
+      <div class="search-pop" hidden></div>
+    </form>
+  </div>
+</header>
+<main id="main" class="wrap">
+<p class="crumbs"><a href="chapters.html">Chapter Programs</a> › <a href="ch09.html">Chapter 9</a></p>
+<p class="kicker">Chapter 9 · Input/Output</p>
+<h1><span class="num">Program 9.3</span> Reading a File into a Byte Array</h1>
+<p class="chips"><span class="chip book">From the book</span> <span class="chip ok">Runs in browser</span></p>
+<section class="card"><h2>Aim</h2><p>A byte array of the size given by the available() method is created, and the whole file address.txt is read into it with one call to the read() method.</p><p class="muted small">Book section: 9.3  File Input Stream</p></section>
+<section class="card"><h2>Program</h2><div class="codebox"><div class="pane" data-pane="0"><div class="code-head"><span class="fname">ReadArray.java</span><span class="btns"><button type="button" class="btn sm" data-copy>Copy</button><button type="button" class="btn sm" data-download="ReadArray.java">Download</button></span></div><pre class="code"><code><span class="kn">import</span><span class="w"> </span><span class="nn">java.io.FileInputStream</span><span class="p">;</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">java.io.IOException</span><span class="p">;</span>
+
+<span class="kd">public</span><span class="w"> </span><span class="kd">class</span> <span class="nc">ReadArray</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">public</span><span class="w"> </span><span class="kd">static</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">main</span><span class="p">(</span><span class="n">String</span><span class="o">[]</span><span class="w"> </span><span class="n">args</span><span class="p">)</span><span class="w"> </span><span class="kd">throws</span><span class="w"> </span><span class="n">IOException</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">FileInputStream</span><span class="w"> </span><span class="n">in</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">FileInputStream</span><span class="p">(</span><span class="s">"address.txt"</span><span class="p">);</span>
+<span class="w">        </span><span class="kt">int</span><span class="w"> </span><span class="n">size</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">in</span><span class="p">.</span><span class="na">available</span><span class="p">();</span>
+<span class="w">        </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="s">"Bytes available: "</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">size</span><span class="p">);</span>
+<span class="w">        </span><span class="kt">byte</span><span class="o">[]</span><span class="w"> </span><span class="n">data</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="kt">byte</span><span class="o">[</span><span class="n">size</span><span class="o">]</span><span class="p">;</span>
+<span class="w">        </span><span class="kt">int</span><span class="w"> </span><span class="n">count</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">in</span><span class="p">.</span><span class="na">read</span><span class="p">(</span><span class="n">data</span><span class="p">);</span>
+<span class="w">        </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="s">"Bytes read     : "</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">count</span><span class="p">);</span>
+<span class="w">        </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="s">"Bytes left     : "</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">in</span><span class="p">.</span><span class="na">available</span><span class="p">());</span>
+<span class="w">        </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="s">"Content        : "</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">String</span><span class="p">(</span><span class="n">data</span><span class="p">));</span>
+<span class="w">        </span><span class="n">in</span><span class="p">.</span><span class="na">close</span><span class="p">();</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre><textarea class="raw" hidden readonly>import java.io.FileInputStream;
+import java.io.IOException;
+
+public class ReadArray {
+    public static void main(String[] args) throws IOException {
+        FileInputStream in = new FileInputStream(&quot;address.txt&quot;);
+        int size = in.available();
+        System.out.println(&quot;Bytes available: &quot; + size);
+        byte[] data = new byte[size];
+        int count = in.read(data);
+        System.out.println(&quot;Bytes read     : &quot; + count);
+        System.out.println(&quot;Bytes left     : &quot; + in.available());
+        System.out.println(&quot;Content        : &quot; + new String(data));
+        in.close();
+    }
+}
+</textarea></div></div></section>
+<section class="card"><h2>Input</h2><div class="outbox"><div class="out-title">Input file address.txt (before the run)</div><pre class="plain">Harpreet Kaur, 24 Mall Road, Amritsar</pre></div></section>
+<section class="card"><h2>Output</h2><p class="muted small">Actual output of the program, compiled and run with a real JDK while this website was being prepared.</p><div class="outbox"><pre class="out">Bytes available: 37
+Bytes read     : 37
+Bytes left     : 0
+Content        : Harpreet Kaur, 24 Mall Road, Amritsar
+</pre></div><p class="muted small">This output matches the output printed in the book.</p></section>
+<section class="card"><h2>How the program works</h2><p>The line stored in address.txt has 37 characters, and each character occupies one byte. Before any byte is read, the available() method therefore returns 37, which is displayed in the first line of the output. An array of 37 elements is created, and the statement in.read(data) fills the whole array in one call and returns 37, the number of bytes read.</p>
+<p>All the bytes of the file have now been read, so the second call to available() returns 0. The expression new String(data) creates a string from the bytes of the array, and the last println() statement displays this string.</p>
+<p>The third form of the read() method and the skip() method are useful when only a part of a file is required. The following statements read the house number and the name of the road from the file address.txt:</p>
+<pre class="plain">FileInputStream in = new FileInputStream(&quot;address.txt&quot;);
+in.skip(15);
+byte[] part = new byte[12];
+int count = in.read(part, 0, 12);</pre>
+<p>The skip() method passes over the first 15 bytes, which hold the name of the student and the comma and the space written after it. The read() method then stores the next 12 bytes, 24 Mall Road, in the elements 0 to 11 of the array part and returns 12.</p>
+<p>A FileNotFoundException is the exception thrown by the constructor of the FileInputStream class when the file cannot be opened for reading. It is thrown in the following cases:</p>
+<p>The file does not exist in the folder in which it is searched for.</p>
+<p>The name of the file is spelled wrongly in the program.</p>
+<p>The name given to the constructor is the name of a folder and not of a file.</p>
+<p>The program is not permitted by the operating system to read the file.</p>
+<p>When a program does not catch this exception, the JVM displays the name java.io.FileNotFoundException followed by the name of the file and a reason worded by the operating system, and the program stops. A program can instead catch the exception and display a message of its own, as Program 9.4 does.</p></section>
+<section class="card runner" data-runner='{&quot;id&quot;: &quot;p9-3&quot;, &quot;main&quot;: &quot;ReadArray&quot;, &quot;files&quot;: {&quot;ReadArray.java&quot;: &quot;import java.io.FileInputStream;\nimport java.io.IOException;\n\npublic class ReadArray {\n    public static void main(String[] args) throws IOException {\n        FileInputStream in = new FileInputStream(\&quot;address.txt\&quot;);\n        int size = in.available();\n        System.out.println(\&quot;Bytes available: \&quot; + size);\n        byte[] data = new byte[size];\n        int count = in.read(data);\n        System.out.println(\&quot;Bytes read     : \&quot; + count);\n        System.out.println(\&quot;Bytes left     : \&quot; + in.available());\n        System.out.println(\&quot;Content        : \&quot; + new String(data));\n        in.close();\n    }\n}\n&quot;}, &quot;args&quot;: [], &quot;stdin&quot;: &quot;&quot;, &quot;inputs&quot;: {&quot;address.txt&quot;: &quot;Harpreet Kaur, 24 Mall Road, Amritsar&quot;}, &quot;outputs&quot;: []}'>
+<h2 id="run">Run it yourself</h2>
+<p class="muted small">The program is compiled and run by a real Java compiler (javac) and Java virtual machine inside your browser. You can edit the code before running it. The first run takes a few seconds while Java loads.</p>
+<div class="editor"></div>
+<details class="opts" open>
+<summary>Program input</summary>
+<label class="lbl">Command-line arguments</label>
+<input class="io" data-args type="text" value="" placeholder="for example: Simran BCA" spellcheck="false">
+<label class="lbl">Keyboard input (System.in)</label>
+<p class="muted small">Leave empty if the program does not read from the keyboard.</p>
+<textarea class="io" data-stdin rows="2" spellcheck="false"></textarea>
+<label class="lbl">Input file <code>address.txt</code> (created fresh before each run)</label><textarea class="io" data-input="address.txt" rows="2" spellcheck="false">Harpreet Kaur, 24 Mall Road, Amritsar</textarea>
+</details>
+<div class="run-bar">
+<button type="button" class="btn primary" data-run>Run Program</button>
+<button type="button" class="btn" data-reset>Reset code</button>
+<span class="status" role="status" aria-live="polite"></span>
+</div>
+<div class="term-wrap" hidden><div class="out-title">Output</div><pre class="term"></pre><div class="files-out"></div></div>
+</section>
+<section class="card"><h2>Compile and run on your computer</h2><p>Save the file(s) in one folder with exactly the names shown above, open a terminal in that folder and type:</p><pre class="plain">javac ReadArray.java
+java ReadArray</pre><p class="muted small">See <a href="setup.html">Setup</a> to install the JDK and Visual Studio Code.</p></section>
+<nav class="pn" aria-label="Previous and next"><a class="prev" href="p9-2.html"><span>← Previous</span>Program 9.2: Displaying the Values Returned by the read() Method</a><a class="next" href="p9-4.html"><span>Next →</span>Program 9.4: Handling the FileNotFoundException</a></nav>
+</main>
+<footer class="foot"><div class="wrap">
+<p>Appendix to <em>Fundamentals of Java Programming</em> by Dr. Puneet Kumar.</p>
+<p class="small">Programs run in your own browser. Nothing you type is sent to any server.</p>
+</div></footer>
+<script src="assets/site.js"></script><script src="assets/runner.js"></script>
+</body>
+</html>

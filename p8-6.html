@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Program 8.6: Sleeping the Main Thread · Java Practicals</title>
+<meta name="description" content="Three roll numbers are called out with a gap of one second between them.">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap top-in">
+    <a class="brand" href="index.html"><span class="logo" aria-hidden="true">J</span><span>Java Practicals</span></a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav id="nav" class="nav"><a href="index.html">Home</a><a href="setup.html">Setup</a><a href="chapters.html" aria-current=page>Programs</a><a href="labs.html">Lab Practicals</a><a href="compiler.html">Compiler</a><a href="downloads.html">Downloads</a></nav>
+    <form class="search" role="search" action="search.html">
+      <input type="search" name="q" placeholder="Search programs…" aria-label="Search programs" autocomplete="off">
+      <div class="search-pop" hidden></div>
+    </form>
+  </div>
+</header>
+<main id="main" class="wrap">
+<p class="crumbs"><a href="chapters.html">Chapter Programs</a> › <a href="ch08.html">Chapter 8</a></p>
+<p class="kicker">Chapter 8 · Multithreading</p>
+<h1><span class="num">Program 8.6</span> Sleeping the Main Thread</h1>
+<p class="chips"><span class="chip book">From the book</span> <span class="chip ok">Runs in browser</span></p>
+<section class="card"><h2>Aim</h2><p>Three roll numbers are called out with a gap of one second between them.</p><p class="muted small">Book section: 8.5  Sleeping a Thread</p></section>
+<section class="card"><h2>Program</h2><div class="codebox"><div class="pane" data-pane="0"><div class="code-head"><span class="fname">SleepDemo.java</span><span class="btns"><button type="button" class="btn sm" data-copy>Copy</button><button type="button" class="btn sm" data-download="SleepDemo.java">Download</button></span></div><pre class="code"><code><span class="kd">public</span><span class="w"> </span><span class="kd">class</span> <span class="nc">SleepDemo</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">public</span><span class="w"> </span><span class="kd">static</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">main</span><span class="p">(</span><span class="n">String</span><span class="o">[]</span><span class="w"> </span><span class="n">args</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="s">"Roll call begins"</span><span class="p">);</span>
+<span class="w">        </span><span class="k">try</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">roll</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">101</span><span class="p">;</span><span class="w"> </span><span class="n">roll</span><span class="w"> </span><span class="o">&lt;=</span><span class="w"> </span><span class="mi">103</span><span class="p">;</span><span class="w"> </span><span class="n">roll</span><span class="o">++</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                </span><span class="n">Thread</span><span class="p">.</span><span class="na">sleep</span><span class="p">(</span><span class="mi">1000</span><span class="p">);</span>
+<span class="w">                </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="s">"Called roll number "</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">roll</span><span class="p">);</span>
+<span class="w">            </span><span class="p">}</span>
+<span class="w">        </span><span class="p">}</span><span class="w"> </span><span class="k">catch</span><span class="w"> </span><span class="p">(</span><span class="n">InterruptedException</span><span class="w"> </span><span class="n">e</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="s">"Sleep interrupted"</span><span class="p">);</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">        </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="s">"Roll call ends"</span><span class="p">);</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre><textarea class="raw" hidden readonly>public class SleepDemo {
+    public static void main(String[] args) {
+        System.out.println(&quot;Roll call begins&quot;);
+        try {
+            for (int roll = 101; roll &lt;= 103; roll++) {
+                Thread.sleep(1000);
+                System.out.println(&quot;Called roll number &quot; + roll);
+            }
+        } catch (InterruptedException e) {
+            System.out.println(&quot;Sleep interrupted&quot;);
+        }
+        System.out.println(&quot;Roll call ends&quot;);
+    }
+}
+</textarea></div></div></section>
+<section class="card"><h2>Output</h2><p class="muted small">Actual output of the program, compiled and run with a real JDK while this website was being prepared.</p><div class="outbox"><pre class="out">Roll call begins
+Called roll number 101
+Called roll number 102
+Called roll number 103
+Roll call ends
+</pre></div><p class="muted small">This output matches the output printed in the book.</p></section>
+<section class="card"><h2>How the program works</h2><p>The first line is displayed as soon as the program starts. In each pass of the for loop, the call Thread.sleep(1000) makes the main thread sleep for 1000 milliseconds, and the println() statement then displays one roll number. The three lines for the roll numbers 101, 102 and 103 therefore appear one at a time, each about one second after the line before it.</p>
+<p>No other thread interrupts the main thread, so no InterruptedException is thrown and the catch block is skipped. The last statement displays Roll call ends about three seconds after the program was started.</p></section>
+<section class="card runner" data-runner='{&quot;id&quot;: &quot;p8-6&quot;, &quot;main&quot;: &quot;SleepDemo&quot;, &quot;files&quot;: {&quot;SleepDemo.java&quot;: &quot;public class SleepDemo {\n    public static void main(String[] args) {\n        System.out.println(\&quot;Roll call begins\&quot;);\n        try {\n            for (int roll = 101; roll &lt;= 103; roll++) {\n                Thread.sleep(1000);\n                System.out.println(\&quot;Called roll number \&quot; + roll);\n            }\n        } catch (InterruptedException e) {\n            System.out.println(\&quot;Sleep interrupted\&quot;);\n        }\n        System.out.println(\&quot;Roll call ends\&quot;);\n    }\n}\n&quot;}, &quot;args&quot;: [], &quot;stdin&quot;: &quot;&quot;, &quot;inputs&quot;: {}, &quot;outputs&quot;: []}'>
+<h2 id="run">Run it yourself</h2>
+<p class="muted small">The program is compiled and run by a real Java compiler (javac) and Java virtual machine inside your browser. You can edit the code before running it. The first run takes a few seconds while Java loads.</p>
+<div class="editor"></div>
+<details class="opts">
+<summary>Program input</summary>
+<label class="lbl">Command-line arguments</label>
+<input class="io" data-args type="text" value="" placeholder="for example: Simran BCA" spellcheck="false">
+<label class="lbl">Keyboard input (System.in)</label>
+<p class="muted small">Leave empty if the program does not read from the keyboard.</p>
+<textarea class="io" data-stdin rows="2" spellcheck="false"></textarea>
+
+</details>
+<div class="run-bar">
+<button type="button" class="btn primary" data-run>Run Program</button>
+<button type="button" class="btn" data-reset>Reset code</button>
+<span class="status" role="status" aria-live="polite"></span>
+</div>
+<div class="term-wrap" hidden><div class="out-title">Output</div><pre class="term"></pre><div class="files-out"></div></div>
+</section>
+<section class="card"><h2>Compile and run on your computer</h2><p>Save the file(s) in one folder with exactly the names shown above, open a terminal in that folder and type:</p><pre class="plain">javac SleepDemo.java
+java SleepDemo</pre><p class="muted small">See <a href="setup.html">Setup</a> to install the JDK and Visual Studio Code.</p></section>
+<section class="card"><h2>Common beginner error</h2><p>A call to the sleep() method is written without a try block and a catch block, as in the following main() method of a file named SleepError.java:</p>
+<pre class="plain">public static void main(String[] args) {
+    System.out.println(&quot;Roll call begins&quot;);
+    Thread.sleep(1000);
+    System.out.println(&quot;Roll call ends&quot;);
+}</pre>
+<p>The compiler does not accept the program and displays the following message:</p>
+<pre class="plain">SleepError.java:4: error: unreported exception InterruptedException; must be caught or declared to be thrown
+        Thread.sleep(1000);
+                    ^
+1 error</pre>
+<p>The message states that the checked exception InterruptedException has neither been caught nor declared. The error is removed by writing the call inside a try block followed by a catch block for InterruptedException, as in Program 8.6.</p>
+<p>While one thread sleeps, the other threads of the program continue to run. Program 8.7 creates two threads that sleep for different periods of time. Each thread is given a name through the constructor Thread(String name) of the Thread class.</p></section>
+<nav class="pn" aria-label="Previous and next"><a class="prev" href="p8-5.html"><span>← Previous</span>Program 8.5: Difference between Calling run() and Calling start()</a><a class="next" href="p8-7.html"><span>Next →</span>Program 8.7: Two Threads with Different Sleeping Times</a></nav>
+</main>
+<footer class="foot"><div class="wrap">
+<p>Appendix to <em>Fundamentals of Java Programming</em> by Dr. Puneet Kumar.</p>
+<p class="small">Programs run in your own browser. Nothing you type is sent to any server.</p>
+</div></footer>
+<script src="assets/site.js"></script><script src="assets/runner.js"></script>
+</body>
+</html>

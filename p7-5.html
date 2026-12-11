@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Program 7.5: Obtaining Information About an Exception · Java Practicals</title>
+<meta name="description" content="Information about an exception is displayed with the methods getMessage(), toString() and printStackTrace().">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap top-in">
+    <a class="brand" href="index.html"><span class="logo" aria-hidden="true">J</span><span>Java Practicals</span></a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav id="nav" class="nav"><a href="index.html">Home</a><a href="setup.html">Setup</a><a href="chapters.html" aria-current=page>Programs</a><a href="labs.html">Lab Practicals</a><a href="compiler.html">Compiler</a><a href="downloads.html">Downloads</a></nav>
+    <form class="search" role="search" action="search.html">
+      <input type="search" name="q" placeholder="Search programs…" aria-label="Search programs" autocomplete="off">
+      <div class="search-pop" hidden></div>
+    </form>
+  </div>
+</header>
+<main id="main" class="wrap">
+<p class="crumbs"><a href="chapters.html">Chapter Programs</a> › <a href="ch07.html">Chapter 7</a></p>
+<p class="kicker">Chapter 7 · Exception Handling</p>
+<h1><span class="num">Program 7.5</span> Obtaining Information About an Exception</h1>
+<p class="chips"><span class="chip book">From the book</span> <span class="chip ok">Runs in browser</span></p>
+<section class="card"><h2>Aim</h2><p>Information about an exception is displayed with the methods getMessage(), toString() and printStackTrace().</p><p class="muted small">Book section: 7.5  The try-catch Block</p></section>
+<section class="card"><h2>Program</h2><div class="codebox"><div class="pane" data-pane="0"><div class="code-head"><span class="fname">ExceptionMethods.java</span><span class="btns"><button type="button" class="btn sm" data-copy>Copy</button><button type="button" class="btn sm" data-download="ExceptionMethods.java">Download</button></span></div><pre class="code"><code><span class="kd">public</span><span class="w"> </span><span class="kd">class</span> <span class="nc">ExceptionMethods</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">static</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="nf">findAverage</span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">total</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">subjects</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">total</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">subjects</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="kd">public</span><span class="w"> </span><span class="kd">static</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">main</span><span class="p">(</span><span class="n">String</span><span class="o">[]</span><span class="w"> </span><span class="n">args</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">try</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="kt">int</span><span class="w"> </span><span class="n">average</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">findAverage</span><span class="p">(</span><span class="mi">425</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">);</span>
+<span class="w">            </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="s">"Average : "</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">average</span><span class="p">);</span>
+<span class="w">        </span><span class="p">}</span><span class="w"> </span><span class="k">catch</span><span class="w"> </span><span class="p">(</span><span class="n">ArithmeticException</span><span class="w"> </span><span class="n">e</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="s">"getMessage() : "</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">e</span><span class="p">.</span><span class="na">getMessage</span><span class="p">());</span>
+<span class="w">            </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="s">"toString()   : "</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">e</span><span class="p">.</span><span class="na">toString</span><span class="p">());</span>
+<span class="w">            </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="s">"printStackTrace() :"</span><span class="p">);</span>
+<span class="w">            </span><span class="n">e</span><span class="p">.</span><span class="na">printStackTrace</span><span class="p">();</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">        </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="s">"End of program"</span><span class="p">);</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre><textarea class="raw" hidden readonly>public class ExceptionMethods {
+    static int findAverage(int total, int subjects) {
+        return total / subjects;
+    }
+
+    public static void main(String[] args) {
+        try {
+            int average = findAverage(425, 0);
+            System.out.println(&quot;Average : &quot; + average);
+        } catch (ArithmeticException e) {
+            System.out.println(&quot;getMessage() : &quot; + e.getMessage());
+            System.out.println(&quot;toString()   : &quot; + e.toString());
+            System.out.println(&quot;printStackTrace() :&quot;);
+            e.printStackTrace();
+        }
+        System.out.println(&quot;End of program&quot;);
+    }
+}
+</textarea></div></div></section>
+<section class="card"><h2>Output</h2><p class="muted small">Actual output of the program, compiled and run with a real JDK while this website was being prepared.</p><div class="outbox"><pre class="out">getMessage() : / by zero
+toString()   : java.lang.ArithmeticException: / by zero
+printStackTrace() :
+java.lang.ArithmeticException: / by zero
+	at ExceptionMethods.findAverage(ExceptionMethods.java:3)
+	at ExceptionMethods.main(ExceptionMethods.java:8)
+End of program
+</pre></div><p class="muted small">This output matches the output printed in the book.</p></section>
+<section class="card"><h2>How the program works</h2><p>The method findAverage() is declared with the static keyword, so the main() method calls it directly without creating an object. The call findAverage(425, 0) divides 425 by 0 at line 3, and the ArithmeticException thrown there has no handler in findAverage(). It passes to the main() method, where the call is written inside a try block, and the catch block receives the exception object in the parameter e.</p>
+<p>The call e.getMessage() returns only the message / by zero, and the call e.toString() returns the class name with the message. The call e.printStackTrace() displays the same text as toString() and then two lines that begin with the word at. The first of these lines shows that the exception arose in findAverage() at line 3, and the second shows that findAverage() was called from main() at line 8. The exception has been caught, so the program continues and displays End of program.</p>
+<p>The following rules apply to the try block and the catch block:</p>
+<p>A try block cannot be written alone. It must be followed immediately by at least one catch block or by a finally block.</p>
+<p>No statement can be written between the end of the try block and the beginning of the catch block.</p>
+<p>The braces of both blocks are compulsory, even when a block contains a single statement.</p>
+<p>Every catch block has exactly one parameter, and the type of the parameter must be Throwable or one of its subclasses.</p>
+<p>A handler written for a class also handles the exceptions of all the subclasses of that class.</p>
+<p>The statements of a catch block are executed only when an exception of a matching type is thrown in the try block.</p>
+<p>Once a statement of the try block throws an exception, the remaining statements of that block are not executed, even after the exception has been handled.</p>
+<p>A variable declared inside the try block is local to that block and cannot be used in the catch block or after it.</p>
+<p>One try-catch block can be written inside another try block, and the inner block is then called a nested try block.</p></section>
+<section class="card runner" data-runner='{&quot;id&quot;: &quot;p7-5&quot;, &quot;main&quot;: &quot;ExceptionMethods&quot;, &quot;files&quot;: {&quot;ExceptionMethods.java&quot;: &quot;public class ExceptionMethods {\n    static int findAverage(int total, int subjects) {\n        return total / subjects;\n    }\n\n    public static void main(String[] args) {\n        try {\n            int average = findAverage(425, 0);\n            System.out.println(\&quot;Average : \&quot; + average);\n        } catch (ArithmeticException e) {\n            System.out.println(\&quot;getMessage() : \&quot; + e.getMessage());\n            System.out.println(\&quot;toString()   : \&quot; + e.toString());\n            System.out.println(\&quot;printStackTrace() :\&quot;);\n            e.printStackTrace();\n        }\n        System.out.println(\&quot;End of program\&quot;);\n    }\n}\n&quot;}, &quot;args&quot;: [], &quot;stdin&quot;: &quot;&quot;, &quot;inputs&quot;: {}, &quot;outputs&quot;: []}'>
+<h2 id="run">Run it yourself</h2>
+<p class="muted small">The program is compiled and run by a real Java compiler (javac) and Java virtual machine inside your browser. You can edit the code before running it. The first run takes a few seconds while Java loads.</p>
+<div class="editor"></div>
+<details class="opts">
+<summary>Program input</summary>
+<label class="lbl">Command-line arguments</label>
+<input class="io" data-args type="text" value="" placeholder="for example: Simran BCA" spellcheck="false">
+<label class="lbl">Keyboard input (System.in)</label>
+<p class="muted small">Leave empty if the program does not read from the keyboard.</p>
+<textarea class="io" data-stdin rows="2" spellcheck="false"></textarea>
+
+</details>
+<div class="run-bar">
+<button type="button" class="btn primary" data-run>Run Program</button>
+<button type="button" class="btn" data-reset>Reset code</button>
+<span class="status" role="status" aria-live="polite"></span>
+</div>
+<div class="term-wrap" hidden><div class="out-title">Output</div><pre class="term"></pre><div class="files-out"></div></div>
+</section>
+<section class="card"><h2>Compile and run on your computer</h2><p>Save the file(s) in one folder with exactly the names shown above, open a terminal in that folder and type:</p><pre class="plain">javac ExceptionMethods.java
+java ExceptionMethods</pre><p class="muted small">See <a href="setup.html">Setup</a> to install the JDK and Visual Studio Code.</p></section>
+<section class="card"><h2>Common beginner error</h2><p>A statement is written between the try block and the catch block, as in the following lines of a file named TryAlone.java:</p>
+<pre class="plain">try {
+    int average = total / subjects;
+}
+System.out.println(&quot;After the try block&quot;);
+catch (ArithmeticException e) {
+    System.out.println(&quot;Division by zero&quot;);
+}</pre>
+<p>The compiler displays the following message:</p>
+<pre class="plain">TryAlone.java:5: error: &#x27;try&#x27; without &#x27;catch&#x27;, &#x27;finally&#x27; or resource declarations
+        try {
+        ^
+TryAlone.java:9: error: &#x27;catch&#x27; without &#x27;try&#x27;
+        catch (ArithmeticException e) {
+        ^
+2 errors</pre>
+<p>The try keyword is at line 5 of the file and the catch keyword is at line 9. The statement separates the two blocks, so the compiler finds a try block that has no catch block and a catch block that has no try block. The words resource declarations in the first message refer to another form of the try statement, which is not used here. Both errors are removed by moving the statement inside the try block or after the catch block.</p>
+<p>One catch block of a particular type handles only one kind of exception. However, a try block may contain statements that throw exceptions of several kinds, and each kind may need a different response.</p></section>
+<nav class="pn" aria-label="Previous and next"><a class="prev" href="p7-4.html"><span>← Previous</span>Program 7.4: Handling an Exception with the try-catch Block</a><a class="next" href="p7-6.html"><span>Next →</span>Program 7.6: Using Multiple catch Blocks</a></nav>
+</main>
+<footer class="foot"><div class="wrap">
+<p>Appendix to <em>Fundamentals of Java Programming</em> by Dr. Puneet Kumar.</p>
+<p class="small">Programs run in your own browser. Nothing you type is sent to any server.</p>
+</div></footer>
+<script src="assets/site.js"></script><script src="assets/runner.js"></script>
+</body>
+</html>

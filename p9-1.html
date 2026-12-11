@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Program 9.1: Reading a File Byte by Byte · Java Practicals</title>
+<meta name="description" content="The file student.txt is read one byte at a time, and every byte is displayed on the screen as a character.">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap top-in">
+    <a class="brand" href="index.html"><span class="logo" aria-hidden="true">J</span><span>Java Practicals</span></a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav id="nav" class="nav"><a href="index.html">Home</a><a href="setup.html">Setup</a><a href="chapters.html" aria-current=page>Programs</a><a href="labs.html">Lab Practicals</a><a href="compiler.html">Compiler</a><a href="downloads.html">Downloads</a></nav>
+    <form class="search" role="search" action="search.html">
+      <input type="search" name="q" placeholder="Search programs…" aria-label="Search programs" autocomplete="off">
+      <div class="search-pop" hidden></div>
+    </form>
+  </div>
+</header>
+<main id="main" class="wrap">
+<p class="crumbs"><a href="chapters.html">Chapter Programs</a> › <a href="ch09.html">Chapter 9</a></p>
+<p class="kicker">Chapter 9 · Input/Output</p>
+<h1><span class="num">Program 9.1</span> Reading a File Byte by Byte</h1>
+<p class="chips"><span class="chip book">From the book</span> <span class="chip ok">Runs in browser</span></p>
+<section class="card"><h2>Aim</h2><p>The file student.txt is read one byte at a time, and every byte is displayed on the screen as a character.</p><p class="muted small">Book section: 9.3  File Input Stream</p></section>
+<section class="card"><h2>Program</h2><div class="codebox"><div class="pane" data-pane="0"><div class="code-head"><span class="fname">ReadFile.java</span><span class="btns"><button type="button" class="btn sm" data-copy>Copy</button><button type="button" class="btn sm" data-download="ReadFile.java">Download</button></span></div><pre class="code"><code><span class="kn">import</span><span class="w"> </span><span class="nn">java.io.FileInputStream</span><span class="p">;</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">java.io.IOException</span><span class="p">;</span>
+
+<span class="kd">public</span><span class="w"> </span><span class="kd">class</span> <span class="nc">ReadFile</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">public</span><span class="w"> </span><span class="kd">static</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">main</span><span class="p">(</span><span class="n">String</span><span class="o">[]</span><span class="w"> </span><span class="n">args</span><span class="p">)</span><span class="w"> </span><span class="kd">throws</span><span class="w"> </span><span class="n">IOException</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">FileInputStream</span><span class="w"> </span><span class="n">in</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">FileInputStream</span><span class="p">(</span><span class="s">"student.txt"</span><span class="p">);</span>
+<span class="w">        </span><span class="kt">int</span><span class="w"> </span><span class="n">b</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">in</span><span class="p">.</span><span class="na">read</span><span class="p">();</span>
+<span class="w">        </span><span class="k">while</span><span class="w"> </span><span class="p">(</span><span class="n">b</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="o">-</span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">print</span><span class="p">((</span><span class="kt">char</span><span class="p">)</span><span class="w"> </span><span class="n">b</span><span class="p">);</span>
+<span class="w">            </span><span class="n">b</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">in</span><span class="p">.</span><span class="na">read</span><span class="p">();</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">        </span><span class="n">in</span><span class="p">.</span><span class="na">close</span><span class="p">();</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre><textarea class="raw" hidden readonly>import java.io.FileInputStream;
+import java.io.IOException;
+
+public class ReadFile {
+    public static void main(String[] args) throws IOException {
+        FileInputStream in = new FileInputStream(&quot;student.txt&quot;);
+        int b = in.read();
+        while (b != -1) {
+            System.out.print((char) b);
+            b = in.read();
+        }
+        in.close();
+    }
+}
+</textarea></div></div></section>
+<section class="card"><h2>Input</h2><div class="outbox"><div class="out-title">Input file student.txt (before the run)</div><pre class="plain">Roll No : 101
+Name    : Harpreet Kaur
+Course  : BCA
+City    : Amritsar</pre></div></section>
+<section class="card"><h2>Output</h2><p class="muted small">Actual output of the program, compiled and run with a real JDK while this website was being prepared.</p><div class="outbox"><pre class="out">Roll No : 101
+Name    : Harpreet Kaur
+Course  : BCA
+City    : Amritsar</pre></div><p class="muted small">This output matches the output printed in the book.</p></section>
+<section class="card"><h2>How the program works</h2><p>The two import statements name the classes of the java.io package that the program uses, and the words throws IOException in the header of main() declare the exception that the methods of the stream may throw. The first statement of main() opens the file student.txt. The statement int b = in.read(); reads the first byte of the file, which is 82, the code of the letter R.</p>
+<p>The while loop repeats its statements as long as the value of b is not -1. Inside the loop, the cast (char) converts the value of b into a character, the print() method displays the character, and the next byte is read. The bytes of the line breaks are displayed in the same manner, so the four lines of the file appear in the output exactly as they are stored. After the last byte has been displayed, the read() method returns -1, the loop ends and the stream is closed.</p></section>
+<section class="card runner" data-runner='{&quot;id&quot;: &quot;p9-1&quot;, &quot;main&quot;: &quot;ReadFile&quot;, &quot;files&quot;: {&quot;ReadFile.java&quot;: &quot;import java.io.FileInputStream;\nimport java.io.IOException;\n\npublic class ReadFile {\n    public static void main(String[] args) throws IOException {\n        FileInputStream in = new FileInputStream(\&quot;student.txt\&quot;);\n        int b = in.read();\n        while (b != -1) {\n            System.out.print((char) b);\n            b = in.read();\n        }\n        in.close();\n    }\n}\n&quot;}, &quot;args&quot;: [], &quot;stdin&quot;: &quot;&quot;, &quot;inputs&quot;: {&quot;student.txt&quot;: &quot;Roll No : 101\nName    : Harpreet Kaur\nCourse  : BCA\nCity    : Amritsar&quot;}, &quot;outputs&quot;: []}'>
+<h2 id="run">Run it yourself</h2>
+<p class="muted small">The program is compiled and run by a real Java compiler (javac) and Java virtual machine inside your browser. You can edit the code before running it. The first run takes a few seconds while Java loads.</p>
+<div class="editor"></div>
+<details class="opts" open>
+<summary>Program input</summary>
+<label class="lbl">Command-line arguments</label>
+<input class="io" data-args type="text" value="" placeholder="for example: Simran BCA" spellcheck="false">
+<label class="lbl">Keyboard input (System.in)</label>
+<p class="muted small">Leave empty if the program does not read from the keyboard.</p>
+<textarea class="io" data-stdin rows="2" spellcheck="false"></textarea>
+<label class="lbl">Input file <code>student.txt</code> (created fresh before each run)</label><textarea class="io" data-input="student.txt" rows="5" spellcheck="false">Roll No : 101
+Name    : Harpreet Kaur
+Course  : BCA
+City    : Amritsar</textarea>
+</details>
+<div class="run-bar">
+<button type="button" class="btn primary" data-run>Run Program</button>
+<button type="button" class="btn" data-reset>Reset code</button>
+<span class="status" role="status" aria-live="polite"></span>
+</div>
+<div class="term-wrap" hidden><div class="out-title">Output</div><pre class="term"></pre><div class="files-out"></div></div>
+</section>
+<section class="card"><h2>Compile and run on your computer</h2><p>Save the file(s) in one folder with exactly the names shown above, open a terminal in that folder and type:</p><pre class="plain">javac ReadFile.java
+java ReadFile</pre><p class="muted small">See <a href="setup.html">Setup</a> to install the JDK and Visual Studio Code.</p></section>
+<section class="card"><h2>Common beginner error</h2><p>The words throws IOException are left out of the header of the main() method, as in the following file named ReadByte.java:</p>
+<pre class="plain">import java.io.FileInputStream;
+
+public class ReadByte {
+    public static void main(String[] args) {
+        FileInputStream in = new FileInputStream(&quot;student.txt&quot;);
+        int b = in.read();
+        System.out.println((char) b);
+        in.close();
+    }
+}</pre>
+<p>The compiler does not accept the program and displays the following messages:</p>
+<pre class="plain">ReadByte.java:5: error: unreported exception FileNotFoundException; must be caught or declared to be thrown
+        FileInputStream in = new FileInputStream(&quot;student.txt&quot;);
+                             ^
+ReadByte.java:6: error: unreported exception IOException; must be caught or declared to be thrown
+        int b = in.read();
+                       ^
+ReadByte.java:8: error: unreported exception IOException; must be caught or declared to be thrown
+        in.close();
+                ^
+3 errors</pre>
+<p>The constructor of FileInputStream can throw a FileNotFoundException, and the read() and close() methods can throw an IOException. Both are checked exceptions, that is, exceptions that the compiler requires a method to catch or to declare. FileNotFoundException is a subclass of IOException, so the words throws IOException provide for both. The three errors are removed by writing throws IOException in the header of main() together with the statement import java.io.IOException;, or by placing the three statements in a try block that is followed by a catch block for IOException.</p>
+<p>In Program 9.1, the read() method is called at two places, once before the loop and once inside it. The two calls are commonly combined into the condition of the loop, as shown below:</p>
+<pre class="plain">int b;
+while ((b = in.read()) != -1) {
+    System.out.print((char) b);
+}</pre>
+<p>The expression b = in.read() reads a byte and assigns it to b, and the value assigned is then compared with -1. The inner pair of brackets is necessary, because the comparison would otherwise be carried out before the assignment.</p>
+<p>The values returned by the read() method can be seen by displaying them as numbers. For Program 9.2, the file course.txt is created with the three letters BCA, and the Enter key is not pressed after the last letter.</p>
+<pre class="plain">BCA</pre></section>
+<nav class="pn" aria-label="Previous and next"><a class="prev" href="s9-B.html"><span>← Previous</span>Snippet 9.B: Closing a Stream Automatically</a><a class="next" href="p9-2.html"><span>Next →</span>Program 9.2: Displaying the Values Returned by the read() Method</a></nav>
+</main>
+<footer class="foot"><div class="wrap">
+<p>Appendix to <em>Fundamentals of Java Programming</em> by Dr. Puneet Kumar.</p>
+<p class="small">Programs run in your own browser. Nothing you type is sent to any server.</p>
+</div></footer>
+<script src="assets/site.js"></script><script src="assets/runner.js"></script>
+</body>
+</html>

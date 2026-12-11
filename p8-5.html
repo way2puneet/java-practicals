@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Program 8.5: Difference between Calling run() and Calling start() · Java Practicals</title>
+<meta name="description" content="The run() method of a thread object is first called directly and is then executed through the start() method.">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap top-in">
+    <a class="brand" href="index.html"><span class="logo" aria-hidden="true">J</span><span>Java Practicals</span></a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav id="nav" class="nav"><a href="index.html">Home</a><a href="setup.html">Setup</a><a href="chapters.html" aria-current=page>Programs</a><a href="labs.html">Lab Practicals</a><a href="compiler.html">Compiler</a><a href="downloads.html">Downloads</a></nav>
+    <form class="search" role="search" action="search.html">
+      <input type="search" name="q" placeholder="Search programs…" aria-label="Search programs" autocomplete="off">
+      <div class="search-pop" hidden></div>
+    </form>
+  </div>
+</header>
+<main id="main" class="wrap">
+<p class="crumbs"><a href="chapters.html">Chapter Programs</a> › <a href="ch08.html">Chapter 8</a></p>
+<p class="kicker">Chapter 8 · Multithreading</p>
+<h1><span class="num">Program 8.5</span> Difference between Calling run() and Calling start()</h1>
+<p class="chips"><span class="chip book">From the book</span> <span class="chip ok">Runs in browser</span> <span class="chip">Output varies</span></p>
+<section class="card"><h2>Aim</h2><p>The run() method of a thread object is first called directly and is then executed through the start() method.</p><p class="muted small">Book section: 8.4.2 Implementing the Runnable Interface</p></section>
+<section class="card"><h2>Program</h2><div class="codebox"><div class="pane" data-pane="0"><div class="code-head"><span class="fname">StartAndRun.java</span><span class="btns"><button type="button" class="btn sm" data-copy>Copy</button><button type="button" class="btn sm" data-download="StartAndRun.java">Download</button></span></div><pre class="code"><code><span class="kd">class</span> <span class="nc">ResultThread</span><span class="w"> </span><span class="kd">extends</span><span class="w"> </span><span class="n">Thread</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nd">@Override</span>
+<span class="w">    </span><span class="kd">public</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">run</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">String</span><span class="w"> </span><span class="n">name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Thread</span><span class="p">.</span><span class="na">currentThread</span><span class="p">().</span><span class="na">getName</span><span class="p">();</span>
+<span class="w">        </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="s">"run() is executed by thread "</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">name</span><span class="p">);</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+
+<span class="kd">public</span><span class="w"> </span><span class="kd">class</span> <span class="nc">StartAndRun</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">public</span><span class="w"> </span><span class="kd">static</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">main</span><span class="p">(</span><span class="n">String</span><span class="o">[]</span><span class="w"> </span><span class="n">args</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">ResultThread</span><span class="w"> </span><span class="n">t</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">ResultThread</span><span class="p">();</span>
+<span class="w">        </span><span class="n">t</span><span class="p">.</span><span class="na">setName</span><span class="p">(</span><span class="s">"Result"</span><span class="p">);</span>
+<span class="w">        </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="s">"Calling run() directly"</span><span class="p">);</span>
+<span class="w">        </span><span class="n">t</span><span class="p">.</span><span class="na">run</span><span class="p">();</span>
+<span class="w">        </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="s">"Calling start()"</span><span class="p">);</span>
+<span class="w">        </span><span class="n">t</span><span class="p">.</span><span class="na">start</span><span class="p">();</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre><textarea class="raw" hidden readonly>class ResultThread extends Thread {
+    @Override
+    public void run() {
+        String name = Thread.currentThread().getName();
+        System.out.println(&quot;run() is executed by thread &quot; + name);
+    }
+}
+
+public class StartAndRun {
+    public static void main(String[] args) {
+        ResultThread t = new ResultThread();
+        t.setName(&quot;Result&quot;);
+        System.out.println(&quot;Calling run() directly&quot;);
+        t.run();
+        System.out.println(&quot;Calling start()&quot;);
+        t.start();
+    }
+}
+</textarea></div></div></section>
+<section class="card"><h2>Output</h2><p class="muted small">Actual output of the program, compiled and run with a real JDK while this website was being prepared.</p><div class="outbox"><pre class="out">Calling run() directly
+run() is executed by thread main
+Calling start()
+run() is executed by thread Result
+</pre></div><p class="note">The order of the lines (and any timing values) depends on how the operating system schedules the threads, so your output may be different from this run and from the book. Run it a few times and compare.</p></section>
+<section class="card"><h2>How the program works</h2><p>The call t.setName(&quot;Result&quot;) gives the name Result to the thread object. The call t.run() is an ordinary method call, so the run() method is executed by the main thread, and Thread.currentThread().getName() returns main. The call t.start() creates a new thread with the name Result. This thread executes the run() method, so the name returned in the last line is Result.</p>
+<p>The differences between the two calls are summarized in Table 8.6.</p></section>
+<section class="card runner" data-runner='{&quot;id&quot;: &quot;p8-5&quot;, &quot;main&quot;: &quot;StartAndRun&quot;, &quot;files&quot;: {&quot;StartAndRun.java&quot;: &quot;class ResultThread extends Thread {\n    @Override\n    public void run() {\n        String name = Thread.currentThread().getName();\n        System.out.println(\&quot;run() is executed by thread \&quot; + name);\n    }\n}\n\npublic class StartAndRun {\n    public static void main(String[] args) {\n        ResultThread t = new ResultThread();\n        t.setName(\&quot;Result\&quot;);\n        System.out.println(\&quot;Calling run() directly\&quot;);\n        t.run();\n        System.out.println(\&quot;Calling start()\&quot;);\n        t.start();\n    }\n}\n&quot;}, &quot;args&quot;: [], &quot;stdin&quot;: &quot;&quot;, &quot;inputs&quot;: {}, &quot;outputs&quot;: []}'>
+<h2 id="run">Run it yourself</h2>
+<p class="muted small">The program is compiled and run by a real Java compiler (javac) and Java virtual machine inside your browser. You can edit the code before running it. The first run takes a few seconds while Java loads.</p>
+<div class="editor"></div>
+<details class="opts">
+<summary>Program input</summary>
+<label class="lbl">Command-line arguments</label>
+<input class="io" data-args type="text" value="" placeholder="for example: Simran BCA" spellcheck="false">
+<label class="lbl">Keyboard input (System.in)</label>
+<p class="muted small">Leave empty if the program does not read from the keyboard.</p>
+<textarea class="io" data-stdin rows="2" spellcheck="false"></textarea>
+
+</details>
+<div class="run-bar">
+<button type="button" class="btn primary" data-run>Run Program</button>
+<button type="button" class="btn" data-reset>Reset code</button>
+<span class="status" role="status" aria-live="polite"></span>
+</div>
+<div class="term-wrap" hidden><div class="out-title">Output</div><pre class="term"></pre><div class="files-out"></div></div>
+</section>
+<section class="card"><h2>Compile and run on your computer</h2><p>Save the file(s) in one folder with exactly the names shown above, open a terminal in that folder and type:</p><pre class="plain">javac StartAndRun.java
+java StartAndRun</pre><p class="muted small">See <a href="setup.html">Setup</a> to install the JDK and Visual Studio Code.</p></section>
+<nav class="pn" aria-label="Previous and next"><a class="prev" href="p8-4.html"><span>← Previous</span>Program 8.4: Creating a Thread by Implementing the Runnable Interface</a><a class="next" href="p8-6.html"><span>Next →</span>Program 8.6: Sleeping the Main Thread</a></nav>
+</main>
+<footer class="foot"><div class="wrap">
+<p>Appendix to <em>Fundamentals of Java Programming</em> by Dr. Puneet Kumar.</p>
+<p class="small">Programs run in your own browser. Nothing you type is sent to any server.</p>
+</div></footer>
+<script src="assets/site.js"></script><script src="assets/runner.js"></script>
+</body>
+</html>

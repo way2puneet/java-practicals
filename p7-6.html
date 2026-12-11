@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Program 7.6: Using Multiple catch Blocks · Java Practicals</title>
+<meta name="description" content="Three catch blocks handle the different exceptions thrown while a fee is divided into installments.">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap top-in">
+    <a class="brand" href="index.html"><span class="logo" aria-hidden="true">J</span><span>Java Practicals</span></a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav id="nav" class="nav"><a href="index.html">Home</a><a href="setup.html">Setup</a><a href="chapters.html" aria-current=page>Programs</a><a href="labs.html">Lab Practicals</a><a href="compiler.html">Compiler</a><a href="downloads.html">Downloads</a></nav>
+    <form class="search" role="search" action="search.html">
+      <input type="search" name="q" placeholder="Search programs…" aria-label="Search programs" autocomplete="off">
+      <div class="search-pop" hidden></div>
+    </form>
+  </div>
+</header>
+<main id="main" class="wrap">
+<p class="crumbs"><a href="chapters.html">Chapter Programs</a> › <a href="ch07.html">Chapter 7</a></p>
+<p class="kicker">Chapter 7 · Exception Handling</p>
+<h1><span class="num">Program 7.6</span> Using Multiple catch Blocks</h1>
+<p class="chips"><span class="chip book">From the book</span> <span class="chip ok">Runs in browser</span></p>
+<section class="card"><h2>Aim</h2><p>Three catch blocks handle the different exceptions thrown while a fee is divided into installments.</p><p class="muted small">Book section: 7.6  try with Multiple catch Blocks</p></section>
+<section class="card"><h2>Program</h2><div class="codebox"><div class="pane" data-pane="0"><div class="code-head"><span class="fname">MultipleCatchDemo.java</span><span class="btns"><button type="button" class="btn sm" data-copy>Copy</button><button type="button" class="btn sm" data-download="MultipleCatchDemo.java">Download</button></span></div><pre class="code"><code><span class="kd">public</span><span class="w"> </span><span class="kd">class</span> <span class="nc">MultipleCatchDemo</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">public</span><span class="w"> </span><span class="kd">static</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">main</span><span class="p">(</span><span class="n">String</span><span class="o">[]</span><span class="w"> </span><span class="n">args</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">String</span><span class="o">[]</span><span class="w"> </span><span class="n">entries</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="s">"4"</span><span class="p">,</span><span class="w"> </span><span class="s">"0"</span><span class="p">,</span><span class="w"> </span><span class="s">"four"</span><span class="p">};</span>
+<span class="w">        </span><span class="kt">int</span><span class="w"> </span><span class="n">fee</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">6000</span><span class="p">;</span>
+<span class="w">        </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">&lt;=</span><span class="w"> </span><span class="mi">3</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="o">++</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="n">String</span><span class="w"> </span><span class="n">label</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"Index "</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="s">": "</span><span class="p">;</span>
+<span class="w">            </span><span class="k">try</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                </span><span class="kt">int</span><span class="w"> </span><span class="n">count</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Integer</span><span class="p">.</span><span class="na">parseInt</span><span class="p">(</span><span class="n">entries</span><span class="o">[</span><span class="n">i</span><span class="o">]</span><span class="p">);</span>
+<span class="w">                </span><span class="kt">int</span><span class="w"> </span><span class="n">amount</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">fee</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">count</span><span class="p">;</span>
+<span class="w">                </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="n">label</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="s">"instalment = "</span>
+<span class="w">                    </span><span class="o">+</span><span class="w"> </span><span class="n">amount</span><span class="p">);</span>
+<span class="w">            </span><span class="p">}</span><span class="w"> </span><span class="k">catch</span><span class="w"> </span><span class="p">(</span><span class="n">ArithmeticException</span><span class="w"> </span><span class="n">e</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="n">label</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="s">"division by zero"</span><span class="p">);</span>
+<span class="w">            </span><span class="p">}</span><span class="w"> </span><span class="k">catch</span><span class="w"> </span><span class="p">(</span><span class="n">ArrayIndexOutOfBoundsException</span><span class="w"> </span><span class="n">e</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="n">label</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="s">"no such entry"</span><span class="p">);</span>
+<span class="w">            </span><span class="p">}</span><span class="w"> </span><span class="k">catch</span><span class="w"> </span><span class="p">(</span><span class="n">Exception</span><span class="w"> </span><span class="n">e</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="n">label</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">e</span><span class="p">);</span>
+<span class="w">            </span><span class="p">}</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">        </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="s">"End of program"</span><span class="p">);</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre><textarea class="raw" hidden readonly>public class MultipleCatchDemo {
+    public static void main(String[] args) {
+        String[] entries = {&quot;4&quot;, &quot;0&quot;, &quot;four&quot;};
+        int fee = 6000;
+        for (int i = 0; i &lt;= 3; i++) {
+            String label = &quot;Index &quot; + i + &quot;: &quot;;
+            try {
+                int count = Integer.parseInt(entries[i]);
+                int amount = fee / count;
+                System.out.println(label + &quot;instalment = &quot;
+                    + amount);
+            } catch (ArithmeticException e) {
+                System.out.println(label + &quot;division by zero&quot;);
+            } catch (ArrayIndexOutOfBoundsException e) {
+                System.out.println(label + &quot;no such entry&quot;);
+            } catch (Exception e) {
+                System.out.println(label + e);
+            }
+        }
+        System.out.println(&quot;End of program&quot;);
+    }
+}
+</textarea></div></div></section>
+<section class="card"><h2>Output</h2><p class="muted small">Actual output of the program, compiled and run with a real JDK while this website was being prepared.</p><div class="outbox"><pre class="out">Index 0: instalment = 1500
+Index 1: division by zero
+Index 2: java.lang.NumberFormatException: For input string: &quot;four&quot;
+Index 3: no such entry
+End of program
+</pre></div><p class="muted small">This output matches the output printed in the book.</p></section>
+<section class="card"><h2>How the program works</h2><p>The array entries holds three strings at the index values 0, 1 and 2, and each string is the number of installments typed for a fee of ₹6,000. The for loop runs the try block four times, with i taking the values 0 to 3. The method Integer.parseInt() converts a string of digits into an int value.</p>
+<p>For the index 0, the string &quot;4&quot; is converted into 4 and the installment 6000 / 4 = 1500 is displayed; no exception is thrown and all three catch blocks are skipped. For the index 1, the string &quot;0&quot; is converted into 0, the division throws an ArithmeticException, and the first catch block is executed. At the index 2, the string &quot;four&quot; is not a number, so Integer.parseInt() throws a NumberFormatException. This exception matches neither of the first two handlers, but it is a subclass of Exception, so the third catch block displays the exception object, which gives the text returned by toString(). In the last round, the index is 3 and the element entries[3] does not exist, so the second catch block handles the ArrayIndexOutOfBoundsException.</p>
+<p>In every round only one catch block is executed, and the loop then goes on to the next round. The line End of program shows that the program ends normally after four rounds.</p>
+<p>When the same statements are to be executed for several types of exceptions, the types can be written in a single catch block, separated by the vertical bar (|). Such a block is called a multi-catch block. The types written in one multi-catch block must not be related to one another as superclass and subclass.</p>
+<p>The try block of Program 7.6, for example, can be given one handler for two of its exceptions:</p>
+<pre class="plain">try {
+    int count = Integer.parseInt(entries[i]);
+    int amount = fee / count;
+} catch (ArithmeticException | NumberFormatException e) {
+    System.out.println(&quot;Invalid number of instalments&quot;);
+}</pre>
+<p>In this fragment, the single catch block is executed for an ArithmeticException as well as for a NumberFormatException.</p>
+<p>A catch block is executed only when an exception of its type is thrown. Some statements, such as those that close a file, must be executed in every situation, whether an exception is thrown or not and whether it is caught or not. Java provides the finally block for such statements.</p></section>
+<section class="card runner" data-runner='{&quot;id&quot;: &quot;p7-6&quot;, &quot;main&quot;: &quot;MultipleCatchDemo&quot;, &quot;files&quot;: {&quot;MultipleCatchDemo.java&quot;: &quot;public class MultipleCatchDemo {\n    public static void main(String[] args) {\n        String[] entries = {\&quot;4\&quot;, \&quot;0\&quot;, \&quot;four\&quot;};\n        int fee = 6000;\n        for (int i = 0; i &lt;= 3; i++) {\n            String label = \&quot;Index \&quot; + i + \&quot;: \&quot;;\n            try {\n                int count = Integer.parseInt(entries[i]);\n                int amount = fee / count;\n                System.out.println(label + \&quot;instalment = \&quot;\n                    + amount);\n            } catch (ArithmeticException e) {\n                System.out.println(label + \&quot;division by zero\&quot;);\n            } catch (ArrayIndexOutOfBoundsException e) {\n                System.out.println(label + \&quot;no such entry\&quot;);\n            } catch (Exception e) {\n                System.out.println(label + e);\n            }\n        }\n        System.out.println(\&quot;End of program\&quot;);\n    }\n}\n&quot;}, &quot;args&quot;: [], &quot;stdin&quot;: &quot;&quot;, &quot;inputs&quot;: {}, &quot;outputs&quot;: []}'>
+<h2 id="run">Run it yourself</h2>
+<p class="muted small">The program is compiled and run by a real Java compiler (javac) and Java virtual machine inside your browser. You can edit the code before running it. The first run takes a few seconds while Java loads.</p>
+<div class="editor"></div>
+<details class="opts">
+<summary>Program input</summary>
+<label class="lbl">Command-line arguments</label>
+<input class="io" data-args type="text" value="" placeholder="for example: Simran BCA" spellcheck="false">
+<label class="lbl">Keyboard input (System.in)</label>
+<p class="muted small">Leave empty if the program does not read from the keyboard.</p>
+<textarea class="io" data-stdin rows="2" spellcheck="false"></textarea>
+
+</details>
+<div class="run-bar">
+<button type="button" class="btn primary" data-run>Run Program</button>
+<button type="button" class="btn" data-reset>Reset code</button>
+<span class="status" role="status" aria-live="polite"></span>
+</div>
+<div class="term-wrap" hidden><div class="out-title">Output</div><pre class="term"></pre><div class="files-out"></div></div>
+</section>
+<section class="card"><h2>Compile and run on your computer</h2><p>Save the file(s) in one folder with exactly the names shown above, open a terminal in that folder and type:</p><pre class="plain">javac MultipleCatchDemo.java
+java MultipleCatchDemo</pre><p class="muted small">See <a href="setup.html">Setup</a> to install the JDK and Visual Studio Code.</p></section>
+<nav class="pn" aria-label="Previous and next"><a class="prev" href="p7-5.html"><span>← Previous</span>Program 7.5: Obtaining Information About an Exception</a><a class="next" href="s7-C.html"><span>Next →</span>Snippet 7.C: One catch Block for Two Exceptions</a></nav>
+</main>
+<footer class="foot"><div class="wrap">
+<p>Appendix to <em>Fundamentals of Java Programming</em> by Dr. Puneet Kumar.</p>
+<p class="small">Programs run in your own browser. Nothing you type is sent to any server.</p>
+</div></footer>
+<script src="assets/site.js"></script><script src="assets/runner.js"></script>
+</body>
+</html>

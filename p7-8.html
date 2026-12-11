@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Program 7.8: The try-finally Block with an Unhandled Exception · Java Practicals</title>
+<meta name="description" content="In this program, an exception is thrown in a try block that has a finally block but no catch block.">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap top-in">
+    <a class="brand" href="index.html"><span class="logo" aria-hidden="true">J</span><span>Java Practicals</span></a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav id="nav" class="nav"><a href="index.html">Home</a><a href="setup.html">Setup</a><a href="chapters.html" aria-current=page>Programs</a><a href="labs.html">Lab Practicals</a><a href="compiler.html">Compiler</a><a href="downloads.html">Downloads</a></nav>
+    <form class="search" role="search" action="search.html">
+      <input type="search" name="q" placeholder="Search programs…" aria-label="Search programs" autocomplete="off">
+      <div class="search-pop" hidden></div>
+    </form>
+  </div>
+</header>
+<main id="main" class="wrap">
+<p class="crumbs"><a href="chapters.html">Chapter Programs</a> › <a href="ch07.html">Chapter 7</a></p>
+<p class="kicker">Chapter 7 · Exception Handling</p>
+<h1><span class="num">Program 7.8</span> The try-finally Block with an Unhandled Exception</h1>
+<p class="chips"><span class="chip book">From the book</span> <span class="chip ok">Runs in browser</span></p>
+<section class="card"><h2>Aim</h2><p>In this program, an exception is thrown in a try block that has a finally block but no catch block.</p><p class="muted small">Book section: 7.7  The try-finally Block</p></section>
+<section class="card"><h2>Program</h2><div class="codebox"><div class="pane" data-pane="0"><div class="code-head"><span class="fname">TryFinallyDemo.java</span><span class="btns"><button type="button" class="btn sm" data-copy>Copy</button><button type="button" class="btn sm" data-download="TryFinallyDemo.java">Download</button></span></div><pre class="code"><code><span class="kd">public</span><span class="w"> </span><span class="kd">class</span> <span class="nc">TryFinallyDemo</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">public</span><span class="w"> </span><span class="kd">static</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">main</span><span class="p">(</span><span class="n">String</span><span class="o">[]</span><span class="w"> </span><span class="n">args</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="kt">int</span><span class="o">[]</span><span class="w"> </span><span class="n">marks</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="mi">72</span><span class="p">,</span><span class="w"> </span><span class="mi">85</span><span class="p">,</span><span class="w"> </span><span class="mi">91</span><span class="p">};</span>
+<span class="w">        </span><span class="k">try</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="s">"Second marks : "</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">marks</span><span class="o">[</span><span class="mi">1</span><span class="o">]</span><span class="p">);</span>
+<span class="w">            </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="s">"Sixth marks  : "</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">marks</span><span class="o">[</span><span class="mi">5</span><span class="o">]</span><span class="p">);</span>
+<span class="w">        </span><span class="p">}</span><span class="w"> </span><span class="k">finally</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="s">"finally block executed"</span><span class="p">);</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">        </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="s">"End of program"</span><span class="p">);</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre><textarea class="raw" hidden readonly>public class TryFinallyDemo {
+    public static void main(String[] args) {
+        int[] marks = {72, 85, 91};
+        try {
+            System.out.println(&quot;Second marks : &quot; + marks[1]);
+            System.out.println(&quot;Sixth marks  : &quot; + marks[5]);
+        } finally {
+            System.out.println(&quot;finally block executed&quot;);
+        }
+        System.out.println(&quot;End of program&quot;);
+    }
+}
+</textarea></div></div></section>
+<section class="card"><h2>Output</h2><p class="muted small">Actual output of the program, compiled and run with a real JDK while this website was being prepared.</p><div class="outbox"><pre class="out">Second marks : 85
+finally block executed
+Exception in thread &quot;main&quot; java.lang.ArrayIndexOutOfBoundsException: Index 5 out of bounds for length 3
+	at TryFinallyDemo.main(TryFinallyDemo.java:6)
+</pre></div><p class="muted small">This output matches the output printed in the book.</p></section>
+<section class="card"><h2>How the program works</h2><p>The element marks[1] exists, so the first statement of the try block displays 85. The element marks[5] does not exist, and an ArrayIndexOutOfBoundsException is thrown at line 6. The try block has no catch block, so the exception is not handled. Even so, the finally block is executed, and it displays finally block executed before the program ends.</p>
+<p>The exception then reaches the default exception handler, which displays the last two lines of the output and terminates the program. The statement written after the finally block is not executed, so End of program does not appear. The program thus shows the third case of Table 7.7.</p>
+<p>The finally block is typically used to release the resources that a program has taken, such as an open file, a database connection or a network connection. A resource that is not released remains occupied and may not be available to other programs. When the statement that releases the resource is written at the end of the try block, it is skipped if an earlier statement throws an exception. When it is written in the finally block, it is executed in all three cases.</p>
+<p>For example:</p>
+<pre class="plain">FileInputStream file = new FileInputStream(&quot;marks.txt&quot;);
+try {
+    // statements that read the file
+} finally {
+    file.close();
+}</pre>
+<p>Here, the statement file.close(); closes the file even when one of the reading statements throws an exception.</p>
+<p>The following points apply to the finally block:</p>
+<p>Only one finally block can be written for a try block, and it is optional.</p>
+<p>It is written after the try block or after the last catch block, and no statement can be written between these blocks.</p>
+<p>It is executed whether or not an exception is thrown, and whether or not the exception is handled.</p>
+<p>It is also executed when the try block or a catch block contains a return statement. In that case, the finally block is executed first, and the method returns after it.</p>
+<p>If a statement of the finally block itself throws an exception, the remaining statements of the finally block are skipped.</p>
+<p>The finally block is not executed in a few rare situations. The most common of them is a call to the method System.exit(), which stops the JVM at once.</p>
+<p>The following statements show this situation:</p>
+<pre class="plain">try {
+    System.out.println(&quot;Inside the try block&quot;);
+    System.exit(0);
+} finally {
+    System.out.println(&quot;finally block executed&quot;);
+}</pre>
+<p>These statements display only the line Inside the try block. The JVM stops at the call System.exit(0), so the finally block is never reached. Similarly, the finally block is not executed when the JVM itself stops working, for example because of a power failure or a fatal error in the JVM.</p>
+<p>In all the programs given so far, the exception was thrown automatically when an operation such as a division or the use of an array index failed. A program can also throw an exception by its own statement, and a method can announce the exceptions that it leaves to its caller.</p></section>
+<section class="card runner" data-runner='{&quot;id&quot;: &quot;p7-8&quot;, &quot;main&quot;: &quot;TryFinallyDemo&quot;, &quot;files&quot;: {&quot;TryFinallyDemo.java&quot;: &quot;public class TryFinallyDemo {\n    public static void main(String[] args) {\n        int[] marks = {72, 85, 91};\n        try {\n            System.out.println(\&quot;Second marks : \&quot; + marks[1]);\n            System.out.println(\&quot;Sixth marks  : \&quot; + marks[5]);\n        } finally {\n            System.out.println(\&quot;finally block executed\&quot;);\n        }\n        System.out.println(\&quot;End of program\&quot;);\n    }\n}\n&quot;}, &quot;args&quot;: [], &quot;stdin&quot;: &quot;&quot;, &quot;inputs&quot;: {}, &quot;outputs&quot;: []}'>
+<h2 id="run">Run it yourself</h2>
+<p class="muted small">The program is compiled and run by a real Java compiler (javac) and Java virtual machine inside your browser. You can edit the code before running it. The first run takes a few seconds while Java loads.</p>
+<div class="editor"></div>
+<details class="opts">
+<summary>Program input</summary>
+<label class="lbl">Command-line arguments</label>
+<input class="io" data-args type="text" value="" placeholder="for example: Simran BCA" spellcheck="false">
+<label class="lbl">Keyboard input (System.in)</label>
+<p class="muted small">Leave empty if the program does not read from the keyboard.</p>
+<textarea class="io" data-stdin rows="2" spellcheck="false"></textarea>
+
+</details>
+<div class="run-bar">
+<button type="button" class="btn primary" data-run>Run Program</button>
+<button type="button" class="btn" data-reset>Reset code</button>
+<span class="status" role="status" aria-live="polite"></span>
+</div>
+<div class="term-wrap" hidden><div class="out-title">Output</div><pre class="term"></pre><div class="files-out"></div></div>
+</section>
+<section class="card"><h2>Compile and run on your computer</h2><p>Save the file(s) in one folder with exactly the names shown above, open a terminal in that folder and type:</p><pre class="plain">javac TryFinallyDemo.java
+java TryFinallyDemo</pre><p class="muted small">See <a href="setup.html">Setup</a> to install the JDK and Visual Studio Code.</p></section>
+<nav class="pn" aria-label="Previous and next"><a class="prev" href="p7-7.html"><span>← Previous</span>Program 7.7: The finally Block With and Without an Exception</a><a class="next" href="s7-D.html"><span>Next →</span>Snippet 7.D: finally Is Skipped by System.exit()</a></nav>
+</main>
+<footer class="foot"><div class="wrap">
+<p>Appendix to <em>Fundamentals of Java Programming</em> by Dr. Puneet Kumar.</p>
+<p class="small">Programs run in your own browser. Nothing you type is sent to any server.</p>
+</div></footer>
+<script src="assets/site.js"></script><script src="assets/runner.js"></script>
+</body>
+</html>

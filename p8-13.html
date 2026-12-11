@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Program 8.13: Two Threads with Different Priorities · Java Practicals</title>
+<meta name="description" content="Two threads named Fee and Result are given the priorities 1 and 10, and each thread displays three steps.">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap top-in">
+    <a class="brand" href="index.html"><span class="logo" aria-hidden="true">J</span><span>Java Practicals</span></a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav id="nav" class="nav"><a href="index.html">Home</a><a href="setup.html">Setup</a><a href="chapters.html" aria-current=page>Programs</a><a href="labs.html">Lab Practicals</a><a href="compiler.html">Compiler</a><a href="downloads.html">Downloads</a></nav>
+    <form class="search" role="search" action="search.html">
+      <input type="search" name="q" placeholder="Search programs…" aria-label="Search programs" autocomplete="off">
+      <div class="search-pop" hidden></div>
+    </form>
+  </div>
+</header>
+<main id="main" class="wrap">
+<p class="crumbs"><a href="chapters.html">Chapter Programs</a> › <a href="ch08.html">Chapter 8</a></p>
+<p class="kicker">Chapter 8 · Multithreading</p>
+<h1><span class="num">Program 8.13</span> Two Threads with Different Priorities</h1>
+<p class="chips"><span class="chip book">From the book</span> <span class="chip ok">Runs in browser</span> <span class="chip">Output varies</span></p>
+<section class="card"><h2>Aim</h2><p>Two threads named Fee and Result are given the priorities 1 and 10, and each thread displays three steps.</p><p class="muted small">Book section: 8.7  Thread Priority</p></section>
+<section class="card"><h2>Program</h2><div class="codebox"><div class="pane" data-pane="0"><div class="code-head"><span class="fname">PriorityThreads.java</span><span class="btns"><button type="button" class="btn sm" data-copy>Copy</button><button type="button" class="btn sm" data-download="PriorityThreads.java">Download</button></span></div><pre class="code"><code><span class="kd">class</span> <span class="nc">OfficeThread</span><span class="w"> </span><span class="kd">extends</span><span class="w"> </span><span class="n">Thread</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">OfficeThread</span><span class="p">(</span><span class="n">String</span><span class="w"> </span><span class="n">name</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="kd">super</span><span class="p">(</span><span class="n">name</span><span class="p">);</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="nd">@Override</span>
+<span class="w">    </span><span class="kd">public</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">run</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">&lt;=</span><span class="w"> </span><span class="mi">3</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="o">++</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="n">getName</span><span class="p">()</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="s">" thread (priority "</span>
+<span class="w">                    </span><span class="o">+</span><span class="w"> </span><span class="n">getPriority</span><span class="p">()</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="s">"): step "</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">i</span><span class="p">);</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+
+<span class="kd">public</span><span class="w"> </span><span class="kd">class</span> <span class="nc">PriorityThreads</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">public</span><span class="w"> </span><span class="kd">static</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">main</span><span class="p">(</span><span class="n">String</span><span class="o">[]</span><span class="w"> </span><span class="n">args</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">OfficeThread</span><span class="w"> </span><span class="n">fee</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">OfficeThread</span><span class="p">(</span><span class="s">"Fee"</span><span class="p">);</span>
+<span class="w">        </span><span class="n">OfficeThread</span><span class="w"> </span><span class="n">result</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">OfficeThread</span><span class="p">(</span><span class="s">"Result"</span><span class="p">);</span>
+<span class="w">        </span><span class="n">fee</span><span class="p">.</span><span class="na">setPriority</span><span class="p">(</span><span class="n">Thread</span><span class="p">.</span><span class="na">MIN_PRIORITY</span><span class="p">);</span>
+<span class="w">        </span><span class="n">result</span><span class="p">.</span><span class="na">setPriority</span><span class="p">(</span><span class="n">Thread</span><span class="p">.</span><span class="na">MAX_PRIORITY</span><span class="p">);</span>
+<span class="w">        </span><span class="n">fee</span><span class="p">.</span><span class="na">start</span><span class="p">();</span>
+<span class="w">        </span><span class="n">result</span><span class="p">.</span><span class="na">start</span><span class="p">();</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre><textarea class="raw" hidden readonly>class OfficeThread extends Thread {
+    OfficeThread(String name) {
+        super(name);
+    }
+
+    @Override
+    public void run() {
+        for (int i = 1; i &lt;= 3; i++) {
+            System.out.println(getName() + &quot; thread (priority &quot;
+                    + getPriority() + &quot;): step &quot; + i);
+        }
+    }
+}
+
+public class PriorityThreads {
+    public static void main(String[] args) {
+        OfficeThread fee = new OfficeThread(&quot;Fee&quot;);
+        OfficeThread result = new OfficeThread(&quot;Result&quot;);
+        fee.setPriority(Thread.MIN_PRIORITY);
+        result.setPriority(Thread.MAX_PRIORITY);
+        fee.start();
+        result.start();
+    }
+}
+</textarea></div></div></section>
+<section class="card"><h2>Output</h2><p class="muted small">Actual output of the program, compiled and run with a real JDK while this website was being prepared.</p><div class="outbox"><pre class="out">Fee thread (priority 1): step 1
+Fee thread (priority 1): step 2
+Fee thread (priority 1): step 3
+Result thread (priority 10): step 1
+Result thread (priority 10): step 2
+Result thread (priority 10): step 3
+</pre></div><p class="note">The order of the lines (and any timing values) depends on how the operating system schedules the threads, so your output may be different from this run and from the book. Run it a few times and compare.</p></section>
+<section class="card"><h2>How the program works</h2><p>The thread fee is given the priority 1 with Thread.MIN_PRIORITY, and the thread result is given the priority 10 with Thread.MAX_PRIORITY. Each thread displays its name, its priority and the step number three times, and the values 1 and 10 in the output are returned by the getPriority() method.</p>
+<p>The output printed above is of one run. In this run, the thread Fee displayed all its lines before the thread Result, although its priority is lower, because it was started first and its work is very short. The order of the lines may differ from run to run and from one computer to another; in some runs the lines of the thread Result appear first, and in some runs the lines of the two threads are mixed.</p>
+<p>Thread priorities are useful when some work of a program is more urgent than the rest.</p>
+<p>Example: In a music player, the thread that plays the song may be given a higher priority than the thread that downloads the pictures of the albums, so that the song is not disturbed by the download.</p>
+<p>A program must not, however, depend on priorities for the correctness of its results. When one thread must complete its work before another, the join() method is used, because a priority cannot ensure this order.</p>
+<p>SUMMARY</p>
+<ul><li>A process is a program in execution, and a thread is the smallest unit of execution within a process. A thread is a lightweight path of execution that shares the memory of its process.</li><li>Multitasking is of two types. In process-based multitasking, two or more programs run at the same time, and in thread-based multitasking, a single program performs two or more tasks at the same time.</li><li>Multithreading is the technique in which a single program is divided into two or more threads that are executed concurrently. It gives better use of the processor, improved responsiveness, faster completion of work, sharing of memory and service to many users at the same time.</li><li>The thread scheduler decides which thread runs next, so the order of the output of a multithreaded program may differ from run to run.</li><li>Every Java program has a main thread, which is created by the JVM to execute the main() method. A reference to it is obtained with Thread.currentThread().</li><li>The life cycle of a thread has five states: New, Runnable, Running, Blocked (Waiting) and Terminated. The getState() method reports them as NEW, RUNNABLE, BLOCKED, WAITING, TIMED_WAITING and TERMINATED, and a running thread is reported as RUNNABLE.</li><li>A thread is created either by extending the Thread class or by implementing the Runnable interface. In both ways, the work of the thread is written in the run() method.</li><li>Implementing the Runnable interface is generally preferred, because the class remains free to extend another class and the work is kept separate from the thread.</li><li>The start() method creates a new thread and makes the JVM call run() in it. A direct call to run() creates no thread and is executed like an ordinary method call.</li><li>The static method sleep() makes the thread that calls it wait for a stated time in milliseconds. It throws the checked exception InterruptedException, and the sleeping time is approximate.</li><li>The join() method makes the calling thread wait until the thread on which it is called has terminated. It is used to obtain the result of another thread and to run threads in a fixed order.</li><li>The priority of a thread is an integer from 1 to 10, with the constants MIN_PRIORITY (1), NORM_PRIORITY (5) and MAX_PRIORITY (10). It is set with setPriority() and obtained with getPriority().</li><li>A new thread receives the priority of the thread that creates it. A priority is only a suggestion to the thread scheduler, so a higher priority does not guarantee earlier execution.</li></ul>
+<p>GLOSSARY</p>
+<ul><li>Process: A program in execution, which has a memory area of its own.</li><li>Thread: The smallest unit of execution within a process; a lightweight path of execution that shares the memory of its process.</li><li>Multitasking: The ability of a computer to carry out more than one task at the same time.</li><li>Process-based multitasking: The running of two or more programs on a computer at the same time.</li><li>Thread-based multitasking: The performing of two or more tasks at the same time by a single program.</li><li>Multithreading: The technique in which a single program is divided into two or more threads that are executed concurrently.</li><li>Time slice: The short period of time for which the processor is given to one thread before it is switched to another thread.</li><li>Thread scheduler: The part of the JVM and the operating system that decides which thread is to run next.</li><li>Main thread: The thread that the JVM creates automatically to execute the main() method.</li><li>Child thread: A thread that is created from another thread, such as a thread created in the main() method.</li><li>Life cycle of a thread: The series of states through which a thread passes from its creation to the completion of its work.</li><li>Runnable state: The state in which a thread is ready to run and waits for its turn on the processor.</li><li>Blocked state: The state in which a thread is alive but cannot continue for the time being; it is also called the waiting state.</li><li>Terminated state: The state that a thread enters when its run() method is completed; it is also called the dead state.</li><li>Runnable: An interface of the java.lang package that declares the single method run().</li><li>run() method: The method in which the work of a thread is written.</li><li>start() method: The method of the Thread class that creates a new path of execution and makes the JVM call run() in it.</li><li>Sleeping: Stopping the execution of a thread for a stated period of time with the sleep() method.</li><li>Joining: Making one thread wait, with the join() method, until another thread has completed its work.</li><li>Thread priority: An integer from 1 to 10 that tells the thread scheduler how important a thread is in comparison with the other threads.</li></ul>
+<p>QUESTIONS</p></section>
+<section class="card runner" data-runner='{&quot;id&quot;: &quot;p8-13&quot;, &quot;main&quot;: &quot;PriorityThreads&quot;, &quot;files&quot;: {&quot;PriorityThreads.java&quot;: &quot;class OfficeThread extends Thread {\n    OfficeThread(String name) {\n        super(name);\n    }\n\n    @Override\n    public void run() {\n        for (int i = 1; i &lt;= 3; i++) {\n            System.out.println(getName() + \&quot; thread (priority \&quot;\n                    + getPriority() + \&quot;): step \&quot; + i);\n        }\n    }\n}\n\npublic class PriorityThreads {\n    public static void main(String[] args) {\n        OfficeThread fee = new OfficeThread(\&quot;Fee\&quot;);\n        OfficeThread result = new OfficeThread(\&quot;Result\&quot;);\n        fee.setPriority(Thread.MIN_PRIORITY);\n        result.setPriority(Thread.MAX_PRIORITY);\n        fee.start();\n        result.start();\n    }\n}\n&quot;}, &quot;args&quot;: [], &quot;stdin&quot;: &quot;&quot;, &quot;inputs&quot;: {}, &quot;outputs&quot;: []}'>
+<h2 id="run">Run it yourself</h2>
+<p class="muted small">The program is compiled and run by a real Java compiler (javac) and Java virtual machine inside your browser. You can edit the code before running it. The first run takes a few seconds while Java loads.</p>
+<div class="editor"></div>
+<details class="opts">
+<summary>Program input</summary>
+<label class="lbl">Command-line arguments</label>
+<input class="io" data-args type="text" value="" placeholder="for example: Simran BCA" spellcheck="false">
+<label class="lbl">Keyboard input (System.in)</label>
+<p class="muted small">Leave empty if the program does not read from the keyboard.</p>
+<textarea class="io" data-stdin rows="2" spellcheck="false"></textarea>
+
+</details>
+<div class="run-bar">
+<button type="button" class="btn primary" data-run>Run Program</button>
+<button type="button" class="btn" data-reset>Reset code</button>
+<span class="status" role="status" aria-live="polite"></span>
+</div>
+<div class="term-wrap" hidden><div class="out-title">Output</div><pre class="term"></pre><div class="files-out"></div></div>
+</section>
+<section class="card"><h2>Compile and run on your computer</h2><p>Save the file(s) in one folder with exactly the names shown above, open a terminal in that folder and type:</p><pre class="plain">javac PriorityThreads.java
+java PriorityThreads</pre><p class="muted small">See <a href="setup.html">Setup</a> to install the JDK and Visual Studio Code.</p></section>
+<nav class="pn" aria-label="Previous and next"><a class="prev" href="p8-12.html"><span>← Previous</span>Program 8.12: Setting an Invalid Priority</a><a class="next" href="s8-E.html"><span>Next →</span>Snippet 8.E: Setting and Reading Priorities</a></nav>
+</main>
+<footer class="foot"><div class="wrap">
+<p>Appendix to <em>Fundamentals of Java Programming</em> by Dr. Puneet Kumar.</p>
+<p class="small">Programs run in your own browser. Nothing you type is sent to any server.</p>
+</div></footer>
+<script src="assets/site.js"></script><script src="assets/runner.js"></script>
+</body>
+</html>

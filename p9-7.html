@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Program 9.7: Copying One File to Another · Java Practicals</title>
+<meta name="description" content="Every byte of the file notice.txt is read with a file input stream and is written to the file backup.txt with a file output stream.">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap top-in">
+    <a class="brand" href="index.html"><span class="logo" aria-hidden="true">J</span><span>Java Practicals</span></a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav id="nav" class="nav"><a href="index.html">Home</a><a href="setup.html">Setup</a><a href="chapters.html" aria-current=page>Programs</a><a href="labs.html">Lab Practicals</a><a href="compiler.html">Compiler</a><a href="downloads.html">Downloads</a></nav>
+    <form class="search" role="search" action="search.html">
+      <input type="search" name="q" placeholder="Search programs…" aria-label="Search programs" autocomplete="off">
+      <div class="search-pop" hidden></div>
+    </form>
+  </div>
+</header>
+<main id="main" class="wrap">
+<p class="crumbs"><a href="chapters.html">Chapter Programs</a> › <a href="ch09.html">Chapter 9</a></p>
+<p class="kicker">Chapter 9 · Input/Output</p>
+<h1><span class="num">Program 9.7</span> Copying One File to Another</h1>
+<p class="chips"><span class="chip book">From the book</span> <span class="chip ok">Runs in browser</span></p>
+<section class="card"><h2>Aim</h2><p>Every byte of the file notice.txt is read with a file input stream and is written to the file backup.txt with a file output stream.</p><p class="muted small">Book section: 9.4  File Output Stream</p></section>
+<section class="card"><h2>Program</h2><div class="codebox"><div class="pane" data-pane="0"><div class="code-head"><span class="fname">CopyFile.java</span><span class="btns"><button type="button" class="btn sm" data-copy>Copy</button><button type="button" class="btn sm" data-download="CopyFile.java">Download</button></span></div><pre class="code"><code><span class="kn">import</span><span class="w"> </span><span class="nn">java.io.FileInputStream</span><span class="p">;</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">java.io.FileOutputStream</span><span class="p">;</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">java.io.IOException</span><span class="p">;</span>
+
+<span class="kd">public</span><span class="w"> </span><span class="kd">class</span> <span class="nc">CopyFile</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">public</span><span class="w"> </span><span class="kd">static</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">main</span><span class="p">(</span><span class="n">String</span><span class="o">[]</span><span class="w"> </span><span class="n">args</span><span class="p">)</span><span class="w"> </span><span class="kd">throws</span><span class="w"> </span><span class="n">IOException</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">FileInputStream</span><span class="w"> </span><span class="n">in</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">FileInputStream</span><span class="p">(</span><span class="s">"notice.txt"</span><span class="p">);</span>
+<span class="w">        </span><span class="n">FileOutputStream</span><span class="w"> </span><span class="n">out</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">FileOutputStream</span><span class="p">(</span><span class="s">"backup.txt"</span><span class="p">);</span>
+<span class="w">        </span><span class="kt">int</span><span class="w"> </span><span class="n">b</span><span class="p">;</span>
+<span class="w">        </span><span class="kt">int</span><span class="w"> </span><span class="n">count</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="w">        </span><span class="k">while</span><span class="w"> </span><span class="p">((</span><span class="n">b</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">in</span><span class="p">.</span><span class="na">read</span><span class="p">())</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="o">-</span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="n">out</span><span class="p">.</span><span class="na">write</span><span class="p">(</span><span class="n">b</span><span class="p">);</span>
+<span class="w">            </span><span class="n">count</span><span class="o">++</span><span class="p">;</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">        </span><span class="n">in</span><span class="p">.</span><span class="na">close</span><span class="p">();</span>
+<span class="w">        </span><span class="n">out</span><span class="p">.</span><span class="na">close</span><span class="p">();</span>
+<span class="w">        </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="s">"Bytes copied: "</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">count</span><span class="p">);</span>
+<span class="w">        </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="s">"notice.txt is copied to backup.txt"</span><span class="p">);</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre><textarea class="raw" hidden readonly>import java.io.FileInputStream;
+import java.io.FileOutputStream;
+import java.io.IOException;
+
+public class CopyFile {
+    public static void main(String[] args) throws IOException {
+        FileInputStream in = new FileInputStream(&quot;notice.txt&quot;);
+        FileOutputStream out = new FileOutputStream(&quot;backup.txt&quot;);
+        int b;
+        int count = 0;
+        while ((b = in.read()) != -1) {
+            out.write(b);
+            count++;
+        }
+        in.close();
+        out.close();
+        System.out.println(&quot;Bytes copied: &quot; + count);
+        System.out.println(&quot;notice.txt is copied to backup.txt&quot;);
+    }
+}
+</textarea></div></div></section>
+<section class="card"><h2>Input</h2><div class="outbox"><div class="out-title">Input file notice.txt (before the run)</div><pre class="plain">College Notice
+The fee must be paid by 15 July.
+The fee counter is open from 9 to 4.
+</pre></div></section>
+<section class="card"><h2>Output</h2><p class="muted small">Actual output of the program, compiled and run with a real JDK while this website was being prepared.</p><div class="outbox"><pre class="out">Bytes copied: 85
+notice.txt is copied to backup.txt
+</pre></div><div class="outbox"><div class="out-title">File backup.txt after the run</div><pre class="plain">College Notice
+The fee must be paid by 15 July.
+The fee counter is open from 9 to 4.
+</pre></div><p class="muted small">This output matches the output printed in the book.</p></section>
+<section class="card"><h2>How the program works</h2><p>Two streams are opened in this program. The stream in is connected to the source file notice.txt, and the stream out is connected to the destination file backup.txt, which is created by the constructor. In each pass of the while loop, the read() method reads one byte of notice.txt into b, the write() method writes that byte to backup.txt, and the variable count is increased by 1.</p>
+<p>The file notice.txt holds 85 bytes after Program 9.6 has been run once, so the statements of the loop are executed 85 times before the read() method returns -1. Both streams are then closed, and the two println() statements display the count 85 and the closing message.</p>
+<p>In Program 9.7, the read() method is called 86 times and the write() method is called 85 times, and every such call of a file stream is a separate request to the operating system. For a file of several lakh bytes, the number of requests becomes very large and the copying becomes slow. A buffered stream is used to reduce the number of these requests.</p></section>
+<section class="card runner" data-runner='{&quot;id&quot;: &quot;p9-7&quot;, &quot;main&quot;: &quot;CopyFile&quot;, &quot;files&quot;: {&quot;CopyFile.java&quot;: &quot;import java.io.FileInputStream;\nimport java.io.FileOutputStream;\nimport java.io.IOException;\n\npublic class CopyFile {\n    public static void main(String[] args) throws IOException {\n        FileInputStream in = new FileInputStream(\&quot;notice.txt\&quot;);\n        FileOutputStream out = new FileOutputStream(\&quot;backup.txt\&quot;);\n        int b;\n        int count = 0;\n        while ((b = in.read()) != -1) {\n            out.write(b);\n            count++;\n        }\n        in.close();\n        out.close();\n        System.out.println(\&quot;Bytes copied: \&quot; + count);\n        System.out.println(\&quot;notice.txt is copied to backup.txt\&quot;);\n    }\n}\n&quot;}, &quot;args&quot;: [], &quot;stdin&quot;: &quot;&quot;, &quot;inputs&quot;: {&quot;notice.txt&quot;: &quot;College Notice\nThe fee must be paid by 15 July.\nThe fee counter is open from 9 to 4.\n&quot;}, &quot;outputs&quot;: [&quot;backup.txt&quot;]}'>
+<h2 id="run">Run it yourself</h2>
+<p class="muted small">The program is compiled and run by a real Java compiler (javac) and Java virtual machine inside your browser. You can edit the code before running it. The first run takes a few seconds while Java loads.</p>
+<div class="editor"></div>
+<details class="opts" open>
+<summary>Program input</summary>
+<label class="lbl">Command-line arguments</label>
+<input class="io" data-args type="text" value="" placeholder="for example: Simran BCA" spellcheck="false">
+<label class="lbl">Keyboard input (System.in)</label>
+<p class="muted small">Leave empty if the program does not read from the keyboard.</p>
+<textarea class="io" data-stdin rows="2" spellcheck="false"></textarea>
+<label class="lbl">Input file <code>notice.txt</code> (created fresh before each run)</label><textarea class="io" data-input="notice.txt" rows="5" spellcheck="false">College Notice
+The fee must be paid by 15 July.
+The fee counter is open from 9 to 4.
+</textarea>
+</details>
+<div class="run-bar">
+<button type="button" class="btn primary" data-run>Run Program</button>
+<button type="button" class="btn" data-reset>Reset code</button>
+<span class="status" role="status" aria-live="polite"></span>
+</div>
+<div class="term-wrap" hidden><div class="out-title">Output</div><pre class="term"></pre><div class="files-out"></div></div>
+</section>
+<section class="card"><h2>Compile and run on your computer</h2><p>Save the file(s) in one folder with exactly the names shown above, open a terminal in that folder and type:</p><pre class="plain">javac CopyFile.java
+java CopyFile</pre><p class="muted small">See <a href="setup.html">Setup</a> to install the JDK and Visual Studio Code.</p></section>
+<nav class="pn" aria-label="Previous and next"><a class="prev" href="p9-6.html"><span>← Previous</span>Program 9.6: Appending Data to a File</a><a class="next" href="s9-E.html"><span>Next →</span>Snippet 9.E: Writing a String as Bytes with getBytes()</a></nav>
+</main>
+<footer class="foot"><div class="wrap">
+<p>Appendix to <em>Fundamentals of Java Programming</em> by Dr. Puneet Kumar.</p>
+<p class="small">Programs run in your own browser. Nothing you type is sent to any server.</p>
+</div></footer>
+<script src="assets/site.js"></script><script src="assets/runner.js"></script>
+</body>
+</html>

@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Program 9.5: Writing Text to a File · Java Practicals</title>
+<meta name="description" content="Two lines of text are converted into bytes with the getBytes() method and are written to the file notice.txt.">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap top-in">
+    <a class="brand" href="index.html"><span class="logo" aria-hidden="true">J</span><span>Java Practicals</span></a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav id="nav" class="nav"><a href="index.html">Home</a><a href="setup.html">Setup</a><a href="chapters.html" aria-current=page>Programs</a><a href="labs.html">Lab Practicals</a><a href="compiler.html">Compiler</a><a href="downloads.html">Downloads</a></nav>
+    <form class="search" role="search" action="search.html">
+      <input type="search" name="q" placeholder="Search programs…" aria-label="Search programs" autocomplete="off">
+      <div class="search-pop" hidden></div>
+    </form>
+  </div>
+</header>
+<main id="main" class="wrap">
+<p class="crumbs"><a href="chapters.html">Chapter Programs</a> › <a href="ch09.html">Chapter 9</a></p>
+<p class="kicker">Chapter 9 · Input/Output</p>
+<h1><span class="num">Program 9.5</span> Writing Text to a File</h1>
+<p class="chips"><span class="chip book">From the book</span> <span class="chip ok">Runs in browser</span></p>
+<section class="card"><h2>Aim</h2><p>Two lines of text are converted into bytes with the getBytes() method and are written to the file notice.txt.</p><p class="muted small">Book section: 9.4  File Output Stream</p></section>
+<section class="card"><h2>Program</h2><div class="codebox"><div class="pane" data-pane="0"><div class="code-head"><span class="fname">WriteFile.java</span><span class="btns"><button type="button" class="btn sm" data-copy>Copy</button><button type="button" class="btn sm" data-download="WriteFile.java">Download</button></span></div><pre class="code"><code><span class="kn">import</span><span class="w"> </span><span class="nn">java.io.FileOutputStream</span><span class="p">;</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">java.io.IOException</span><span class="p">;</span>
+
+<span class="kd">public</span><span class="w"> </span><span class="kd">class</span> <span class="nc">WriteFile</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">public</span><span class="w"> </span><span class="kd">static</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">main</span><span class="p">(</span><span class="n">String</span><span class="o">[]</span><span class="w"> </span><span class="n">args</span><span class="p">)</span><span class="w"> </span><span class="kd">throws</span><span class="w"> </span><span class="n">IOException</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">FileOutputStream</span><span class="w"> </span><span class="n">out</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">FileOutputStream</span><span class="p">(</span><span class="s">"notice.txt"</span><span class="p">);</span>
+<span class="w">        </span><span class="n">String</span><span class="w"> </span><span class="n">line1</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"College Notice\n"</span><span class="p">;</span>
+<span class="w">        </span><span class="n">String</span><span class="w"> </span><span class="n">line2</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"The fee must be paid by 15 July.\n"</span><span class="p">;</span>
+<span class="w">        </span><span class="kt">byte</span><span class="o">[]</span><span class="w"> </span><span class="n">data1</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">line1</span><span class="p">.</span><span class="na">getBytes</span><span class="p">();</span>
+<span class="w">        </span><span class="kt">byte</span><span class="o">[]</span><span class="w"> </span><span class="n">data2</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">line2</span><span class="p">.</span><span class="na">getBytes</span><span class="p">();</span>
+<span class="w">        </span><span class="n">out</span><span class="p">.</span><span class="na">write</span><span class="p">(</span><span class="n">data1</span><span class="p">);</span>
+<span class="w">        </span><span class="n">out</span><span class="p">.</span><span class="na">write</span><span class="p">(</span><span class="n">data2</span><span class="p">);</span>
+<span class="w">        </span><span class="n">out</span><span class="p">.</span><span class="na">close</span><span class="p">();</span>
+<span class="w">        </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="s">"Bytes in line 1: "</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">data1</span><span class="p">.</span><span class="na">length</span><span class="p">);</span>
+<span class="w">        </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="s">"Bytes in line 2: "</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">data2</span><span class="p">.</span><span class="na">length</span><span class="p">);</span>
+<span class="w">        </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="s">"The data is written to notice.txt"</span><span class="p">);</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre><textarea class="raw" hidden readonly>import java.io.FileOutputStream;
+import java.io.IOException;
+
+public class WriteFile {
+    public static void main(String[] args) throws IOException {
+        FileOutputStream out = new FileOutputStream(&quot;notice.txt&quot;);
+        String line1 = &quot;College Notice\n&quot;;
+        String line2 = &quot;The fee must be paid by 15 July.\n&quot;;
+        byte[] data1 = line1.getBytes();
+        byte[] data2 = line2.getBytes();
+        out.write(data1);
+        out.write(data2);
+        out.close();
+        System.out.println(&quot;Bytes in line 1: &quot; + data1.length);
+        System.out.println(&quot;Bytes in line 2: &quot; + data2.length);
+        System.out.println(&quot;The data is written to notice.txt&quot;);
+    }
+}
+</textarea></div></div></section>
+<section class="card"><h2>Output</h2><p class="muted small">Actual output of the program, compiled and run with a real JDK while this website was being prepared.</p><div class="outbox"><pre class="out">Bytes in line 1: 15
+Bytes in line 2: 33
+The data is written to notice.txt
+</pre></div><div class="outbox"><div class="out-title">File notice.txt after the run</div><pre class="plain">College Notice
+The fee must be paid by 15 July.
+</pre></div><p class="muted small">This output matches the output printed in the book.</p></section>
+<section class="card"><h2>How the program works</h2><p>The constructor creates the file notice.txt in the current folder, because no file of this name exists there. The string line1 has 14 characters followed by the newline character \n, so the getBytes() method gives an array of 15 bytes, and the string line2 gives an array of 33 bytes in the same manner. The two write() statements write the two arrays to the file one after the other, and the close() method closes the file.</p>
+<p>The first two lines of the output display the lengths of the two arrays, 15 and 33, so the file holds 48 bytes. The newline character at the end of each string places the two sentences on separate lines of the file. A second run of the program does not make the file longer; its contents are erased and the same two lines are written afresh.</p></section>
+<section class="card runner" data-runner='{&quot;id&quot;: &quot;p9-5&quot;, &quot;main&quot;: &quot;WriteFile&quot;, &quot;files&quot;: {&quot;WriteFile.java&quot;: &quot;import java.io.FileOutputStream;\nimport java.io.IOException;\n\npublic class WriteFile {\n    public static void main(String[] args) throws IOException {\n        FileOutputStream out = new FileOutputStream(\&quot;notice.txt\&quot;);\n        String line1 = \&quot;College Notice\\n\&quot;;\n        String line2 = \&quot;The fee must be paid by 15 July.\\n\&quot;;\n        byte[] data1 = line1.getBytes();\n        byte[] data2 = line2.getBytes();\n        out.write(data1);\n        out.write(data2);\n        out.close();\n        System.out.println(\&quot;Bytes in line 1: \&quot; + data1.length);\n        System.out.println(\&quot;Bytes in line 2: \&quot; + data2.length);\n        System.out.println(\&quot;The data is written to notice.txt\&quot;);\n    }\n}\n&quot;}, &quot;args&quot;: [], &quot;stdin&quot;: &quot;&quot;, &quot;inputs&quot;: {}, &quot;outputs&quot;: [&quot;notice.txt&quot;]}'>
+<h2 id="run">Run it yourself</h2>
+<p class="muted small">The program is compiled and run by a real Java compiler (javac) and Java virtual machine inside your browser. You can edit the code before running it. The first run takes a few seconds while Java loads.</p>
+<div class="editor"></div>
+<details class="opts">
+<summary>Program input</summary>
+<label class="lbl">Command-line arguments</label>
+<input class="io" data-args type="text" value="" placeholder="for example: Simran BCA" spellcheck="false">
+<label class="lbl">Keyboard input (System.in)</label>
+<p class="muted small">Leave empty if the program does not read from the keyboard.</p>
+<textarea class="io" data-stdin rows="2" spellcheck="false"></textarea>
+
+</details>
+<div class="run-bar">
+<button type="button" class="btn primary" data-run>Run Program</button>
+<button type="button" class="btn" data-reset>Reset code</button>
+<span class="status" role="status" aria-live="polite"></span>
+</div>
+<div class="term-wrap" hidden><div class="out-title">Output</div><pre class="term"></pre><div class="files-out"></div></div>
+</section>
+<section class="card"><h2>Compile and run on your computer</h2><p>Save the file(s) in one folder with exactly the names shown above, open a terminal in that folder and type:</p><pre class="plain">javac WriteFile.java
+java WriteFile</pre><p class="muted small">See <a href="setup.html">Setup</a> to install the JDK and Visual Studio Code.</p></section>
+<nav class="pn" aria-label="Previous and next"><a class="prev" href="s9-D.html"><span>← Previous</span>Snippet 9.D: Reading Many Bytes with One Call</a><a class="next" href="p9-6.html"><span>Next →</span>Program 9.6: Appending Data to a File</a></nav>
+</main>
+<footer class="foot"><div class="wrap">
+<p>Appendix to <em>Fundamentals of Java Programming</em> by Dr. Puneet Kumar.</p>
+<p class="small">Programs run in your own browser. Nothing you type is sent to any server.</p>
+</div></footer>
+<script src="assets/site.js"></script><script src="assets/runner.js"></script>
+</body>
+</html>

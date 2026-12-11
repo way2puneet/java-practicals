@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Program 9.9: Role of the flush() Method · Java Practicals</title>
+<meta name="description" content="The number of bytes present in the file receipt.txt is displayed before and after the flush() method is called.">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap top-in">
+    <a class="brand" href="index.html"><span class="logo" aria-hidden="true">J</span><span>Java Practicals</span></a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav id="nav" class="nav"><a href="index.html">Home</a><a href="setup.html">Setup</a><a href="chapters.html" aria-current=page>Programs</a><a href="labs.html">Lab Practicals</a><a href="compiler.html">Compiler</a><a href="downloads.html">Downloads</a></nav>
+    <form class="search" role="search" action="search.html">
+      <input type="search" name="q" placeholder="Search programs…" aria-label="Search programs" autocomplete="off">
+      <div class="search-pop" hidden></div>
+    </form>
+  </div>
+</header>
+<main id="main" class="wrap">
+<p class="crumbs"><a href="chapters.html">Chapter Programs</a> › <a href="ch09.html">Chapter 9</a></p>
+<p class="kicker">Chapter 9 · Input/Output</p>
+<h1><span class="num">Program 9.9</span> Role of the flush() Method</h1>
+<p class="chips"><span class="chip book">From the book</span> <span class="chip ok">Runs in browser</span></p>
+<section class="card"><h2>Aim</h2><p>The number of bytes present in the file receipt.txt is displayed before and after the flush() method is called.</p><p class="muted small">Book section: 9.5  Buffered Output Stream</p></section>
+<section class="card"><h2>Program</h2><div class="codebox"><div class="pane" data-pane="0"><div class="code-head"><span class="fname">FlushDemo.java</span><span class="btns"><button type="button" class="btn sm" data-copy>Copy</button><button type="button" class="btn sm" data-download="FlushDemo.java">Download</button></span></div><pre class="code"><code><span class="kn">import</span><span class="w"> </span><span class="nn">java.io.BufferedOutputStream</span><span class="p">;</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">java.io.FileInputStream</span><span class="p">;</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">java.io.FileOutputStream</span><span class="p">;</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">java.io.IOException</span><span class="p">;</span>
+
+<span class="kd">public</span><span class="w"> </span><span class="kd">class</span> <span class="nc">FlushDemo</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">public</span><span class="w"> </span><span class="kd">static</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">main</span><span class="p">(</span><span class="n">String</span><span class="o">[]</span><span class="w"> </span><span class="n">args</span><span class="p">)</span><span class="w"> </span><span class="kd">throws</span><span class="w"> </span><span class="n">IOException</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">FileOutputStream</span><span class="w"> </span><span class="n">file</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">FileOutputStream</span><span class="p">(</span><span class="s">"receipt.txt"</span><span class="p">);</span>
+<span class="w">        </span><span class="n">BufferedOutputStream</span><span class="w"> </span><span class="n">out</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">BufferedOutputStream</span><span class="p">(</span><span class="n">file</span><span class="p">);</span>
+<span class="w">        </span><span class="n">FileInputStream</span><span class="w"> </span><span class="n">check</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">FileInputStream</span><span class="p">(</span><span class="s">"receipt.txt"</span><span class="p">);</span>
+<span class="w">        </span><span class="kt">byte</span><span class="o">[]</span><span class="w"> </span><span class="n">data</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"Receipt 501: Rs. 42000 received"</span><span class="p">.</span><span class="na">getBytes</span><span class="p">();</span>
+<span class="w">        </span><span class="n">out</span><span class="p">.</span><span class="na">write</span><span class="p">(</span><span class="n">data</span><span class="p">);</span>
+<span class="w">        </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="s">"Bytes given to the buffer     : "</span>
+<span class="w">                </span><span class="o">+</span><span class="w"> </span><span class="n">data</span><span class="p">.</span><span class="na">length</span><span class="p">);</span>
+<span class="w">        </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="s">"Bytes in the file before flush: "</span>
+<span class="w">                </span><span class="o">+</span><span class="w"> </span><span class="n">check</span><span class="p">.</span><span class="na">available</span><span class="p">());</span>
+<span class="w">        </span><span class="n">out</span><span class="p">.</span><span class="na">flush</span><span class="p">();</span>
+<span class="w">        </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="s">"Bytes in the file after flush : "</span>
+<span class="w">                </span><span class="o">+</span><span class="w"> </span><span class="n">check</span><span class="p">.</span><span class="na">available</span><span class="p">());</span>
+<span class="w">        </span><span class="n">check</span><span class="p">.</span><span class="na">close</span><span class="p">();</span>
+<span class="w">        </span><span class="n">out</span><span class="p">.</span><span class="na">close</span><span class="p">();</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre><textarea class="raw" hidden readonly>import java.io.BufferedOutputStream;
+import java.io.FileInputStream;
+import java.io.FileOutputStream;
+import java.io.IOException;
+
+public class FlushDemo {
+    public static void main(String[] args) throws IOException {
+        FileOutputStream file = new FileOutputStream(&quot;receipt.txt&quot;);
+        BufferedOutputStream out = new BufferedOutputStream(file);
+        FileInputStream check = new FileInputStream(&quot;receipt.txt&quot;);
+        byte[] data = &quot;Receipt 501: Rs. 42000 received&quot;.getBytes();
+        out.write(data);
+        System.out.println(&quot;Bytes given to the buffer     : &quot;
+                + data.length);
+        System.out.println(&quot;Bytes in the file before flush: &quot;
+                + check.available());
+        out.flush();
+        System.out.println(&quot;Bytes in the file after flush : &quot;
+                + check.available());
+        check.close();
+        out.close();
+    }
+}
+</textarea></div></div></section>
+<section class="card"><h2>Output</h2><p class="muted small">Actual output of the program, compiled and run with a real JDK while this website was being prepared.</p><div class="outbox"><pre class="out">Bytes given to the buffer     : 31
+Bytes in the file before flush: 0
+Bytes in the file after flush : 31
+</pre></div><div class="outbox"><div class="out-title">File receipt.txt after the run</div><pre class="plain">Receipt 501: Rs. 42000 received</pre></div><p class="muted small">This output matches the output printed in the book.</p></section>
+<section class="card"><h2>How the program works</h2><p>The streams file and out write to the file receipt.txt through a buffer. A third stream, check, is opened on the same file only to find how many bytes the file holds at a given moment. The write() statement places the 31 bytes of the receipt in the buffer, and the first line of the output displays this number.</p>
+<p>At this moment, the expression check.available() gives 0. The file is still empty, because the 31 bytes are in the buffer and not on the disk. The flush() method then writes the bytes to the file, and the same expression gives 31 in the third line of the output. The stream out remains open after the flush() call and is closed by the last statement.</p>
+<p>If the statement out.close(); is left out of Program 9.8, the program still displays its message, but the file fee.txt is found empty. The 55 bytes are still in the buffer when the program ends, and they are lost. A buffered output stream must therefore be closed, or at least flushed, before the program ends.</p>
+<p>A buffer saves time during reading in the same way as it does during writing. The class that provides a buffer for an input stream is BufferedInputStream.</p></section>
+<section class="card runner" data-runner='{&quot;id&quot;: &quot;p9-9&quot;, &quot;main&quot;: &quot;FlushDemo&quot;, &quot;files&quot;: {&quot;FlushDemo.java&quot;: &quot;import java.io.BufferedOutputStream;\nimport java.io.FileInputStream;\nimport java.io.FileOutputStream;\nimport java.io.IOException;\n\npublic class FlushDemo {\n    public static void main(String[] args) throws IOException {\n        FileOutputStream file = new FileOutputStream(\&quot;receipt.txt\&quot;);\n        BufferedOutputStream out = new BufferedOutputStream(file);\n        FileInputStream check = new FileInputStream(\&quot;receipt.txt\&quot;);\n        byte[] data = \&quot;Receipt 501: Rs. 42000 received\&quot;.getBytes();\n        out.write(data);\n        System.out.println(\&quot;Bytes given to the buffer     : \&quot;\n                + data.length);\n        System.out.println(\&quot;Bytes in the file before flush: \&quot;\n                + check.available());\n        out.flush();\n        System.out.println(\&quot;Bytes in the file after flush : \&quot;\n                + check.available());\n        check.close();\n        out.close();\n    }\n}\n&quot;}, &quot;args&quot;: [], &quot;stdin&quot;: &quot;&quot;, &quot;inputs&quot;: {}, &quot;outputs&quot;: [&quot;receipt.txt&quot;]}'>
+<h2 id="run">Run it yourself</h2>
+<p class="muted small">The program is compiled and run by a real Java compiler (javac) and Java virtual machine inside your browser. You can edit the code before running it. The first run takes a few seconds while Java loads.</p>
+<div class="editor"></div>
+<details class="opts">
+<summary>Program input</summary>
+<label class="lbl">Command-line arguments</label>
+<input class="io" data-args type="text" value="" placeholder="for example: Simran BCA" spellcheck="false">
+<label class="lbl">Keyboard input (System.in)</label>
+<p class="muted small">Leave empty if the program does not read from the keyboard.</p>
+<textarea class="io" data-stdin rows="2" spellcheck="false"></textarea>
+
+</details>
+<div class="run-bar">
+<button type="button" class="btn primary" data-run>Run Program</button>
+<button type="button" class="btn" data-reset>Reset code</button>
+<span class="status" role="status" aria-live="polite"></span>
+</div>
+<div class="term-wrap" hidden><div class="out-title">Output</div><pre class="term"></pre><div class="files-out"></div></div>
+</section>
+<section class="card"><h2>Compile and run on your computer</h2><p>Save the file(s) in one folder with exactly the names shown above, open a terminal in that folder and type:</p><pre class="plain">javac FlushDemo.java
+java FlushDemo</pre><p class="muted small">See <a href="setup.html">Setup</a> to install the JDK and Visual Studio Code.</p></section>
+<nav class="pn" aria-label="Previous and next"><a class="prev" href="p9-8.html"><span>← Previous</span>Program 9.8: Writing to a File Through a Buffered Output Stream</a><a class="next" href="p9-10.html"><span>Next →</span>Program 9.10: Reading a File Through a Buffered Input Stream</a></nav>
+</main>
+<footer class="foot"><div class="wrap">
+<p>Appendix to <em>Fundamentals of Java Programming</em> by Dr. Puneet Kumar.</p>
+<p class="small">Programs run in your own browser. Nothing you type is sent to any server.</p>
+</div></footer>
+<script src="assets/site.js"></script><script src="assets/runner.js"></script>
+</body>
+</html>
