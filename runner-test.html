@@ -8,21 +8,21 @@ const log = s => { document.getElementById('log').textContent += s + '\n'; conso
 const con = () => document.getElementById('console');
 let n = 0;
 async function compileRun(files, main, opts = {}) {
-  n++; const str = '/str/r' + n, out = '/files/r' + n;
-  const enc = new TextEncoder();
+  n++; const run = '/files/r' + n, out = run + '/out';
+  const setup = [];
   const srcs = [];
-  for (const [p, c] of Object.entries(files)) { cheerpjAddStringFile(str + '/src/' + p, enc.encode(c)); srcs.push(str + '/src/' + p); }
-  cheerpjAddStringFile(str + '/stdin.txt', enc.encode(opts.stdin || ''));
-  for (const [p, c] of Object.entries(opts.inputs || {})) cheerpjAddStringFile(str + '/in/' + p, enc.encode(c));
+  for (const [p, c] of Object.entries(files)) { setup.push('src/' + p + '=' + c); srcs.push(run + '/src/' + p); }
+  setup.push('stdin.txt=' + (opts.stdin || ''));
+  for (const [p, c] of Object.entries(opts.inputs || {})) setup.push('in/' + p + '=' + c);
   con().textContent = '';
   let t = performance.now();
-  await cheerpjRunMain('JpLauncher', LIB + 'jp-launcher.jar', '--mkdir', out);
+  await cheerpjRunMain('JpLauncher', LIB + 'jp-launcher.jar', '--setup', run, ...setup);
   const rc = await cheerpjRunMain('com.sun.tools.javac.Main', LIB + 'javac8.jar', '-encoding', 'UTF-8', '-d', out, ...srcs);
   const t1 = performance.now() - t;
   const cOut = con().textContent; con().textContent = '';
   if (rc !== 0) return { rc, compile: cOut, t1 };
   t = performance.now();
-  const rc2 = await cheerpjRunMain('JpLauncher', LIB + 'jp-launcher.jar', out, main, str,
+  const rc2 = await cheerpjRunMain('JpLauncher', LIB + 'jp-launcher.jar', out, main, run,
       Object.keys(opts.inputs || {}).join(','), (opts.outputs || []).join(','), ...(opts.args || []));
   return { rc, rc2, compile: cOut, out: con().textContent, t1, t2: performance.now() - t };
 }
