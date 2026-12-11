@@ -4,7 +4,7 @@ Fundamentals of Java Programming — practical companion website (https://way2pu
 
 Output column: **real run** = actual output of the program compiled with `javac --release 8` and run on OpenJDK 21; **book (MySQL)** = output recorded in the textbook, not reproduced (no MySQL server was available); **not shown** = database program written for the website, not run.
 
-Totals: 113 book programs, 47 snippets, 21 exercise solutions, 65 lab practicals = 246 programs; 229 run in the browser, 17 need MySQL.
+Totals: 113 book programs, 47 snippets, 21 exercise solutions, 65 lab practicals = 246 programs; 227 run in the browser, 17 need MySQL, 2 run only on a computer.
 
 
 ## Chapter 1: Introduction to Java
@@ -303,8 +303,8 @@ Totals: 113 book programs, 47 snippets, 21 exercise solutions, 65 lab practicals
 | Practical C10 | The Life Cycle of a Thread | Lab practical | Yes | real run |
 | Practical C11 | Several Threads Working on a Shared Task | Lab practical | Yes | real run (varies) |
 | Practical C12 | Pausing a Thread with sleep() | Lab practical | Yes | real run |
-| Practical C13 | Waiting for Threads with join() | Lab practical | Yes | real run (varies) |
-| Practical C14 | Thread Priorities | Lab practical | Yes | real run (varies) |
+| Practical C13 | Waiting for Threads with join() | Lab practical | No (busy threads) | real run (varies) |
+| Practical C14 | Thread Priorities | Lab practical | No (busy threads) | real run (varies) |
 
 ## Lab Practicals — Section D: Input/Output and Database Connectivity
 

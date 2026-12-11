@@ -48,7 +48,9 @@
 <li>The compiler accepts Java 8 syntax (lambdas, streams, generics). Newer syntax such as <code>var</code>, records and text blocks needs JDK 10+ on your computer.</li>
 <li>Keyboard input is read from the box above, not typed while the program runs. Enter all values before pressing Run.</li>
 <li>JDBC programs cannot run here, because a browser cannot connect to a MySQL server.</li>
-<li>A program with an endless loop keeps running; press <strong>Stop</strong> (it reloads the page and keeps your code).</li>
+<li>A program with an endless loop keeps running; press <strong>Stop</strong> (it reloads the page and keeps your code). A thread that loops without ever pausing (such as <code>while (running) count++;</code>) can freeze the whole tab, because the browser's Java switches threads only when one pauses; close the tab if that happens.</li>
+<li>The browser's Java is not identical to a desktop JDK: some exception messages (such as “/ by zero”) are missing, traces show “Unknown Source” instead of line numbers, and thread states and timings can differ.</li>
+<li>After about 30 runs on one page, reload the page to free the memory used by Java.</li>
 </ul></section>
 </main>
 <footer class="foot"><div class="wrap">

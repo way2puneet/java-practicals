@@ -25,7 +25,7 @@
 <p class="crumbs"><a href="labs.html">Lab Practicals</a> › <a href="labs.html#sec-c">Section C</a></p>
 <p class="kicker">Section C · Exception Handling and Multithreading</p>
 <h1><span class="num">Practical C14</span> Thread Priorities</h1>
-<p class="chips"><span class="chip lab">Syllabus-based practical</span> <span class="chip ok">Runs in browser</span> <span class="chip">Output varies</span></p>
+<p class="chips"><span class="chip lab">Syllabus-based practical</span> <span class="chip warn">Computer only</span> <span class="chip">Output varies</span></p>
 <p class="note">This practical is based on the topic “Setting and retrieving thread priorities” of the GNDU syllabus. It was prepared for this website and is not an official list issued by the university.</p>
 <section class="card"><h2>Aim</h2><p>To set the priorities of threads with setPriority(), read them with getPriority(), and observe that priority is only a hint to the scheduler.</p><h2>Requirements</h2><ul><li>A computer with Windows 10/11, Linux or macOS</li><li>Eclipse Temurin JDK 25 LTS (any JDK 8 or later works)</li><li>Visual Studio Code with the Extension Pack for Java, or any text editor and the Command Prompt</li></ul></section>
 <section class="card"><h2>Program</h2><div class="codebox"><div class="pane" data-pane="0"><div class="code-head"><span class="fname">PriorityDemo.java</span><span class="btns"><button type="button" class="btn sm" data-copy>Copy</button><button type="button" class="btn sm" data-download="PriorityDemo.java">Download</button></span></div><pre class="code"><code><span class="kd">class</span> <span class="nc">Worker</span><span class="w"> </span><span class="kd">extends</span><span class="w"> </span><span class="n">Thread</span><span class="w"> </span><span class="p">{</span>
@@ -94,25 +94,9 @@ Both threads stopped; counts depend on the OS:
 High count &gt; Low count? true
 </pre></div><p class="note">The order of the lines (and any timing values) depends on how the operating system schedules the threads, so your output may be different from this run and from the book. Run it a few times and compare.</p></section>
 <section class="card"><h2>Explanation</h2><ul><li>Priorities range from 1 (MIN_PRIORITY) to 10 (MAX_PRIORITY); a new thread gets the priority of its creator, normally 5.</li><li>Each worker counts as fast as it can for half a second. On many systems both threads get their own CPU core, so the higher priority may make little or no difference. Priority is a request to the operating system, not a guarantee.</li></ul></section>
-<section class="card runner" data-runner='{&quot;id&quot;: &quot;lab-c14&quot;, &quot;main&quot;: &quot;PriorityDemo&quot;, &quot;files&quot;: {&quot;PriorityDemo.java&quot;: &quot;class Worker extends Thread {\n    long count = 0;\n    volatile boolean running = true;\n    Worker(String name) { super(name); }\n    public void run() {\n        while (running) count++;\n    }\n}\n\npublic class PriorityDemo {\n    public static void main(String[] args) throws InterruptedException {\n        Worker low = new Worker(\&quot;Low\&quot;);\n        Worker high = new Worker(\&quot;High\&quot;);\n        low.setPriority(Thread.MIN_PRIORITY);\n        high.setPriority(Thread.MAX_PRIORITY);\n        System.out.println(low.getName() + \&quot; priority  : \&quot; + low.getPriority());\n        System.out.println(high.getName() + \&quot; priority : \&quot; + high.getPriority());\n        System.out.println(\&quot;main priority : \&quot; + Thread.currentThread().getPriority());\n        low.start();\n        high.start();\n        Thread.sleep(500);\n        low.running = false;\n        high.running = false;\n        low.join();\n        high.join();\n        System.out.println(\&quot;Both threads stopped; counts depend on the OS:\&quot;);\n        System.out.println(\&quot;High count &gt; Low count? \&quot; + (high.count &gt; low.count));\n    }\n}\n&quot;}, &quot;args&quot;: [], &quot;stdin&quot;: &quot;&quot;, &quot;inputs&quot;: {}, &quot;outputs&quot;: []}'>
-<h2 id="run">Run it yourself</h2>
-<p class="muted small">The program is compiled and run by a real Java compiler (javac) and Java virtual machine inside your browser. You can edit the code before running it. The first run takes a few seconds while Java loads.</p>
-<div class="editor"></div>
-<details class="opts">
-<summary>Program input</summary>
-<label class="lbl">Command-line arguments</label>
-<input class="io" data-args type="text" value="" placeholder="for example: Simran BCA" spellcheck="false">
-<label class="lbl">Keyboard input (System.in)</label>
-<p class="muted small">Leave empty if the program does not read from the keyboard.</p>
-<textarea class="io" data-stdin rows="2" spellcheck="false"></textarea>
-
-</details>
-<div class="run-bar">
-<button type="button" class="btn primary" data-run>Run Program</button>
-<button type="button" class="btn" data-reset>Reset code</button>
-<span class="status" role="status" aria-live="polite"></span>
-</div>
-<div class="term-wrap" hidden><div class="out-title">Output</div><pre class="term"></pre><div class="files-out"></div></div>
+<section class="card needs">
+<h2 id="run">Run it on your computer</h2>
+<p><span class="chip warn">Computer only</span> The threads of this program keep the processor busy in a loop without ever pausing. The Java that runs inside a browser switches between threads only when a thread pauses, so this program would freeze the browser tab. It has therefore no Run button here; compile and run it on your computer with the commands given below. The output shown above is from a real JDK.</p>
 </section>
 <section class="card"><h2>Compile and run on your computer</h2><p>Save the file(s) in one folder with exactly the names shown above, open a terminal in that folder and type:</p><pre class="plain">javac PriorityDemo.java
 java PriorityDemo</pre><p class="muted small">See <a href="setup.html">Setup</a> to install the JDK and Visual Studio Code.</p></section>
@@ -124,6 +108,6 @@ java PriorityDemo</pre><p class="muted small">See <a href="setup.html">Setup</a>
 <p>Appendix to <em>Fundamentals of Java Programming</em> by Dr. Puneet Kumar.</p>
 <p class="small">Programs run in your own browser. Nothing you type is sent to any server.</p>
 </div></footer>
-<script src="assets/site.js"></script><script src="assets/runner.js"></script>
+<script src="assets/site.js"></script>
 </body>
 </html>
