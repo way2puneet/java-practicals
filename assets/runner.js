@@ -76,7 +76,7 @@
     try {
       await load(ui.status);
       const dir = '/files/jp/' + SESSION + '-' + (++seq);
-      if (seq === 31) ui.status('Many programs have been run on this page. If Java becomes slow or stops, reload the page.');
+      if (seq === 26) ui.status('Many programs have been run on this page. If Java becomes slow or stops, reload the page.');
       const setup = [], srcs = [];
       let fix = false;
       for (const [p, c] of Object.entries(job.files)) {
@@ -106,7 +106,7 @@
       obs.disconnect();
       const all = con.textContent;
       const k = all.indexOf('\n' + MARK);
-      const text = k < 0 ? all : all.slice(0, k);
+      const text = (k < 0 ? all : all.slice(0, k)).replace(/^\tat (sun\.reflect\.|jdk\.internal\.reflect\.|java\.lang\.reflect\.Method\.|JpLauncher\.).*\n?/gm, '');
       const files = [];
       const re = /\u0001JPFILE ([^\n]*)\n([\s\S]*?)\u0001JPFILE END/g; let m;
       while ((m = re.exec(all))) if (m[1] !== 'END') files.push([m[1], m[2]]);
@@ -220,7 +220,7 @@
         setRunning(btn, false); wrap.hidden = false;
         status.textContent = render(term, filesBox, r) + (r.ms !== undefined ? ' (' + (r.cms / 1000).toFixed(1) + ' s to compile, ' + (r.ms / 1000).toFixed(1) + ' s to run)' : '');
         if (r.ok && untouched() && recorded !== null && norm(r.text) !== recorded) {
-          term.insertAdjacentHTML('beforeend', '\n<span class="sys">This differs from the output shown above, which was produced by a desktop JDK. The Java in the browser is not identical: some exception messages (such as “/ by zero”) are missing, error traces have no line numbers, and threads and timings can differ from run to run.</span>');
+          term.insertAdjacentHTML('beforeend', '\n<span class="sys">This differs from the output shown above, which was produced by a desktop JDK. The Java in the browser is not identical: some exception messages (such as “/ by zero”) are missing, so getMessage() can print null; error traces have no line numbers; and thread states, the order of thread output and timings can differ.</span>');
         }
       }
     };
