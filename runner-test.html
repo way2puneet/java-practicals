@@ -16,13 +16,13 @@ async function compileRun(files, main, opts = {}) {
   for (const [p, c] of Object.entries(opts.inputs || {})) setup.push('in/' + p + '=' + c);
   con().textContent = '';
   let t = performance.now();
-  await cheerpjRunMain('JpLauncher', LIB + 'jp-launcher.jar', '--setup', run, ...setup);
+  await cheerpjRunMain('JpLauncher', LIB + 'jp-launcher-t2.jar', '--setup', run, ...setup);
   const rc = await cheerpjRunMain('com.sun.tools.javac.Main', LIB + 'javac8.jar', '-encoding', 'UTF-8', '-d', out, ...srcs);
   const t1 = performance.now() - t;
   const cOut = con().textContent; con().textContent = '';
   if (rc !== 0) return { rc, compile: cOut, t1 };
   t = performance.now();
-  const rc2 = await cheerpjRunMain('JpLauncher', LIB + 'jp-launcher.jar', out, main, run,
+  const rc2 = await cheerpjRunMain('JpLauncher', LIB + 'jp-launcher-t2.jar', out, main, run,
       Object.keys(opts.inputs || {}).join(','), (opts.outputs || []).join(','), ...(opts.args || []));
   return { rc, rc2, compile: cOut, out: con().textContent, t1, t2: performance.now() - t };
 }
@@ -33,7 +33,7 @@ document.getElementById('go').onclick = async () => {
     log('init ms ' + Math.round(performance.now() - t) + ' LIB=' + LIB);
     t = performance.now();
     con().textContent = '';
-    await cheerpjRunMain('JpLauncher', LIB + 'jp-launcher.jar', '--probe');
+    await cheerpjRunMain('JpLauncher', LIB + 'jp-launcher-t2.jar', '--probe');
     log('probe: ' + con().textContent + ' ms ' + Math.round(performance.now() - t));
     let r = await compileRun({ 'Hello.java': 'public class Hello { public static void main(String[] a) { java.util.List<Integer> l = java.util.Arrays.asList(3,1,2); l.sort((x,y)->x-y); System.out.println("Hello " + l + " " + a.length); } }' }, 'Hello', { args: ['x', 'y'] });
     log('T1 ' + JSON.stringify(r));
