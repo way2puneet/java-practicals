@@ -1,0 +1,61 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Runner test</title></head>
+<body><h1>Runner test</h1><button id="go">Run tests</button><pre id="log"></pre>
+<pre id="console" style="display:none"></pre>
+<script src="https://cjrtnc.leaningtech.com/5.0/loader.js"></script>
+<script>
+const LIB = '/app' + new URL('lib/', document.baseURI).pathname;
+const log = s => { document.getElementById('log').textContent += s + '\n'; console.log('[JP] ' + s); };
+const con = () => document.getElementById('console');
+let n = 0;
+async function compileRun(files, main, opts = {}) {
+  n++; const str = '/str/r' + n, out = '/files/r' + n;
+  const enc = new TextEncoder();
+  const srcs = [];
+  for (const [p, c] of Object.entries(files)) { cheerpjAddStringFile(str + '/src/' + p, enc.encode(c)); srcs.push(str + '/src/' + p); }
+  cheerpjAddStringFile(str + '/stdin.txt', enc.encode(opts.stdin || ''));
+  for (const [p, c] of Object.entries(opts.inputs || {})) cheerpjAddStringFile(str + '/in/' + p, enc.encode(c));
+  con().textContent = '';
+  let t = performance.now();
+  await cheerpjRunMain('JpLauncher', LIB + 'jp-launcher.jar', '--mkdir', out);
+  const rc = await cheerpjRunMain('com.sun.tools.javac.Main', LIB + 'javac8.jar', '-encoding', 'UTF-8', '-d', out, ...srcs);
+  const t1 = performance.now() - t;
+  const cOut = con().textContent; con().textContent = '';
+  if (rc !== 0) return { rc, compile: cOut, t1 };
+  t = performance.now();
+  const rc2 = await cheerpjRunMain('JpLauncher', LIB + 'jp-launcher.jar', out, main, str,
+      Object.keys(opts.inputs || {}).join(','), (opts.outputs || []).join(','), ...(opts.args || []));
+  return { rc, rc2, compile: cOut, out: con().textContent, t1, t2: performance.now() - t };
+}
+document.getElementById('go').onclick = async () => {
+  try {
+    let t = performance.now();
+    await cheerpjInit({ version: 8, status: 'none' });
+    log('init ms ' + Math.round(performance.now() - t) + ' LIB=' + LIB);
+    t = performance.now();
+    con().textContent = '';
+    await cheerpjRunMain('JpLauncher', LIB + 'jp-launcher.jar', '--probe');
+    log('probe: ' + con().textContent + ' ms ' + Math.round(performance.now() - t));
+    let r = await compileRun({ 'Hello.java': 'public class Hello { public static void main(String[] a) { java.util.List<Integer> l = java.util.Arrays.asList(3,1,2); l.sort((x,y)->x-y); System.out.println("Hello " + l + " " + a.length); } }' }, 'Hello', { args: ['x', 'y'] });
+    log('T1 ' + JSON.stringify(r));
+    r = await compileRun({ 'Hello.java': 'public class Hello { public static void main(String[] a) { System.out.println("Edited version"); } }' }, 'Hello');
+    log('T2 edited ' + JSON.stringify(r));
+    r = await compileRun({ 'Bad.java': 'public class Bad { public static void main(String[] a) { int x = "s"; } }' }, 'Bad');
+    log('T3 compile error ' + JSON.stringify(r));
+    r = await compileRun({ 'In.java': 'import java.util.*; public class In { public static void main(String[] a) { Scanner s = new Scanner(System.in); System.out.print("Name: "); String n = s.nextLine(); int t=0; while(s.hasNextInt()) t+=s.nextInt(); System.out.println("Hi " + n + " total " + t); } }' }, 'In', { stdin: 'Simran\n78 85 64\n' });
+    log('T4 stdin ' + JSON.stringify(r));
+    r = await compileRun({ 'Div.java': 'public class Div { public static void main(String[] a) { System.out.println("Total 10"); System.out.println(10 / (a.length)); } }' }, 'Div');
+    log('T5 exception ' + JSON.stringify(r));
+    r = await compileRun({ 'F.java': 'import java.io.*; public class F { public static void main(String[] a) throws Exception { BufferedReader br = new BufferedReader(new FileReader("notice.txt")); System.out.println("First: " + br.readLine()); br.close(); FileWriter w = new FileWriter("notice.txt", true); w.write("Added line\\n"); w.close(); } }' }, 'F', { inputs: { 'notice.txt': 'College Notice\nFee by 15 July.\n' }, outputs: ['notice.txt'] });
+    log('T6 files ' + JSON.stringify(r));
+    r = await compileRun({ 'T.java': 'public class T extends Thread { public void run() { for (int i=1;i<=3;i++) { System.out.println(getName()+" "+i); try { Thread.sleep(50); } catch (InterruptedException e) {} } } public static void main(String[] a) { new T().start(); new T().start(); System.out.println("main done"); } }' }, 'T');
+    log('T7 threads ' + JSON.stringify(r));
+    r = await compileRun({ 'pk/A.java': 'package pk; public class A { public static String hi() { return "from pk.A"; } }', 'M.java': 'import pk.A; public class M { public static void main(String[] a) { System.out.println(A.hi()); } }' }, 'M');
+    log('T8 package ' + JSON.stringify(r));
+    r = await compileRun({ 'E.java': 'public class E { public static void main(String[] a) { try { System.out.println("Inside the try block"); System.exit(0); } finally { System.out.println("Inside the finally block"); } } }' }, 'E');
+    log('T9 exit ' + JSON.stringify(r));
+    r = await compileRun({ 'Hello.java': 'public class Hello { public static void main(String[] a) { System.out.println("After exit OK"); } }' }, 'Hello');
+    log('T10 after exit ' + JSON.stringify(r));
+    log('DONE');
+  } catch (e) { log('ERROR ' + e + ' ' + (e.stack || '')); }
+};
+</script></body></html>
