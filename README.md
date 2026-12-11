@@ -14,7 +14,7 @@ Live site: https://way2puneet.github.io/java-practicals/
 
 ## How the outputs were produced
 
-Every output shown on the site comes from actually compiling and running the program (`javac --release 8`, OpenJDK 21) while the site was being built. Nothing was typed in by hand. Thread programs are marked because their output varies from run to run. The JDBC programs could not be run (no MySQL server was available): the book's programs show the output recorded in the textbook, clearly labelled, and the website's own JDBC practicals show no output.
+Every output shown on the site comes from actually compiling and running the program (`javac --release 8`, OpenJDK 21) while the site was being built. Nothing was typed in by hand. Thread programs are marked because their output varies from run to run. The JDBC programs were run against a real MySQL 8.0 server with the `college` database created by `college_setup.sql`; the outputs of Programs 10.1–10.6 match the book.
 
 ## How the Run buttons work
 

@@ -163,12 +163,12 @@ Totals: 113 book programs and 65 lab practicals = 178 programs; 163 run in the b
 
 | No. | Title | Type | Runs in browser | Output |
 |---|---|---|---|---|
-| Program 10.1 | Connecting a Java Program to a MySQL Database | Program | No (MySQL) | book (MySQL) |
-| Program 10.2 | Inserting Records into a Table | Program | No (MySQL) | book (MySQL) |
-| Program 10.3 | Retrieving Records from a Table | Program | No (MySQL) | book (MySQL) |
-| Program 10.4 | Updating a Record of a Table | Program | No (MySQL) | book (MySQL) |
-| Program 10.5 | Deleting a Record from a Table | Program | No (MySQL) | book (MySQL) |
-| Program 10.6 | Inserting and Retrieving Records with a PreparedStatement | Program | No (MySQL) | book (MySQL) |
+| Program 10.1 | Connecting a Java Program to a MySQL Database | Program | No (MySQL) | real run (MySQL 8.0) |
+| Program 10.2 | Inserting Records into a Table | Program | No (MySQL) | real run (MySQL 8.0) |
+| Program 10.3 | Retrieving Records from a Table | Program | No (MySQL) | real run (MySQL 8.0) |
+| Program 10.4 | Updating a Record of a Table | Program | No (MySQL) | real run (MySQL 8.0) |
+| Program 10.5 | Deleting a Record from a Table | Program | No (MySQL) | real run (MySQL 8.0) |
+| Program 10.6 | Inserting and Retrieving Records with a PreparedStatement | Program | No (MySQL) | real run (MySQL 8.0) |
 
 ## Lab Practicals — Section A: Java Basics, OOP Concepts and Strings
 
@@ -247,10 +247,10 @@ Totals: 113 book programs and 65 lab practicals = 178 programs; 163 run in the b
 | Practical D3 | Reading Through a BufferedInputStream | Lab practical | Yes | real run |
 | Practical D4 | Writing Through a BufferedOutputStream and flush() | Lab practical | Yes | real run |
 | Practical D5 | Copying a File and Verifying the Copy | Lab practical | Yes | real run |
-| Practical D6 | Connecting Java to MySQL | Lab practical | No (MySQL) | not shown |
-| Practical D7 | Creating a Database and a Table from Java | Lab practical | No (MySQL) | not shown |
-| Practical D8 | Inserting Records with PreparedStatement | Lab practical | No (MySQL) | not shown |
-| Practical D9 | Retrieving Records with executeQuery() and ResultSet | Lab practical | No (MySQL) | not shown |
-| Practical D10 | Updating Records | Lab practical | No (MySQL) | not shown |
-| Practical D11 | Deleting Records Safely with a Transaction | Lab practical | No (MySQL) | not shown |
-| Practical D12 | Handling SQLException | Lab practical | No (MySQL) | not shown |
+| Practical D6 | Connecting Java to MySQL | Lab practical | No (MySQL) | real run (MySQL 8.0) |
+| Practical D7 | Creating a Database and a Table from Java | Lab practical | No (MySQL) | real run (MySQL 8.0) |
+| Practical D8 | Inserting Records with PreparedStatement | Lab practical | No (MySQL) | real run (MySQL 8.0) |
+| Practical D9 | Retrieving Records with executeQuery() and ResultSet | Lab practical | No (MySQL) | real run (MySQL 8.0) |
+| Practical D10 | Updating Records | Lab practical | No (MySQL) | real run (MySQL 8.0) |
+| Practical D11 | Deleting Records Safely with a Transaction | Lab practical | No (MySQL) | real run (MySQL 8.0) |
+| Practical D12 | Handling SQLException | Lab practical | No (MySQL) | real run (MySQL 8.0) |
