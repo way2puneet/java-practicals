@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Exercise E8.1: Write a program in Java to create a thread by extending the Thread class. · Java Practicals</title>
+<meta name="description" content="Write a program in Java to create a thread by extending the Thread class.">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap top-in">
+    <a class="brand" href="index.html"><span class="logo" aria-hidden="true">J</span><span>Java Practicals</span></a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav id="nav" class="nav"><a href="index.html">Home</a><a href="setup.html">Setup</a><a href="chapters.html" aria-current=page>Programs</a><a href="labs.html">Lab Practicals</a><a href="compiler.html">Compiler</a><a href="downloads.html">Downloads</a></nav>
+    <form class="search" role="search" action="search.html">
+      <input type="search" name="q" placeholder="Search programs…" aria-label="Search programs" autocomplete="off">
+      <div class="search-pop" hidden></div>
+    </form>
+  </div>
+</header>
+<main id="main" class="wrap">
+<p class="crumbs"><a href="chapters.html">Chapter Programs</a> › <a href="ch08.html">Chapter 8</a></p>
+<p class="kicker">Chapter 8 · Multithreading</p>
+<h1><span class="num">Exercise E8.1</span> Write a program in Java to create a thread by extending the Thread class.</h1>
+<p class="chips"><span class="chip">Exercise solution · website only</span> <span class="chip ok">Runs in browser</span> <span class="chip">Output varies</span></p>
+<p class="note">Solution to an end-of-chapter question (Q5 (Long Answer)) of Chapter 8. It is a model answer written for this website; other correct solutions are possible.</p>
+<section class="card"><h2>Aim</h2><p>Write a program in Java to create a thread by extending the Thread class.</p></section>
+<section class="card"><h2>Program</h2><div class="codebox"><div class="pane" data-pane="0"><div class="code-head"><span class="fname">CountdownThread.java</span><span class="btns"><button type="button" class="btn sm" data-copy>Copy</button><button type="button" class="btn sm" data-download="CountdownThread.java">Download</button></span></div><pre class="code"><code><span class="kd">class</span> <span class="nc">Countdown</span><span class="w"> </span><span class="kd">extends</span><span class="w"> </span><span class="n">Thread</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">public</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">run</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">3</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="o">--</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="s">"Countdown: "</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">i</span><span class="p">);</span>
+<span class="w">            </span><span class="k">try</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                </span><span class="n">Thread</span><span class="p">.</span><span class="na">sleep</span><span class="p">(</span><span class="mi">300</span><span class="p">);</span>
+<span class="w">            </span><span class="p">}</span><span class="w"> </span><span class="k">catch</span><span class="w"> </span><span class="p">(</span><span class="n">InterruptedException</span><span class="w"> </span><span class="n">e</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="s">"Interrupted"</span><span class="p">);</span>
+<span class="w">            </span><span class="p">}</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">        </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="s">"Exam begins!"</span><span class="p">);</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+
+<span class="kd">public</span><span class="w"> </span><span class="kd">class</span> <span class="nc">CountdownThread</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">public</span><span class="w"> </span><span class="kd">static</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">main</span><span class="p">(</span><span class="n">String</span><span class="o">[]</span><span class="w"> </span><span class="n">args</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">Countdown</span><span class="w"> </span><span class="n">c</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">Countdown</span><span class="p">();</span>
+<span class="w">        </span><span class="n">c</span><span class="p">.</span><span class="na">start</span><span class="p">();</span>
+<span class="w">        </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="s">"Main thread: countdown started"</span><span class="p">);</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre><textarea class="raw" hidden readonly>class Countdown extends Thread {
+    public void run() {
+        for (int i = 3; i &gt;= 1; i--) {
+            System.out.println(&quot;Countdown: &quot; + i);
+            try {
+                Thread.sleep(300);
+            } catch (InterruptedException e) {
+                System.out.println(&quot;Interrupted&quot;);
+            }
+        }
+        System.out.println(&quot;Exam begins!&quot;);
+    }
+}
+
+public class CountdownThread {
+    public static void main(String[] args) {
+        Countdown c = new Countdown();
+        c.start();
+        System.out.println(&quot;Main thread: countdown started&quot;);
+    }
+}
+</textarea></div></div></section>
+<section class="card"><h2>Output</h2><p class="muted small">Actual output of the program, compiled and run with a real JDK while this website was being prepared.</p><div class="outbox"><pre class="out">Main thread: countdown started
+Countdown: 3
+Countdown: 2
+Countdown: 1
+Exam begins!
+</pre></div><p class="note">The order of the lines (and any timing values) depends on how the operating system schedules the threads, so your output may be different from this run and from the book. Run it a few times and compare.</p></section>
+<section class="card"><h2>Explanation</h2><ul><li>Step 1: the class Countdown extends Thread. Step 2: run() is overridden with the work of the thread. Step 3: an object is created with new. Step 4: start() is called, and the JVM then calls run() in the new thread.</li><li>main() continues at once after start(), so its message usually appears before the countdown. The order may vary from run to run.</li></ul></section>
+<section class="card runner" data-runner='{&quot;id&quot;: &quot;e8-1&quot;, &quot;main&quot;: &quot;CountdownThread&quot;, &quot;files&quot;: {&quot;CountdownThread.java&quot;: &quot;class Countdown extends Thread {\n    public void run() {\n        for (int i = 3; i &gt;= 1; i--) {\n            System.out.println(\&quot;Countdown: \&quot; + i);\n            try {\n                Thread.sleep(300);\n            } catch (InterruptedException e) {\n                System.out.println(\&quot;Interrupted\&quot;);\n            }\n        }\n        System.out.println(\&quot;Exam begins!\&quot;);\n    }\n}\n\npublic class CountdownThread {\n    public static void main(String[] args) {\n        Countdown c = new Countdown();\n        c.start();\n        System.out.println(\&quot;Main thread: countdown started\&quot;);\n    }\n}\n&quot;}, &quot;args&quot;: [], &quot;stdin&quot;: &quot;&quot;, &quot;inputs&quot;: {}, &quot;outputs&quot;: []}'>
+<h2 id="run">Run it yourself</h2>
+<p class="muted small">The program is compiled and run by a real Java compiler (javac) and Java virtual machine inside your browser. You can edit the code before running it. The first run takes a few seconds while Java loads.</p>
+<div class="editor"></div>
+<details class="opts">
+<summary>Program input</summary>
+<label class="lbl">Command-line arguments</label>
+<input class="io" data-args type="text" value="" placeholder="for example: Simran BCA" spellcheck="false">
+<label class="lbl">Keyboard input (System.in)</label>
+<p class="muted small">Leave empty if the program does not read from the keyboard.</p>
+<textarea class="io" data-stdin rows="2" spellcheck="false"></textarea>
+
+</details>
+<div class="run-bar">
+<button type="button" class="btn primary" data-run>Run Program</button>
+<button type="button" class="btn" data-reset>Reset code</button>
+<span class="status" role="status" aria-live="polite"></span>
+</div>
+<div class="term-wrap" hidden><div class="out-title">Output</div><pre class="term"></pre><div class="files-out"></div></div>
+</section>
+<section class="card"><h2>Compile and run on your computer</h2><p>Save the file(s) in one folder with exactly the names shown above, open a terminal in that folder and type:</p><pre class="plain">javac CountdownThread.java
+java CountdownThread</pre><p class="muted small">See <a href="setup.html">Setup</a> to install the JDK and Visual Studio Code.</p></section>
+<nav class="pn" aria-label="Previous and next"><a class="prev" href="s8-E.html"><span>← Previous</span>Snippet 8.E: Setting and Reading Priorities</a><a class="next" href="e8-2.html"><span>Next →</span>Exercise E8.2: Write a program in Java to show the effect of the join() method.</a></nav>
+</main>
+<footer class="foot"><div class="wrap">
+<p>Appendix to <em>Fundamentals of Java Programming</em> by Dr. Puneet Kumar.</p>
+<p class="small">Programs run in your own browser. Nothing you type is sent to any server.</p>
+</div></footer>
+<script src="assets/site.js"></script><script src="assets/runner.js"></script>
+</body>
+</html>

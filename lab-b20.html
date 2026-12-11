@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Practical B20: The Three Uses of super · Java Practicals</title>
+<meta name="description" content="To use super to call a superclass constructor, to reach a hidden superclass field and to call an overridden superclass method.">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap top-in">
+    <a class="brand" href="index.html"><span class="logo" aria-hidden="true">J</span><span>Java Practicals</span></a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav id="nav" class="nav"><a href="index.html">Home</a><a href="setup.html">Setup</a><a href="chapters.html">Programs</a><a href="labs.html" aria-current=page>Lab Practicals</a><a href="compiler.html">Compiler</a><a href="downloads.html">Downloads</a></nav>
+    <form class="search" role="search" action="search.html">
+      <input type="search" name="q" placeholder="Search programs…" aria-label="Search programs" autocomplete="off">
+      <div class="search-pop" hidden></div>
+    </form>
+  </div>
+</header>
+<main id="main" class="wrap">
+<p class="crumbs"><a href="labs.html">Lab Practicals</a> › <a href="labs.html#sec-b">Section B</a></p>
+<p class="kicker">Section B · Classes and Inheritance</p>
+<h1><span class="num">Practical B20</span> The Three Uses of super</h1>
+<p class="chips"><span class="chip lab">Syllabus-based practical</span> <span class="chip ok">Runs in browser</span></p>
+<p class="note">This practical is based on the topic “Use of the super keyword” of the GNDU syllabus. It was prepared for this website and is not an official list issued by the university.</p>
+<section class="card"><h2>Aim</h2><p>To use super to call a superclass constructor, to reach a hidden superclass field and to call an overridden superclass method.</p><h2>Requirements</h2><ul><li>A computer with Windows 10/11, Linux or macOS</li><li>Eclipse Temurin JDK 25 LTS (any JDK 8 or later works)</li><li>Visual Studio Code with the Extension Pack for Java, or any text editor and the Command Prompt</li></ul></section>
+<section class="card"><h2>Program</h2><div class="codebox"><div class="pane" data-pane="0"><div class="code-head"><span class="fname">SuperUses.java</span><span class="btns"><button type="button" class="btn sm" data-copy>Copy</button><button type="button" class="btn sm" data-download="SuperUses.java">Download</button></span></div><pre class="code"><code><span class="kd">class</span> <span class="nc">Phone</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">String</span><span class="w"> </span><span class="n">type</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"Basic phone"</span><span class="p">;</span>
+<span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">price</span><span class="p">;</span>
+<span class="w">    </span><span class="n">Phone</span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">price</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">this</span><span class="p">.</span><span class="na">price</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">price</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+<span class="w">    </span><span class="kt">void</span><span class="w"> </span><span class="nf">features</span><span class="p">()</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="s">"Calls and SMS"</span><span class="p">);</span><span class="w"> </span><span class="p">}</span>
+<span class="p">}</span>
+
+<span class="kd">class</span> <span class="nc">SmartPhone</span><span class="w"> </span><span class="kd">extends</span><span class="w"> </span><span class="n">Phone</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">String</span><span class="w"> </span><span class="n">type</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"Smart phone"</span><span class="p">;</span><span class="w">             </span><span class="c1">// hides Phone.type</span>
+<span class="w">    </span><span class="n">SmartPhone</span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">price</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="kd">super</span><span class="p">(</span><span class="n">price</span><span class="p">);</span><span class="w">                        </span><span class="c1">// 1. superclass constructor</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">    </span><span class="kt">void</span><span class="w"> </span><span class="nf">features</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="kd">super</span><span class="p">.</span><span class="na">features</span><span class="p">();</span><span class="w">                    </span><span class="c1">// 3. overridden method</span>
+<span class="w">        </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="s">"Internet, camera and apps"</span><span class="p">);</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">    </span><span class="kt">void</span><span class="w"> </span><span class="nf">describe</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="s">"this.type  : "</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="k">this</span><span class="p">.</span><span class="na">type</span><span class="p">);</span>
+<span class="w">        </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="s">"super.type : "</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="kd">super</span><span class="p">.</span><span class="na">type</span><span class="p">);</span><span class="w">   </span><span class="c1">// 2. hidden field</span>
+<span class="w">        </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="s">"Price      : Rs. "</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">price</span><span class="p">);</span>
+<span class="w">        </span><span class="n">features</span><span class="p">();</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+
+<span class="kd">public</span><span class="w"> </span><span class="kd">class</span> <span class="nc">SuperUses</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">public</span><span class="w"> </span><span class="kd">static</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">main</span><span class="p">(</span><span class="n">String</span><span class="o">[]</span><span class="w"> </span><span class="n">args</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">new</span><span class="w"> </span><span class="n">SmartPhone</span><span class="p">(</span><span class="mi">12999</span><span class="p">).</span><span class="na">describe</span><span class="p">();</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre><textarea class="raw" hidden readonly>class Phone {
+    String type = &quot;Basic phone&quot;;
+    int price;
+    Phone(int price) { this.price = price; }
+    void features() { System.out.println(&quot;Calls and SMS&quot;); }
+}
+
+class SmartPhone extends Phone {
+    String type = &quot;Smart phone&quot;;             // hides Phone.type
+    SmartPhone(int price) {
+        super(price);                        // 1. superclass constructor
+    }
+    void features() {
+        super.features();                    // 3. overridden method
+        System.out.println(&quot;Internet, camera and apps&quot;);
+    }
+    void describe() {
+        System.out.println(&quot;this.type  : &quot; + this.type);
+        System.out.println(&quot;super.type : &quot; + super.type);   // 2. hidden field
+        System.out.println(&quot;Price      : Rs. &quot; + price);
+        features();
+    }
+}
+
+public class SuperUses {
+    public static void main(String[] args) {
+        new SmartPhone(12999).describe();
+    }
+}
+</textarea></div></div></section>
+<section class="card"><h2>Output</h2><p class="muted small">Actual output of the program, compiled and run with a real JDK while this website was being prepared.</p><div class="outbox"><pre class="out">this.type  : Smart phone
+super.type : Basic phone
+Price      : Rs. 12999
+Calls and SMS
+Internet, camera and apps
+</pre></div></section>
+<section class="card"><h2>Explanation</h2><ul><li>super(price) passes the price to the constructor of Phone.</li><li>SmartPhone declares its own field type, which hides the field of Phone; super.type reaches the hidden field.</li><li>super.features() runs the superclass version of the overridden method before the subclass adds its own line.</li></ul></section>
+<section class="card runner" data-runner='{&quot;id&quot;: &quot;lab-b20&quot;, &quot;main&quot;: &quot;SuperUses&quot;, &quot;files&quot;: {&quot;SuperUses.java&quot;: &quot;class Phone {\n    String type = \&quot;Basic phone\&quot;;\n    int price;\n    Phone(int price) { this.price = price; }\n    void features() { System.out.println(\&quot;Calls and SMS\&quot;); }\n}\n\nclass SmartPhone extends Phone {\n    String type = \&quot;Smart phone\&quot;;             // hides Phone.type\n    SmartPhone(int price) {\n        super(price);                        // 1. superclass constructor\n    }\n    void features() {\n        super.features();                    // 3. overridden method\n        System.out.println(\&quot;Internet, camera and apps\&quot;);\n    }\n    void describe() {\n        System.out.println(\&quot;this.type  : \&quot; + this.type);\n        System.out.println(\&quot;super.type : \&quot; + super.type);   // 2. hidden field\n        System.out.println(\&quot;Price      : Rs. \&quot; + price);\n        features();\n    }\n}\n\npublic class SuperUses {\n    public static void main(String[] args) {\n        new SmartPhone(12999).describe();\n    }\n}\n&quot;}, &quot;args&quot;: [], &quot;stdin&quot;: &quot;&quot;, &quot;inputs&quot;: {}, &quot;outputs&quot;: []}'>
+<h2 id="run">Run it yourself</h2>
+<p class="muted small">The program is compiled and run by a real Java compiler (javac) and Java virtual machine inside your browser. You can edit the code before running it. The first run takes a few seconds while Java loads.</p>
+<div class="editor"></div>
+<details class="opts">
+<summary>Program input</summary>
+<label class="lbl">Command-line arguments</label>
+<input class="io" data-args type="text" value="" placeholder="for example: Simran BCA" spellcheck="false">
+<label class="lbl">Keyboard input (System.in)</label>
+<p class="muted small">Leave empty if the program does not read from the keyboard.</p>
+<textarea class="io" data-stdin rows="2" spellcheck="false"></textarea>
+
+</details>
+<div class="run-bar">
+<button type="button" class="btn primary" data-run>Run Program</button>
+<button type="button" class="btn" data-reset>Reset code</button>
+<span class="status" role="status" aria-live="polite"></span>
+</div>
+<div class="term-wrap" hidden><div class="out-title">Output</div><pre class="term"></pre><div class="files-out"></div></div>
+</section>
+<section class="card"><h2>Compile and run on your computer</h2><p>Save the file(s) in one folder with exactly the names shown above, open a terminal in that folder and type:</p><pre class="plain">javac SuperUses.java
+java SuperUses</pre><p class="muted small">See <a href="setup.html">Setup</a> to install the JDK and Visual Studio Code.</p></section>
+<section class="card"><h2>Common errors</h2><div class="tablewrap"><table><thead><tr><th>Error or problem</th><th>How to fix it</th></tr></thead><tbody><tr><td><code>error: call to super must be first statement in constructor</code></td><td>Place super(...) on the first line.</td></tr><tr><td><code>Infinite recursion when calling features() inside features()</code></td><td>Use super.features() to call the superclass version.</td></tr></tbody></table></div></section>
+<section class="card"><h2>Viva questions</h2><details class="qa"><summary>Name three uses of super.</summary><p>Calling a superclass constructor, accessing a hidden field, calling an overridden method.</p></details><details class="qa"><summary>Difference between this and super?</summary><p>this refers to the current object of the class; super refers to the superclass part of it.</p></details><details class="qa"><summary>Can super be used in a static method?</summary><p>No.</p></details><details class="qa"><summary>Can super.super.method() be written?</summary><p>No; only the immediate superclass can be reached.</p></details></section>
+<nav class="pn" aria-label="Previous and next"><a class="prev" href="lab-b19.html"><span>← Previous</span>Practical B19: Abstract Classes and Abstract Methods</a><a class="next" href="lab-b21.html"><span>Next →</span>Practical B21: final Variables, final Methods and final Classes</a></nav>
+</main>
+<footer class="foot"><div class="wrap">
+<p>Appendix to <em>Fundamentals of Java Programming</em> by Dr. Puneet Kumar.</p>
+<p class="small">Programs run in your own browser. Nothing you type is sent to any server.</p>
+</div></footer>
+<script src="assets/site.js"></script><script src="assets/runner.js"></script>
+</body>
+</html>

@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Exercise E1.1: Explain the general structure of a Java program. Write a program in Java to display a message and explain each of its parts. · Java Practicals</title>
+<meta name="description" content="Explain the general structure of a Java program. Write a program in Java to display a message and explain each of its parts.">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap top-in">
+    <a class="brand" href="index.html"><span class="logo" aria-hidden="true">J</span><span>Java Practicals</span></a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav id="nav" class="nav"><a href="index.html">Home</a><a href="setup.html">Setup</a><a href="chapters.html" aria-current=page>Programs</a><a href="labs.html">Lab Practicals</a><a href="compiler.html">Compiler</a><a href="downloads.html">Downloads</a></nav>
+    <form class="search" role="search" action="search.html">
+      <input type="search" name="q" placeholder="Search programs…" aria-label="Search programs" autocomplete="off">
+      <div class="search-pop" hidden></div>
+    </form>
+  </div>
+</header>
+<main id="main" class="wrap">
+<p class="crumbs"><a href="chapters.html">Chapter Programs</a> › <a href="ch01.html">Chapter 1</a></p>
+<p class="kicker">Chapter 1 · Introduction to Java</p>
+<h1><span class="num">Exercise E1.1</span> Explain the general structure of a Java program. Write a program in Java to display a message and explain each of its parts.</h1>
+<p class="chips"><span class="chip">Exercise solution · website only</span> <span class="chip ok">Runs in browser</span></p>
+<p class="note">Solution to an end-of-chapter question (Q9 (Long Answer)) of Chapter 1. It is a model answer written for this website; other correct solutions are possible.</p>
+<section class="card"><h2>Aim</h2><p>Explain the general structure of a Java program. Write a program in Java to display a message and explain each of its parts.</p></section>
+<section class="card"><h2>Program</h2><div class="codebox"><div class="pane" data-pane="0"><div class="code-head"><span class="fname">MyFirstProgram.java</span><span class="btns"><button type="button" class="btn sm" data-copy>Copy</button><button type="button" class="btn sm" data-download="MyFirstProgram.java">Download</button></span></div><pre class="code"><code><span class="cm">/*</span>
+<span class="cm"> * Program : MyFirstProgram</span>
+<span class="cm"> * Purpose : Display a welcome message</span>
+<span class="cm"> */</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">java.util.Date</span><span class="p">;</span><span class="w">                 </span><span class="c1">// import section</span>
+
+<span class="kd">public</span><span class="w"> </span><span class="kd">class</span> <span class="nc">MyFirstProgram</span><span class="w"> </span><span class="p">{</span><span class="w">          </span><span class="c1">// class definition</span>
+<span class="w">    </span><span class="kd">public</span><span class="w"> </span><span class="kd">static</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">main</span><span class="p">(</span><span class="n">String</span><span class="o">[]</span><span class="w"> </span><span class="n">args</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w">   </span><span class="c1">// main() method</span>
+<span class="w">        </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="s">"Welcome to Fundamentals of Java Programming"</span><span class="p">);</span>
+<span class="w">        </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="s">"BCA (Honours) - Semester VI"</span><span class="p">);</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre><textarea class="raw" hidden readonly>/*
+ * Program : MyFirstProgram
+ * Purpose : Display a welcome message
+ */
+import java.util.Date;                 // import section
+
+public class MyFirstProgram {          // class definition
+    public static void main(String[] args) {   // main() method
+        System.out.println(&quot;Welcome to Fundamentals of Java Programming&quot;);
+        System.out.println(&quot;BCA (Honours) - Semester VI&quot;);
+    }
+}
+</textarea></div></div></section>
+<section class="card"><h2>Output</h2><p class="muted small">Actual output of the program, compiled and run with a real JDK while this website was being prepared.</p><div class="outbox"><pre class="out">Welcome to Fundamentals of Java Programming
+BCA (Honours) - Semester VI
+</pre></div></section>
+<section class="card"><h2>Explanation</h2><ul><li>Documentation section: the comment at the top records the name and purpose of the program; the compiler ignores it.</li><li>Import section: import java.util.Date; makes the class Date available by its short name. This program does not use it; the line is kept only to show where import statements are written. A package statement, when present, comes before the imports.</li><li>Class definition: every statement is written inside a class. The class is public, so the file must be named MyFirstProgram.java.</li><li>main() method: execution begins here. public lets the JVM call it, static lets it run without an object, void means it returns nothing, and String[] args receives command-line arguments.</li><li>Statements: each println() call displays one line and ends with a semicolon.</li></ul></section>
+<section class="card runner" data-runner='{&quot;id&quot;: &quot;e1-1&quot;, &quot;main&quot;: &quot;MyFirstProgram&quot;, &quot;files&quot;: {&quot;MyFirstProgram.java&quot;: &quot;/*\n * Program : MyFirstProgram\n * Purpose : Display a welcome message\n */\nimport java.util.Date;                 // import section\n\npublic class MyFirstProgram {          // class definition\n    public static void main(String[] args) {   // main() method\n        System.out.println(\&quot;Welcome to Fundamentals of Java Programming\&quot;);\n        System.out.println(\&quot;BCA (Honours) - Semester VI\&quot;);\n    }\n}\n&quot;}, &quot;args&quot;: [], &quot;stdin&quot;: &quot;&quot;, &quot;inputs&quot;: {}, &quot;outputs&quot;: []}'>
+<h2 id="run">Run it yourself</h2>
+<p class="muted small">The program is compiled and run by a real Java compiler (javac) and Java virtual machine inside your browser. You can edit the code before running it. The first run takes a few seconds while Java loads.</p>
+<div class="editor"></div>
+<details class="opts">
+<summary>Program input</summary>
+<label class="lbl">Command-line arguments</label>
+<input class="io" data-args type="text" value="" placeholder="for example: Simran BCA" spellcheck="false">
+<label class="lbl">Keyboard input (System.in)</label>
+<p class="muted small">Leave empty if the program does not read from the keyboard.</p>
+<textarea class="io" data-stdin rows="2" spellcheck="false"></textarea>
+
+</details>
+<div class="run-bar">
+<button type="button" class="btn primary" data-run>Run Program</button>
+<button type="button" class="btn" data-reset>Reset code</button>
+<span class="status" role="status" aria-live="polite"></span>
+</div>
+<div class="term-wrap" hidden><div class="out-title">Output</div><pre class="term"></pre><div class="files-out"></div></div>
+</section>
+<section class="card"><h2>Compile and run on your computer</h2><p>Save the file(s) in one folder with exactly the names shown above, open a terminal in that folder and type:</p><pre class="plain">javac MyFirstProgram.java
+java MyFirstProgram</pre><p class="muted small">See <a href="setup.html">Setup</a> to install the JDK and Visual Studio Code.</p></section>
+<nav class="pn" aria-label="Previous and next"><a class="prev" href="p1-2.html"><span>← Previous</span>Program 1.2: Displaying the Details of a Student</a><a class="next" href="s2-A.html"><span>Next →</span>Snippet 2.A: The Sample Program of Section 2.1</a></nav>
+</main>
+<footer class="foot"><div class="wrap">
+<p>Appendix to <em>Fundamentals of Java Programming</em> by Dr. Puneet Kumar.</p>
+<p class="small">Programs run in your own browser. Nothing you type is sent to any server.</p>
+</div></footer>
+<script src="assets/site.js"></script><script src="assets/runner.js"></script>
+</body>
+</html>

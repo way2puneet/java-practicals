@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Practical B13: Multilevel Inheritance · Java Practicals</title>
+<meta name="description" content="To create a three-level hierarchy Person → Employee → Teacher and use members from all levels.">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap top-in">
+    <a class="brand" href="index.html"><span class="logo" aria-hidden="true">J</span><span>Java Practicals</span></a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav id="nav" class="nav"><a href="index.html">Home</a><a href="setup.html">Setup</a><a href="chapters.html">Programs</a><a href="labs.html" aria-current=page>Lab Practicals</a><a href="compiler.html">Compiler</a><a href="downloads.html">Downloads</a></nav>
+    <form class="search" role="search" action="search.html">
+      <input type="search" name="q" placeholder="Search programs…" aria-label="Search programs" autocomplete="off">
+      <div class="search-pop" hidden></div>
+    </form>
+  </div>
+</header>
+<main id="main" class="wrap">
+<p class="crumbs"><a href="labs.html">Lab Practicals</a> › <a href="labs.html#sec-b">Section B</a></p>
+<p class="kicker">Section B · Classes and Inheritance</p>
+<h1><span class="num">Practical B13</span> Multilevel Inheritance</h1>
+<p class="chips"><span class="chip lab">Syllabus-based practical</span> <span class="chip ok">Runs in browser</span></p>
+<p class="note">This practical is based on the topic “Multilevel inheritance; creation of multilevel class hierarchies” of the GNDU syllabus. It was prepared for this website and is not an official list issued by the university.</p>
+<section class="card"><h2>Aim</h2><p>To create a three-level hierarchy Person → Employee → Teacher and use members from all levels.</p><h2>Requirements</h2><ul><li>A computer with Windows 10/11, Linux or macOS</li><li>Eclipse Temurin JDK 25 LTS (any JDK 8 or later works)</li><li>Visual Studio Code with the Extension Pack for Java, or any text editor and the Command Prompt</li></ul></section>
+<section class="card"><h2>Program</h2><div class="codebox"><div class="pane" data-pane="0"><div class="code-head"><span class="fname">MultilevelDemo.java</span><span class="btns"><button type="button" class="btn sm" data-copy>Copy</button><button type="button" class="btn sm" data-download="MultilevelDemo.java">Download</button></span></div><pre class="code"><code><span class="kd">class</span> <span class="nc">Person</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">String</span><span class="w"> </span><span class="n">name</span><span class="p">;</span>
+<span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">age</span><span class="p">;</span>
+<span class="w">    </span><span class="n">Person</span><span class="p">(</span><span class="n">String</span><span class="w"> </span><span class="n">name</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">age</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">this</span><span class="p">.</span><span class="na">name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">name</span><span class="p">;</span><span class="w"> </span><span class="k">this</span><span class="p">.</span><span class="na">age</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">age</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+<span class="w">    </span><span class="kt">void</span><span class="w"> </span><span class="nf">showPerson</span><span class="p">()</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="s">"Name : "</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">name</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="s">", Age : "</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">age</span><span class="p">);</span><span class="w"> </span><span class="p">}</span>
+<span class="p">}</span>
+
+<span class="kd">class</span> <span class="nc">Employee</span><span class="w"> </span><span class="kd">extends</span><span class="w"> </span><span class="n">Person</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">empId</span><span class="p">;</span>
+<span class="w">    </span><span class="kt">double</span><span class="w"> </span><span class="n">salary</span><span class="p">;</span>
+<span class="w">    </span><span class="n">Employee</span><span class="p">(</span><span class="n">String</span><span class="w"> </span><span class="n">name</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">age</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">empId</span><span class="p">,</span><span class="w"> </span><span class="kt">double</span><span class="w"> </span><span class="n">salary</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="kd">super</span><span class="p">(</span><span class="n">name</span><span class="p">,</span><span class="w"> </span><span class="n">age</span><span class="p">);</span>
+<span class="w">        </span><span class="k">this</span><span class="p">.</span><span class="na">empId</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">empId</span><span class="p">;</span>
+<span class="w">        </span><span class="k">this</span><span class="p">.</span><span class="na">salary</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">salary</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">    </span><span class="kt">void</span><span class="w"> </span><span class="nf">showEmployee</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">showPerson</span><span class="p">();</span>
+<span class="w">        </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="s">"Emp Id : "</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">empId</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="s">", Salary : Rs. "</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">salary</span><span class="p">);</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+
+<span class="kd">class</span> <span class="nc">Teacher</span><span class="w"> </span><span class="kd">extends</span><span class="w"> </span><span class="n">Employee</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">String</span><span class="w"> </span><span class="n">subject</span><span class="p">;</span>
+<span class="w">    </span><span class="n">Teacher</span><span class="p">(</span><span class="n">String</span><span class="w"> </span><span class="n">name</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">age</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">empId</span><span class="p">,</span><span class="w"> </span><span class="kt">double</span><span class="w"> </span><span class="n">salary</span><span class="p">,</span><span class="w"> </span><span class="n">String</span><span class="w"> </span><span class="n">subject</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="kd">super</span><span class="p">(</span><span class="n">name</span><span class="p">,</span><span class="w"> </span><span class="n">age</span><span class="p">,</span><span class="w"> </span><span class="n">empId</span><span class="p">,</span><span class="w"> </span><span class="n">salary</span><span class="p">);</span>
+<span class="w">        </span><span class="k">this</span><span class="p">.</span><span class="na">subject</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">subject</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">    </span><span class="kt">void</span><span class="w"> </span><span class="nf">showTeacher</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">showEmployee</span><span class="p">();</span>
+<span class="w">        </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="s">"Subject : "</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">subject</span><span class="p">);</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+
+<span class="kd">public</span><span class="w"> </span><span class="kd">class</span> <span class="nc">MultilevelDemo</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">public</span><span class="w"> </span><span class="kd">static</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">main</span><span class="p">(</span><span class="n">String</span><span class="o">[]</span><span class="w"> </span><span class="n">args</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">Teacher</span><span class="w"> </span><span class="n">t</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">Teacher</span><span class="p">(</span><span class="s">"Dr. Puneet Kumar"</span><span class="p">,</span><span class="w"> </span><span class="mi">45</span><span class="p">,</span><span class="w"> </span><span class="mi">1107</span><span class="p">,</span><span class="w"> </span><span class="mi">98000</span><span class="p">,</span><span class="w"> </span><span class="s">"Java Programming"</span><span class="p">);</span>
+<span class="w">        </span><span class="n">t</span><span class="p">.</span><span class="na">showTeacher</span><span class="p">();</span>
+<span class="w">        </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="s">"Teacher is a Person? "</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="p">(</span><span class="n">t</span><span class="w"> </span><span class="k">instanceof</span><span class="w"> </span><span class="n">Person</span><span class="p">));</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre><textarea class="raw" hidden readonly>class Person {
+    String name;
+    int age;
+    Person(String name, int age) { this.name = name; this.age = age; }
+    void showPerson() { System.out.println(&quot;Name : &quot; + name + &quot;, Age : &quot; + age); }
+}
+
+class Employee extends Person {
+    int empId;
+    double salary;
+    Employee(String name, int age, int empId, double salary) {
+        super(name, age);
+        this.empId = empId;
+        this.salary = salary;
+    }
+    void showEmployee() {
+        showPerson();
+        System.out.println(&quot;Emp Id : &quot; + empId + &quot;, Salary : Rs. &quot; + salary);
+    }
+}
+
+class Teacher extends Employee {
+    String subject;
+    Teacher(String name, int age, int empId, double salary, String subject) {
+        super(name, age, empId, salary);
+        this.subject = subject;
+    }
+    void showTeacher() {
+        showEmployee();
+        System.out.println(&quot;Subject : &quot; + subject);
+    }
+}
+
+public class MultilevelDemo {
+    public static void main(String[] args) {
+        Teacher t = new Teacher(&quot;Dr. Puneet Kumar&quot;, 45, 1107, 98000, &quot;Java Programming&quot;);
+        t.showTeacher();
+        System.out.println(&quot;Teacher is a Person? &quot; + (t instanceof Person));
+    }
+}
+</textarea></div></div></section>
+<section class="card"><h2>Output</h2><p class="muted small">Actual output of the program, compiled and run with a real JDK while this website was being prepared.</p><div class="outbox"><pre class="out">Name : Dr. Puneet Kumar, Age : 45
+Emp Id : 1107, Salary : Rs. 98000.0
+Subject : Java Programming
+Teacher is a Person? true
+</pre></div></section>
+<section class="card"><h2>Explanation</h2><ul><li>Teacher extends Employee, which extends Person, so a Teacher object contains the members of all three classes.</li><li>Each constructor passes the values meant for its superclass with super(...), and each show method calls the show method of the level above.</li></ul></section>
+<section class="card runner" data-runner='{&quot;id&quot;: &quot;lab-b13&quot;, &quot;main&quot;: &quot;MultilevelDemo&quot;, &quot;files&quot;: {&quot;MultilevelDemo.java&quot;: &quot;class Person {\n    String name;\n    int age;\n    Person(String name, int age) { this.name = name; this.age = age; }\n    void showPerson() { System.out.println(\&quot;Name : \&quot; + name + \&quot;, Age : \&quot; + age); }\n}\n\nclass Employee extends Person {\n    int empId;\n    double salary;\n    Employee(String name, int age, int empId, double salary) {\n        super(name, age);\n        this.empId = empId;\n        this.salary = salary;\n    }\n    void showEmployee() {\n        showPerson();\n        System.out.println(\&quot;Emp Id : \&quot; + empId + \&quot;, Salary : Rs. \&quot; + salary);\n    }\n}\n\nclass Teacher extends Employee {\n    String subject;\n    Teacher(String name, int age, int empId, double salary, String subject) {\n        super(name, age, empId, salary);\n        this.subject = subject;\n    }\n    void showTeacher() {\n        showEmployee();\n        System.out.println(\&quot;Subject : \&quot; + subject);\n    }\n}\n\npublic class MultilevelDemo {\n    public static void main(String[] args) {\n        Teacher t = new Teacher(\&quot;Dr. Puneet Kumar\&quot;, 45, 1107, 98000, \&quot;Java Programming\&quot;);\n        t.showTeacher();\n        System.out.println(\&quot;Teacher is a Person? \&quot; + (t instanceof Person));\n    }\n}\n&quot;}, &quot;args&quot;: [], &quot;stdin&quot;: &quot;&quot;, &quot;inputs&quot;: {}, &quot;outputs&quot;: []}'>
+<h2 id="run">Run it yourself</h2>
+<p class="muted small">The program is compiled and run by a real Java compiler (javac) and Java virtual machine inside your browser. You can edit the code before running it. The first run takes a few seconds while Java loads.</p>
+<div class="editor"></div>
+<details class="opts">
+<summary>Program input</summary>
+<label class="lbl">Command-line arguments</label>
+<input class="io" data-args type="text" value="" placeholder="for example: Simran BCA" spellcheck="false">
+<label class="lbl">Keyboard input (System.in)</label>
+<p class="muted small">Leave empty if the program does not read from the keyboard.</p>
+<textarea class="io" data-stdin rows="2" spellcheck="false"></textarea>
+
+</details>
+<div class="run-bar">
+<button type="button" class="btn primary" data-run>Run Program</button>
+<button type="button" class="btn" data-reset>Reset code</button>
+<span class="status" role="status" aria-live="polite"></span>
+</div>
+<div class="term-wrap" hidden><div class="out-title">Output</div><pre class="term"></pre><div class="files-out"></div></div>
+</section>
+<section class="card"><h2>Compile and run on your computer</h2><p>Save the file(s) in one folder with exactly the names shown above, open a terminal in that folder and type:</p><pre class="plain">javac MultilevelDemo.java
+java MultilevelDemo</pre><p class="muted small">See <a href="setup.html">Setup</a> to install the JDK and Visual Studio Code.</p></section>
+<section class="card"><h2>Common errors</h2><div class="tablewrap"><table><thead><tr><th>Error or problem</th><th>How to fix it</th></tr></thead><tbody><tr><td><code>error: constructor Employee in class Employee cannot be applied to given types</code></td><td>When the superclass has only a parameterized constructor, call it with super(...) as the first statement.</td></tr><tr><td><code>Cyclic inheritance error</code></td><td>A class cannot extend itself directly or indirectly.</td></tr></tbody></table></div></section>
+<section class="card"><h2>Viva questions</h2><details class="qa"><summary>What is multilevel inheritance?</summary><p>A chain in which a class is derived from a class that is itself derived from another class.</p></details><details class="qa"><summary>In what order do constructors run in a multilevel hierarchy?</summary><p>From the topmost superclass down to the subclass.</p></details><details class="qa"><summary>What does instanceof check?</summary><p>Whether an object is an instance of a class or interface.</p></details><details class="qa"><summary>Is there a limit to the number of levels?</summary><p>No fixed limit, though deep hierarchies are harder to maintain.</p></details></section>
+<nav class="pn" aria-label="Previous and next"><a class="prev" href="lab-b12.html"><span>← Previous</span>Practical B12: Single Inheritance</a><a class="next" href="lab-b14.html"><span>Next →</span>Practical B14: Hierarchical Inheritance</a></nav>
+</main>
+<footer class="foot"><div class="wrap">
+<p>Appendix to <em>Fundamentals of Java Programming</em> by Dr. Puneet Kumar.</p>
+<p class="small">Programs run in your own browser. Nothing you type is sent to any server.</p>
+</div></footer>
+<script src="assets/site.js"></script><script src="assets/runner.js"></script>
+</body>
+</html>

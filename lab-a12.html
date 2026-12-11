@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Practical A12: Comparing Strings · Java Practicals</title>
+<meta name="description" content="To compare strings with equals(), equalsIgnoreCase(), ==, compareTo() and compareToIgnoreCase(), and to arrange names in dictionary order.">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap top-in">
+    <a class="brand" href="index.html"><span class="logo" aria-hidden="true">J</span><span>Java Practicals</span></a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav id="nav" class="nav"><a href="index.html">Home</a><a href="setup.html">Setup</a><a href="chapters.html">Programs</a><a href="labs.html" aria-current=page>Lab Practicals</a><a href="compiler.html">Compiler</a><a href="downloads.html">Downloads</a></nav>
+    <form class="search" role="search" action="search.html">
+      <input type="search" name="q" placeholder="Search programs…" aria-label="Search programs" autocomplete="off">
+      <div class="search-pop" hidden></div>
+    </form>
+  </div>
+</header>
+<main id="main" class="wrap">
+<p class="crumbs"><a href="labs.html">Lab Practicals</a> › <a href="labs.html#sec-a">Section A</a></p>
+<p class="kicker">Section A · Java Basics, OOP Concepts and Strings</p>
+<h1><span class="num">Practical A12</span> Comparing Strings</h1>
+<p class="chips"><span class="chip lab">Syllabus-based practical</span> <span class="chip ok">Runs in browser</span></p>
+<p class="note">This practical is based on the topic “String comparison” of the GNDU syllabus. It was prepared for this website and is not an official list issued by the university.</p>
+<section class="card"><h2>Aim</h2><p>To compare strings with equals(), equalsIgnoreCase(), ==, compareTo() and compareToIgnoreCase(), and to arrange names in dictionary order.</p><h2>Requirements</h2><ul><li>A computer with Windows 10/11, Linux or macOS</li><li>Eclipse Temurin JDK 25 LTS (any JDK 8 or later works)</li><li>Visual Studio Code with the Extension Pack for Java, or any text editor and the Command Prompt</li></ul></section>
+<section class="card"><h2>Program</h2><div class="codebox"><div class="pane" data-pane="0"><div class="code-head"><span class="fname">CompareNames.java</span><span class="btns"><button type="button" class="btn sm" data-copy>Copy</button><button type="button" class="btn sm" data-download="CompareNames.java">Download</button></span></div><pre class="code"><code><span class="kd">public</span><span class="w"> </span><span class="kd">class</span> <span class="nc">CompareNames</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">public</span><span class="w"> </span><span class="kd">static</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">main</span><span class="p">(</span><span class="n">String</span><span class="o">[]</span><span class="w"> </span><span class="n">args</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">String</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"Mohali"</span><span class="p">;</span>
+<span class="w">        </span><span class="n">String</span><span class="w"> </span><span class="n">b</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">String</span><span class="p">(</span><span class="s">"Mohali"</span><span class="p">);</span>
+<span class="w">        </span><span class="n">String</span><span class="w"> </span><span class="n">c</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"mohali"</span><span class="p">;</span>
+<span class="w">        </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="s">"a.equals(b)           : "</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">a</span><span class="p">.</span><span class="na">equals</span><span class="p">(</span><span class="n">b</span><span class="p">));</span>
+<span class="w">        </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="s">"a == b                : "</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="p">(</span><span class="n">a</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">b</span><span class="p">));</span>
+<span class="w">        </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="s">"a.equals(c)           : "</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">a</span><span class="p">.</span><span class="na">equals</span><span class="p">(</span><span class="n">c</span><span class="p">));</span>
+<span class="w">        </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="s">"a.equalsIgnoreCase(c) : "</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">a</span><span class="p">.</span><span class="na">equalsIgnoreCase</span><span class="p">(</span><span class="n">c</span><span class="p">));</span>
+<span class="w">        </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="s">"\"Moga\".compareTo(a)   : "</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="s">"Moga"</span><span class="p">.</span><span class="na">compareTo</span><span class="p">(</span><span class="n">a</span><span class="p">));</span>
+<span class="w">        </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="s">"c.compareToIgnoreCase(a): "</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">c</span><span class="p">.</span><span class="na">compareToIgnoreCase</span><span class="p">(</span><span class="n">a</span><span class="p">));</span>
+
+<span class="w">        </span><span class="n">String</span><span class="o">[]</span><span class="w"> </span><span class="n">names</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="s">"Simran"</span><span class="p">,</span><span class="w"> </span><span class="s">"Aman"</span><span class="p">,</span><span class="w"> </span><span class="s">"Harpreet"</span><span class="p">,</span><span class="w"> </span><span class="s">"Gurpreet"</span><span class="p">};</span>
+<span class="w">        </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">names</span><span class="p">.</span><span class="na">length</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="o">++</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">j</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span><span class="w"> </span><span class="n">j</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">names</span><span class="p">.</span><span class="na">length</span><span class="p">;</span><span class="w"> </span><span class="n">j</span><span class="o">++</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">names</span><span class="o">[</span><span class="n">i</span><span class="o">]</span><span class="p">.</span><span class="na">compareTo</span><span class="p">(</span><span class="n">names</span><span class="o">[</span><span class="n">j</span><span class="o">]</span><span class="p">)</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                    </span><span class="n">String</span><span class="w"> </span><span class="n">t</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">names</span><span class="o">[</span><span class="n">i</span><span class="o">]</span><span class="p">;</span><span class="w"> </span><span class="n">names</span><span class="o">[</span><span class="n">i</span><span class="o">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">names</span><span class="o">[</span><span class="n">j</span><span class="o">]</span><span class="p">;</span><span class="w"> </span><span class="n">names</span><span class="o">[</span><span class="n">j</span><span class="o">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">t</span><span class="p">;</span>
+<span class="w">                </span><span class="p">}</span>
+<span class="w">            </span><span class="p">}</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">        </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="s">"Sorted: "</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">String</span><span class="p">.</span><span class="na">join</span><span class="p">(</span><span class="s">", "</span><span class="p">,</span><span class="w"> </span><span class="n">names</span><span class="p">));</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre><textarea class="raw" hidden readonly>public class CompareNames {
+    public static void main(String[] args) {
+        String a = &quot;Mohali&quot;;
+        String b = new String(&quot;Mohali&quot;);
+        String c = &quot;mohali&quot;;
+        System.out.println(&quot;a.equals(b)           : &quot; + a.equals(b));
+        System.out.println(&quot;a == b                : &quot; + (a == b));
+        System.out.println(&quot;a.equals(c)           : &quot; + a.equals(c));
+        System.out.println(&quot;a.equalsIgnoreCase(c) : &quot; + a.equalsIgnoreCase(c));
+        System.out.println(&quot;\&quot;Moga\&quot;.compareTo(a)   : &quot; + &quot;Moga&quot;.compareTo(a));
+        System.out.println(&quot;c.compareToIgnoreCase(a): &quot; + c.compareToIgnoreCase(a));
+
+        String[] names = {&quot;Simran&quot;, &quot;Aman&quot;, &quot;Harpreet&quot;, &quot;Gurpreet&quot;};
+        for (int i = 0; i &lt; names.length - 1; i++) {
+            for (int j = i + 1; j &lt; names.length; j++) {
+                if (names[i].compareTo(names[j]) &gt; 0) {
+                    String t = names[i]; names[i] = names[j]; names[j] = t;
+                }
+            }
+        }
+        System.out.println(&quot;Sorted: &quot; + String.join(&quot;, &quot;, names));
+    }
+}
+</textarea></div></div></section>
+<section class="card"><h2>Output</h2><p class="muted small">Actual output of the program, compiled and run with a real JDK while this website was being prepared.</p><div class="outbox"><pre class="out">a.equals(b)           : true
+a == b                : false
+a.equals(c)           : false
+a.equalsIgnoreCase(c) : true
+&quot;Moga&quot;.compareTo(a)   : -1
+c.compareToIgnoreCase(a): 0
+Sorted: Aman, Gurpreet, Harpreet, Simran
+</pre></div></section>
+<section class="card"><h2>Explanation</h2><ul><li>equals() compares the characters; == compares references, so a == b is false although the text is the same.</li><li>&quot;Moga&quot;.compareTo(&quot;Mohali&quot;): the first difference is at index 2, &#x27;g&#x27; − &#x27;h&#x27; = −1, so Moga comes first.</li><li>The nested loops swap two names whenever compareTo() shows they are in the wrong order, giving dictionary order.</li></ul></section>
+<section class="card runner" data-runner='{&quot;id&quot;: &quot;lab-a12&quot;, &quot;main&quot;: &quot;CompareNames&quot;, &quot;files&quot;: {&quot;CompareNames.java&quot;: &quot;public class CompareNames {\n    public static void main(String[] args) {\n        String a = \&quot;Mohali\&quot;;\n        String b = new String(\&quot;Mohali\&quot;);\n        String c = \&quot;mohali\&quot;;\n        System.out.println(\&quot;a.equals(b)           : \&quot; + a.equals(b));\n        System.out.println(\&quot;a == b                : \&quot; + (a == b));\n        System.out.println(\&quot;a.equals(c)           : \&quot; + a.equals(c));\n        System.out.println(\&quot;a.equalsIgnoreCase(c) : \&quot; + a.equalsIgnoreCase(c));\n        System.out.println(\&quot;\\\&quot;Moga\\\&quot;.compareTo(a)   : \&quot; + \&quot;Moga\&quot;.compareTo(a));\n        System.out.println(\&quot;c.compareToIgnoreCase(a): \&quot; + c.compareToIgnoreCase(a));\n\n        String[] names = {\&quot;Simran\&quot;, \&quot;Aman\&quot;, \&quot;Harpreet\&quot;, \&quot;Gurpreet\&quot;};\n        for (int i = 0; i &lt; names.length - 1; i++) {\n            for (int j = i + 1; j &lt; names.length; j++) {\n                if (names[i].compareTo(names[j]) &gt; 0) {\n                    String t = names[i]; names[i] = names[j]; names[j] = t;\n                }\n            }\n        }\n        System.out.println(\&quot;Sorted: \&quot; + String.join(\&quot;, \&quot;, names));\n    }\n}\n&quot;}, &quot;args&quot;: [], &quot;stdin&quot;: &quot;&quot;, &quot;inputs&quot;: {}, &quot;outputs&quot;: []}'>
+<h2 id="run">Run it yourself</h2>
+<p class="muted small">The program is compiled and run by a real Java compiler (javac) and Java virtual machine inside your browser. You can edit the code before running it. The first run takes a few seconds while Java loads.</p>
+<div class="editor"></div>
+<details class="opts">
+<summary>Program input</summary>
+<label class="lbl">Command-line arguments</label>
+<input class="io" data-args type="text" value="" placeholder="for example: Simran BCA" spellcheck="false">
+<label class="lbl">Keyboard input (System.in)</label>
+<p class="muted small">Leave empty if the program does not read from the keyboard.</p>
+<textarea class="io" data-stdin rows="2" spellcheck="false"></textarea>
+
+</details>
+<div class="run-bar">
+<button type="button" class="btn primary" data-run>Run Program</button>
+<button type="button" class="btn" data-reset>Reset code</button>
+<span class="status" role="status" aria-live="polite"></span>
+</div>
+<div class="term-wrap" hidden><div class="out-title">Output</div><pre class="term"></pre><div class="files-out"></div></div>
+</section>
+<section class="card"><h2>Compile and run on your computer</h2><p>Save the file(s) in one folder with exactly the names shown above, open a terminal in that folder and type:</p><pre class="plain">javac CompareNames.java
+java CompareNames</pre><p class="muted small">See <a href="setup.html">Setup</a> to install the JDK and Visual Studio Code.</p></section>
+<section class="card"><h2>Common errors</h2><div class="tablewrap"><table><thead><tr><th>Error or problem</th><th>How to fix it</th></tr></thead><tbody><tr><td><code>Using == to compare user input</code></td><td>Always use equals() to compare the content of strings.</td></tr><tr><td><code>NullPointerException in s.equals(&quot;x&quot;) when s is null</code></td><td>Write &quot;x&quot;.equals(s), which is safe when s is null.</td></tr></tbody></table></div></section>
+<section class="card"><h2>Viva questions</h2><details class="qa"><summary>What does compareTo() return?</summary><p>0 if equal, a negative number if the first string comes earlier, and a positive number if it comes later.</p></details><details class="qa"><summary>Why can == give false for equal strings?</summary><p>Because it compares references, and two objects can hold the same text.</p></details><details class="qa"><summary>Which method ignores case while comparing?</summary><p>equalsIgnoreCase() and compareToIgnoreCase().</p></details><details class="qa"><summary>Is compareTo() case-sensitive?</summary><p>Yes; capital letters have smaller codes than small letters.</p></details></section>
+<nav class="pn" aria-label="Previous and next"><a class="prev" href="lab-a11.html"><span>← Previous</span>Practical A11: Demonstrating String Immutability</a><a class="next" href="lab-a13.html"><span>Next →</span>Practical A13: String Concatenation</a></nav>
+</main>
+<footer class="foot"><div class="wrap">
+<p>Appendix to <em>Fundamentals of Java Programming</em> by Dr. Puneet Kumar.</p>
+<p class="small">Programs run in your own browser. Nothing you type is sent to any server.</p>
+</div></footer>
+<script src="assets/site.js"></script><script src="assets/runner.js"></script>
+</body>
+</html>

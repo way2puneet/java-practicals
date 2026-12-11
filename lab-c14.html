@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Practical C14: Thread Priorities · Java Practicals</title>
+<meta name="description" content="To set the priorities of threads with setPriority(), read them with getPriority(), and observe that priority is only a hint to the scheduler.">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap top-in">
+    <a class="brand" href="index.html"><span class="logo" aria-hidden="true">J</span><span>Java Practicals</span></a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav id="nav" class="nav"><a href="index.html">Home</a><a href="setup.html">Setup</a><a href="chapters.html">Programs</a><a href="labs.html" aria-current=page>Lab Practicals</a><a href="compiler.html">Compiler</a><a href="downloads.html">Downloads</a></nav>
+    <form class="search" role="search" action="search.html">
+      <input type="search" name="q" placeholder="Search programs…" aria-label="Search programs" autocomplete="off">
+      <div class="search-pop" hidden></div>
+    </form>
+  </div>
+</header>
+<main id="main" class="wrap">
+<p class="crumbs"><a href="labs.html">Lab Practicals</a> › <a href="labs.html#sec-c">Section C</a></p>
+<p class="kicker">Section C · Exception Handling and Multithreading</p>
+<h1><span class="num">Practical C14</span> Thread Priorities</h1>
+<p class="chips"><span class="chip lab">Syllabus-based practical</span> <span class="chip ok">Runs in browser</span> <span class="chip">Output varies</span></p>
+<p class="note">This practical is based on the topic “Setting and retrieving thread priorities” of the GNDU syllabus. It was prepared for this website and is not an official list issued by the university.</p>
+<section class="card"><h2>Aim</h2><p>To set the priorities of threads with setPriority(), read them with getPriority(), and observe that priority is only a hint to the scheduler.</p><h2>Requirements</h2><ul><li>A computer with Windows 10/11, Linux or macOS</li><li>Eclipse Temurin JDK 25 LTS (any JDK 8 or later works)</li><li>Visual Studio Code with the Extension Pack for Java, or any text editor and the Command Prompt</li></ul></section>
+<section class="card"><h2>Program</h2><div class="codebox"><div class="pane" data-pane="0"><div class="code-head"><span class="fname">PriorityDemo.java</span><span class="btns"><button type="button" class="btn sm" data-copy>Copy</button><button type="button" class="btn sm" data-download="PriorityDemo.java">Download</button></span></div><pre class="code"><code><span class="kd">class</span> <span class="nc">Worker</span><span class="w"> </span><span class="kd">extends</span><span class="w"> </span><span class="n">Thread</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kt">long</span><span class="w"> </span><span class="n">count</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="w">    </span><span class="kd">volatile</span><span class="w"> </span><span class="kt">boolean</span><span class="w"> </span><span class="n">running</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">true</span><span class="p">;</span>
+<span class="w">    </span><span class="n">Worker</span><span class="p">(</span><span class="n">String</span><span class="w"> </span><span class="n">name</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="kd">super</span><span class="p">(</span><span class="n">name</span><span class="p">);</span><span class="w"> </span><span class="p">}</span>
+<span class="w">    </span><span class="kd">public</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">run</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">while</span><span class="w"> </span><span class="p">(</span><span class="n">running</span><span class="p">)</span><span class="w"> </span><span class="n">count</span><span class="o">++</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+
+<span class="kd">public</span><span class="w"> </span><span class="kd">class</span> <span class="nc">PriorityDemo</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">public</span><span class="w"> </span><span class="kd">static</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">main</span><span class="p">(</span><span class="n">String</span><span class="o">[]</span><span class="w"> </span><span class="n">args</span><span class="p">)</span><span class="w"> </span><span class="kd">throws</span><span class="w"> </span><span class="n">InterruptedException</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">Worker</span><span class="w"> </span><span class="n">low</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">Worker</span><span class="p">(</span><span class="s">"Low"</span><span class="p">);</span>
+<span class="w">        </span><span class="n">Worker</span><span class="w"> </span><span class="n">high</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">Worker</span><span class="p">(</span><span class="s">"High"</span><span class="p">);</span>
+<span class="w">        </span><span class="n">low</span><span class="p">.</span><span class="na">setPriority</span><span class="p">(</span><span class="n">Thread</span><span class="p">.</span><span class="na">MIN_PRIORITY</span><span class="p">);</span>
+<span class="w">        </span><span class="n">high</span><span class="p">.</span><span class="na">setPriority</span><span class="p">(</span><span class="n">Thread</span><span class="p">.</span><span class="na">MAX_PRIORITY</span><span class="p">);</span>
+<span class="w">        </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="n">low</span><span class="p">.</span><span class="na">getName</span><span class="p">()</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="s">" priority  : "</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">low</span><span class="p">.</span><span class="na">getPriority</span><span class="p">());</span>
+<span class="w">        </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="n">high</span><span class="p">.</span><span class="na">getName</span><span class="p">()</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="s">" priority : "</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">high</span><span class="p">.</span><span class="na">getPriority</span><span class="p">());</span>
+<span class="w">        </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="s">"main priority : "</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">Thread</span><span class="p">.</span><span class="na">currentThread</span><span class="p">().</span><span class="na">getPriority</span><span class="p">());</span>
+<span class="w">        </span><span class="n">low</span><span class="p">.</span><span class="na">start</span><span class="p">();</span>
+<span class="w">        </span><span class="n">high</span><span class="p">.</span><span class="na">start</span><span class="p">();</span>
+<span class="w">        </span><span class="n">Thread</span><span class="p">.</span><span class="na">sleep</span><span class="p">(</span><span class="mi">500</span><span class="p">);</span>
+<span class="w">        </span><span class="n">low</span><span class="p">.</span><span class="na">running</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">false</span><span class="p">;</span>
+<span class="w">        </span><span class="n">high</span><span class="p">.</span><span class="na">running</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">false</span><span class="p">;</span>
+<span class="w">        </span><span class="n">low</span><span class="p">.</span><span class="na">join</span><span class="p">();</span>
+<span class="w">        </span><span class="n">high</span><span class="p">.</span><span class="na">join</span><span class="p">();</span>
+<span class="w">        </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="s">"Both threads stopped; counts depend on the OS:"</span><span class="p">);</span>
+<span class="w">        </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="s">"High count &gt; Low count? "</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="p">(</span><span class="n">high</span><span class="p">.</span><span class="na">count</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">low</span><span class="p">.</span><span class="na">count</span><span class="p">));</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre><textarea class="raw" hidden readonly>class Worker extends Thread {
+    long count = 0;
+    volatile boolean running = true;
+    Worker(String name) { super(name); }
+    public void run() {
+        while (running) count++;
+    }
+}
+
+public class PriorityDemo {
+    public static void main(String[] args) throws InterruptedException {
+        Worker low = new Worker(&quot;Low&quot;);
+        Worker high = new Worker(&quot;High&quot;);
+        low.setPriority(Thread.MIN_PRIORITY);
+        high.setPriority(Thread.MAX_PRIORITY);
+        System.out.println(low.getName() + &quot; priority  : &quot; + low.getPriority());
+        System.out.println(high.getName() + &quot; priority : &quot; + high.getPriority());
+        System.out.println(&quot;main priority : &quot; + Thread.currentThread().getPriority());
+        low.start();
+        high.start();
+        Thread.sleep(500);
+        low.running = false;
+        high.running = false;
+        low.join();
+        high.join();
+        System.out.println(&quot;Both threads stopped; counts depend on the OS:&quot;);
+        System.out.println(&quot;High count &gt; Low count? &quot; + (high.count &gt; low.count));
+    }
+}
+</textarea></div></div></section>
+<section class="card"><h2>Output</h2><p class="muted small">Actual output of the program, compiled and run with a real JDK while this website was being prepared.</p><div class="outbox"><pre class="out">Low priority  : 1
+High priority : 10
+main priority : 5
+Both threads stopped; counts depend on the OS:
+High count &gt; Low count? true
+</pre></div><p class="note">The order of the lines (and any timing values) depends on how the operating system schedules the threads, so your output may be different from this run and from the book. Run it a few times and compare.</p></section>
+<section class="card"><h2>Explanation</h2><ul><li>Priorities range from 1 (MIN_PRIORITY) to 10 (MAX_PRIORITY); a new thread gets the priority of its creator, normally 5.</li><li>Each worker counts as fast as it can for half a second. On many systems both threads get their own CPU core, so the higher priority may make little or no difference. Priority is a request to the operating system, not a guarantee.</li></ul></section>
+<section class="card runner" data-runner='{&quot;id&quot;: &quot;lab-c14&quot;, &quot;main&quot;: &quot;PriorityDemo&quot;, &quot;files&quot;: {&quot;PriorityDemo.java&quot;: &quot;class Worker extends Thread {\n    long count = 0;\n    volatile boolean running = true;\n    Worker(String name) { super(name); }\n    public void run() {\n        while (running) count++;\n    }\n}\n\npublic class PriorityDemo {\n    public static void main(String[] args) throws InterruptedException {\n        Worker low = new Worker(\&quot;Low\&quot;);\n        Worker high = new Worker(\&quot;High\&quot;);\n        low.setPriority(Thread.MIN_PRIORITY);\n        high.setPriority(Thread.MAX_PRIORITY);\n        System.out.println(low.getName() + \&quot; priority  : \&quot; + low.getPriority());\n        System.out.println(high.getName() + \&quot; priority : \&quot; + high.getPriority());\n        System.out.println(\&quot;main priority : \&quot; + Thread.currentThread().getPriority());\n        low.start();\n        high.start();\n        Thread.sleep(500);\n        low.running = false;\n        high.running = false;\n        low.join();\n        high.join();\n        System.out.println(\&quot;Both threads stopped; counts depend on the OS:\&quot;);\n        System.out.println(\&quot;High count &gt; Low count? \&quot; + (high.count &gt; low.count));\n    }\n}\n&quot;}, &quot;args&quot;: [], &quot;stdin&quot;: &quot;&quot;, &quot;inputs&quot;: {}, &quot;outputs&quot;: []}'>
+<h2 id="run">Run it yourself</h2>
+<p class="muted small">The program is compiled and run by a real Java compiler (javac) and Java virtual machine inside your browser. You can edit the code before running it. The first run takes a few seconds while Java loads.</p>
+<div class="editor"></div>
+<details class="opts">
+<summary>Program input</summary>
+<label class="lbl">Command-line arguments</label>
+<input class="io" data-args type="text" value="" placeholder="for example: Simran BCA" spellcheck="false">
+<label class="lbl">Keyboard input (System.in)</label>
+<p class="muted small">Leave empty if the program does not read from the keyboard.</p>
+<textarea class="io" data-stdin rows="2" spellcheck="false"></textarea>
+
+</details>
+<div class="run-bar">
+<button type="button" class="btn primary" data-run>Run Program</button>
+<button type="button" class="btn" data-reset>Reset code</button>
+<span class="status" role="status" aria-live="polite"></span>
+</div>
+<div class="term-wrap" hidden><div class="out-title">Output</div><pre class="term"></pre><div class="files-out"></div></div>
+</section>
+<section class="card"><h2>Compile and run on your computer</h2><p>Save the file(s) in one folder with exactly the names shown above, open a terminal in that folder and type:</p><pre class="plain">javac PriorityDemo.java
+java PriorityDemo</pre><p class="muted small">See <a href="setup.html">Setup</a> to install the JDK and Visual Studio Code.</p></section>
+<section class="card"><h2>Common errors</h2><div class="tablewrap"><table><thead><tr><th>Error or problem</th><th>How to fix it</th></tr></thead><tbody><tr><td><code>java.lang.IllegalArgumentException</code></td><td>setPriority() accepts only values from 1 to 10.</td></tr><tr><td><code>Relying on priority for correct results</code></td><td>Use join(), synchronization or other coordination instead.</td></tr></tbody></table></div></section>
+<section class="card"><h2>Viva questions</h2><details class="qa"><summary>What are MIN_PRIORITY, NORM_PRIORITY and MAX_PRIORITY?</summary><p>1, 5 and 10.</p></details><details class="qa"><summary>Does a higher priority guarantee earlier execution?</summary><p>No; it only influences the scheduler.</p></details><details class="qa"><summary>What is the priority of the main thread?</summary><p>5.</p></details><details class="qa"><summary>Why is running declared volatile?</summary><p>So that the change made by main() is seen immediately by the worker threads.</p></details></section>
+<nav class="pn" aria-label="Previous and next"><a class="prev" href="lab-c13.html"><span>← Previous</span>Practical C13: Waiting for Threads with join()</a><a class="next" href="lab-d1.html"><span>Next →</span>Practical D1: Reading a File with FileInputStream</a></nav>
+</main>
+<footer class="foot"><div class="wrap">
+<p>Appendix to <em>Fundamentals of Java Programming</em> by Dr. Puneet Kumar.</p>
+<p class="small">Programs run in your own browser. Nothing you type is sent to any server.</p>
+</div></footer>
+<script src="assets/site.js"></script><script src="assets/runner.js"></script>
+</body>
+</html>

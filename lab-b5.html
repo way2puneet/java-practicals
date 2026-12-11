@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Practical B5: Uses of the this Keyword · Java Practicals</title>
+<meta name="description" content="To use this to refer to instance variables hidden by parameters, to call another constructor, to return the current object for method chaining, and to pass the current object.">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap top-in">
+    <a class="brand" href="index.html"><span class="logo" aria-hidden="true">J</span><span>Java Practicals</span></a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav id="nav" class="nav"><a href="index.html">Home</a><a href="setup.html">Setup</a><a href="chapters.html">Programs</a><a href="labs.html" aria-current=page>Lab Practicals</a><a href="compiler.html">Compiler</a><a href="downloads.html">Downloads</a></nav>
+    <form class="search" role="search" action="search.html">
+      <input type="search" name="q" placeholder="Search programs…" aria-label="Search programs" autocomplete="off">
+      <div class="search-pop" hidden></div>
+    </form>
+  </div>
+</header>
+<main id="main" class="wrap">
+<p class="crumbs"><a href="labs.html">Lab Practicals</a> › <a href="labs.html#sec-b">Section B</a></p>
+<p class="kicker">Section B · Classes and Inheritance</p>
+<h1><span class="num">Practical B5</span> Uses of the this Keyword</h1>
+<p class="chips"><span class="chip lab">Syllabus-based practical</span> <span class="chip ok">Runs in browser</span></p>
+<p class="note">This practical is based on the topic “Use of the this keyword” of the GNDU syllabus. It was prepared for this website and is not an official list issued by the university.</p>
+<section class="card"><h2>Aim</h2><p>To use this to refer to instance variables hidden by parameters, to call another constructor, to return the current object for method chaining, and to pass the current object.</p><h2>Requirements</h2><ul><li>A computer with Windows 10/11, Linux or macOS</li><li>Eclipse Temurin JDK 25 LTS (any JDK 8 or later works)</li><li>Visual Studio Code with the Extension Pack for Java, or any text editor and the Command Prompt</li></ul></section>
+<section class="card"><h2>Program</h2><div class="codebox"><div class="pane" data-pane="0"><div class="code-head"><span class="fname">ThisUses.java</span><span class="btns"><button type="button" class="btn sm" data-copy>Copy</button><button type="button" class="btn sm" data-download="ThisUses.java">Download</button></span></div><pre class="code"><code><span class="kd">class</span> <span class="nc">Item</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">String</span><span class="w"> </span><span class="n">name</span><span class="p">;</span>
+<span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">qty</span><span class="p">;</span>
+<span class="w">    </span><span class="kt">double</span><span class="w"> </span><span class="n">price</span><span class="p">;</span>
+
+<span class="w">    </span><span class="n">Item</span><span class="p">(</span><span class="n">String</span><span class="w"> </span><span class="n">name</span><span class="p">,</span><span class="w"> </span><span class="kt">double</span><span class="w"> </span><span class="n">price</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">this</span><span class="p">(</span><span class="n">name</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="n">price</span><span class="p">);</span><span class="w">                 </span><span class="c1">// call another constructor</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">    </span><span class="n">Item</span><span class="p">(</span><span class="n">String</span><span class="w"> </span><span class="n">name</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">qty</span><span class="p">,</span><span class="w"> </span><span class="kt">double</span><span class="w"> </span><span class="n">price</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">this</span><span class="p">.</span><span class="na">name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">name</span><span class="p">;</span><span class="w">                     </span><span class="c1">// field = parameter</span>
+<span class="w">        </span><span class="k">this</span><span class="p">.</span><span class="na">qty</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">qty</span><span class="p">;</span>
+<span class="w">        </span><span class="k">this</span><span class="p">.</span><span class="na">price</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">price</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">    </span><span class="n">Item</span><span class="w"> </span><span class="nf">addQty</span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">n</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">qty</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="n">n</span><span class="p">;</span>
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="k">this</span><span class="p">;</span><span class="w">                          </span><span class="c1">// return current object</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">    </span><span class="kt">void</span><span class="w"> </span><span class="nf">printBill</span><span class="p">(</span><span class="n">Printer</span><span class="w"> </span><span class="n">p</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">p</span><span class="p">.</span><span class="na">print</span><span class="p">(</span><span class="k">this</span><span class="p">);</span><span class="w">                        </span><span class="c1">// pass current object</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+
+<span class="kd">class</span> <span class="nc">Printer</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kt">void</span><span class="w"> </span><span class="nf">print</span><span class="p">(</span><span class="n">Item</span><span class="w"> </span><span class="n">i</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">printf</span><span class="p">(</span><span class="s">"%-8s x%d = Rs. %.2f%n"</span><span class="p">,</span><span class="w"> </span><span class="n">i</span><span class="p">.</span><span class="na">name</span><span class="p">,</span><span class="w"> </span><span class="n">i</span><span class="p">.</span><span class="na">qty</span><span class="p">,</span><span class="w"> </span><span class="n">i</span><span class="p">.</span><span class="na">qty</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">i</span><span class="p">.</span><span class="na">price</span><span class="p">);</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+
+<span class="kd">public</span><span class="w"> </span><span class="kd">class</span> <span class="nc">ThisUses</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">public</span><span class="w"> </span><span class="kd">static</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">main</span><span class="p">(</span><span class="n">String</span><span class="o">[]</span><span class="w"> </span><span class="n">args</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">Printer</span><span class="w"> </span><span class="n">p</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">Printer</span><span class="p">();</span>
+<span class="w">        </span><span class="n">Item</span><span class="w"> </span><span class="n">pen</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">Item</span><span class="p">(</span><span class="s">"Pen"</span><span class="p">,</span><span class="w"> </span><span class="mf">15.0</span><span class="p">);</span>
+<span class="w">        </span><span class="n">pen</span><span class="p">.</span><span class="na">addQty</span><span class="p">(</span><span class="mi">2</span><span class="p">).</span><span class="na">addQty</span><span class="p">(</span><span class="mi">3</span><span class="p">).</span><span class="na">printBill</span><span class="p">(</span><span class="n">p</span><span class="p">);</span>
+<span class="w">        </span><span class="k">new</span><span class="w"> </span><span class="n">Item</span><span class="p">(</span><span class="s">"Notebook"</span><span class="p">,</span><span class="w"> </span><span class="mi">4</span><span class="p">,</span><span class="w"> </span><span class="mf">42.5</span><span class="p">).</span><span class="na">printBill</span><span class="p">(</span><span class="n">p</span><span class="p">);</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre><textarea class="raw" hidden readonly>class Item {
+    String name;
+    int qty;
+    double price;
+
+    Item(String name, double price) {
+        this(name, 1, price);                 // call another constructor
+    }
+    Item(String name, int qty, double price) {
+        this.name = name;                     // field = parameter
+        this.qty = qty;
+        this.price = price;
+    }
+    Item addQty(int n) {
+        qty += n;
+        return this;                          // return current object
+    }
+    void printBill(Printer p) {
+        p.print(this);                        // pass current object
+    }
+}
+
+class Printer {
+    void print(Item i) {
+        System.out.printf(&quot;%-8s x%d = Rs. %.2f%n&quot;, i.name, i.qty, i.qty * i.price);
+    }
+}
+
+public class ThisUses {
+    public static void main(String[] args) {
+        Printer p = new Printer();
+        Item pen = new Item(&quot;Pen&quot;, 15.0);
+        pen.addQty(2).addQty(3).printBill(p);
+        new Item(&quot;Notebook&quot;, 4, 42.5).printBill(p);
+    }
+}
+</textarea></div></div></section>
+<section class="card"><h2>Output</h2><p class="muted small">Actual output of the program, compiled and run with a real JDK while this website was being prepared.</p><div class="outbox"><pre class="out">Pen      x6 = Rs. 90.00
+Notebook x4 = Rs. 170.00
+</pre></div></section>
+<section class="card"><h2>Explanation</h2><ul><li>this.name = name; stores the parameter in the field of the same name, which the parameter would otherwise hide.</li><li>this(name, 1, price) calls the three-parameter constructor; it must be the first statement.</li><li>addQty() returns this, so calls can be chained: pen.addQty(2).addQty(3) gives a quantity of 6.</li><li>p.print(this) hands the current object to another class.</li></ul></section>
+<section class="card runner" data-runner='{&quot;id&quot;: &quot;lab-b5&quot;, &quot;main&quot;: &quot;ThisUses&quot;, &quot;files&quot;: {&quot;ThisUses.java&quot;: &quot;class Item {\n    String name;\n    int qty;\n    double price;\n\n    Item(String name, double price) {\n        this(name, 1, price);                 // call another constructor\n    }\n    Item(String name, int qty, double price) {\n        this.name = name;                     // field = parameter\n        this.qty = qty;\n        this.price = price;\n    }\n    Item addQty(int n) {\n        qty += n;\n        return this;                          // return current object\n    }\n    void printBill(Printer p) {\n        p.print(this);                        // pass current object\n    }\n}\n\nclass Printer {\n    void print(Item i) {\n        System.out.printf(\&quot;%-8s x%d = Rs. %.2f%n\&quot;, i.name, i.qty, i.qty * i.price);\n    }\n}\n\npublic class ThisUses {\n    public static void main(String[] args) {\n        Printer p = new Printer();\n        Item pen = new Item(\&quot;Pen\&quot;, 15.0);\n        pen.addQty(2).addQty(3).printBill(p);\n        new Item(\&quot;Notebook\&quot;, 4, 42.5).printBill(p);\n    }\n}\n&quot;}, &quot;args&quot;: [], &quot;stdin&quot;: &quot;&quot;, &quot;inputs&quot;: {}, &quot;outputs&quot;: []}'>
+<h2 id="run">Run it yourself</h2>
+<p class="muted small">The program is compiled and run by a real Java compiler (javac) and Java virtual machine inside your browser. You can edit the code before running it. The first run takes a few seconds while Java loads.</p>
+<div class="editor"></div>
+<details class="opts">
+<summary>Program input</summary>
+<label class="lbl">Command-line arguments</label>
+<input class="io" data-args type="text" value="" placeholder="for example: Simran BCA" spellcheck="false">
+<label class="lbl">Keyboard input (System.in)</label>
+<p class="muted small">Leave empty if the program does not read from the keyboard.</p>
+<textarea class="io" data-stdin rows="2" spellcheck="false"></textarea>
+
+</details>
+<div class="run-bar">
+<button type="button" class="btn primary" data-run>Run Program</button>
+<button type="button" class="btn" data-reset>Reset code</button>
+<span class="status" role="status" aria-live="polite"></span>
+</div>
+<div class="term-wrap" hidden><div class="out-title">Output</div><pre class="term"></pre><div class="files-out"></div></div>
+</section>
+<section class="card"><h2>Compile and run on your computer</h2><p>Save the file(s) in one folder with exactly the names shown above, open a terminal in that folder and type:</p><pre class="plain">javac ThisUses.java
+java ThisUses</pre><p class="muted small">See <a href="setup.html">Setup</a> to install the JDK and Visual Studio Code.</p></section>
+<section class="card"><h2>Common errors</h2><div class="tablewrap"><table><thead><tr><th>Error or problem</th><th>How to fix it</th></tr></thead><tbody><tr><td><code>error: call to this must be first statement in constructor</code></td><td>Move this(...) to the first line of the constructor.</td></tr><tr><td><code>Fields stay 0/null</code></td><td>Without this., name = name; assigns the parameter to itself.</td></tr></tbody></table></div></section>
+<section class="card"><h2>Viva questions</h2><details class="qa"><summary>What does this refer to?</summary><p>The current object — the object on which the method or constructor is working.</p></details><details class="qa"><summary>Can this be used inside a static method?</summary><p>No, because a static method does not belong to any object.</p></details><details class="qa"><summary>What is constructor chaining?</summary><p>One constructor calling another of the same class with this(...).</p></details><details class="qa"><summary>Why return this from a method?</summary><p>To allow method chaining.</p></details></section>
+<nav class="pn" aria-label="Previous and next"><a class="prev" href="lab-b4.html"><span>← Previous</span>Practical B4: Default and Parameterized Constructors</a><a class="next" href="lab-b6.html"><span>Next →</span>Practical B6: Constructor Overloading</a></nav>
+</main>
+<footer class="foot"><div class="wrap">
+<p>Appendix to <em>Fundamentals of Java Programming</em> by Dr. Puneet Kumar.</p>
+<p class="small">Programs run in your own browser. Nothing you type is sent to any server.</p>
+</div></footer>
+<script src="assets/site.js"></script><script src="assets/runner.js"></script>
+</body>
+</html>

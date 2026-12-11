@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Practical A1: Structure of a Java Program · Java Practicals</title>
+<meta name="description" content="To write a Java program that contains every section of the general structure of a Java program and to identify each section.">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap top-in">
+    <a class="brand" href="index.html"><span class="logo" aria-hidden="true">J</span><span>Java Practicals</span></a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav id="nav" class="nav"><a href="index.html">Home</a><a href="setup.html">Setup</a><a href="chapters.html">Programs</a><a href="labs.html" aria-current=page>Lab Practicals</a><a href="compiler.html">Compiler</a><a href="downloads.html">Downloads</a></nav>
+    <form class="search" role="search" action="search.html">
+      <input type="search" name="q" placeholder="Search programs…" aria-label="Search programs" autocomplete="off">
+      <div class="search-pop" hidden></div>
+    </form>
+  </div>
+</header>
+<main id="main" class="wrap">
+<p class="crumbs"><a href="labs.html">Lab Practicals</a> › <a href="labs.html#sec-a">Section A</a></p>
+<p class="kicker">Section A · Java Basics, OOP Concepts and Strings</p>
+<h1><span class="num">Practical A1</span> Structure of a Java Program</h1>
+<p class="chips"><span class="chip lab">Syllabus-based practical</span> <span class="chip ok">Runs in browser</span></p>
+<p class="note">This practical is based on the topic “Structure of a Java program” of the GNDU syllabus. It was prepared for this website and is not an official list issued by the university.</p>
+<section class="card"><h2>Aim</h2><p>To write a Java program that contains every section of the general structure of a Java program and to identify each section.</p><h2>Requirements</h2><ul><li>A computer with Windows 10/11, Linux or macOS</li><li>Eclipse Temurin JDK 25 LTS (any JDK 8 or later works)</li><li>Visual Studio Code with the Extension Pack for Java, or any text editor and the Command Prompt</li></ul></section>
+<section class="card"><h2>Program</h2><div class="codebox"><div class="tabs" role="tablist"><button type="button" role="tab" data-tab="0" aria-selected="true">college/Info.java</button><button type="button" role="tab" data-tab="1" aria-selected="false">StructureDemo.java</button></div><div class="pane" data-pane="0"><div class="code-head"><span class="fname">college/Info.java</span><span class="btns"><button type="button" class="btn sm" data-copy>Copy</button><button type="button" class="btn sm" data-download="Info.java">Download</button></span></div><pre class="code"><code><span class="kn">package</span><span class="w"> </span><span class="nn">college</span><span class="p">;</span><span class="w">                       </span><span class="c1">// package statement</span>
+
+<span class="kd">public</span><span class="w"> </span><span class="kd">class</span> <span class="nc">Info</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">public</span><span class="w"> </span><span class="kd">static</span><span class="w"> </span><span class="n">String</span><span class="w"> </span><span class="nf">name</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="s">"Govt. College for Girls, Ludhiana"</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre><textarea class="raw" hidden readonly>package college;                       // package statement
+
+public class Info {
+    public static String name() {
+        return &quot;Govt. College for Girls, Ludhiana&quot;;
+    }
+}
+</textarea></div><div class="pane" data-pane="1" hidden><div class="code-head"><span class="fname">StructureDemo.java</span><span class="btns"><button type="button" class="btn sm" data-copy>Copy</button><button type="button" class="btn sm" data-download="StructureDemo.java">Download</button></span></div><pre class="code"><code><span class="cm">/*</span>
+<span class="cm"> * Documentation section</span>
+<span class="cm"> * Program : StructureDemo</span>
+<span class="cm"> * Purpose : Show every part of a Java program</span>
+<span class="cm"> */</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">college.Info</span><span class="p">;</span><span class="w">                   </span><span class="c1">// import section</span>
+
+<span class="kd">interface</span> <span class="nc">Greeting</span><span class="w"> </span><span class="p">{</span><span class="w">                   </span><span class="c1">// interface section</span>
+<span class="w">    </span><span class="kt">void</span><span class="w"> </span><span class="nf">greet</span><span class="p">();</span>
+<span class="p">}</span>
+
+<span class="kd">class</span> <span class="nc">Department</span><span class="w"> </span><span class="kd">implements</span><span class="w"> </span><span class="n">Greeting</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="c1">// class definitions</span>
+<span class="w">    </span><span class="kd">public</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">greet</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="s">"Welcome to the Department of Computer Science"</span><span class="p">);</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+
+<span class="kd">public</span><span class="w"> </span><span class="kd">class</span> <span class="nc">StructureDemo</span><span class="w"> </span><span class="p">{</span><span class="w">           </span><span class="c1">// main class</span>
+<span class="w">    </span><span class="kd">public</span><span class="w"> </span><span class="kd">static</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">main</span><span class="p">(</span><span class="n">String</span><span class="o">[]</span><span class="w"> </span><span class="n">args</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="n">Info</span><span class="p">.</span><span class="na">name</span><span class="p">());</span>
+<span class="w">        </span><span class="k">new</span><span class="w"> </span><span class="n">Department</span><span class="p">().</span><span class="na">greet</span><span class="p">();</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre><textarea class="raw" hidden readonly>/*
+ * Documentation section
+ * Program : StructureDemo
+ * Purpose : Show every part of a Java program
+ */
+import college.Info;                   // import section
+
+interface Greeting {                   // interface section
+    void greet();
+}
+
+class Department implements Greeting { // class definitions
+    public void greet() {
+        System.out.println(&quot;Welcome to the Department of Computer Science&quot;);
+    }
+}
+
+public class StructureDemo {           // main class
+    public static void main(String[] args) {
+        System.out.println(Info.name());
+        new Department().greet();
+    }
+}
+</textarea></div></div></section>
+<section class="card"><h2>Output</h2><p class="muted small">Actual output of the program, compiled and run with a real JDK while this website was being prepared.</p><div class="outbox"><pre class="out">Govt. College for Girls, Ludhiana
+Welcome to the Department of Computer Science
+</pre></div></section>
+<section class="card"><h2>Explanation</h2><ul><li>Documentation section: the comment at the top describes the program.</li><li>Package statement: college/Info.java begins with package college;, so its class belongs to the package college and is kept in a folder of that name.</li><li>Import section: import college.Info; lets StructureDemo use the class Info by its short name.</li><li>Interface section, class definitions and the main class: Greeting is an interface, Department implements it, and StructureDemo holds main(), where execution begins.</li></ul></section>
+<section class="card runner" data-runner='{&quot;id&quot;: &quot;lab-a1&quot;, &quot;main&quot;: &quot;StructureDemo&quot;, &quot;files&quot;: {&quot;college/Info.java&quot;: &quot;package college;                       // package statement\n\npublic class Info {\n    public static String name() {\n        return \&quot;Govt. College for Girls, Ludhiana\&quot;;\n    }\n}\n&quot;, &quot;StructureDemo.java&quot;: &quot;/*\n * Documentation section\n * Program : StructureDemo\n * Purpose : Show every part of a Java program\n */\nimport college.Info;                   // import section\n\ninterface Greeting {                   // interface section\n    void greet();\n}\n\nclass Department implements Greeting { // class definitions\n    public void greet() {\n        System.out.println(\&quot;Welcome to the Department of Computer Science\&quot;);\n    }\n}\n\npublic class StructureDemo {           // main class\n    public static void main(String[] args) {\n        System.out.println(Info.name());\n        new Department().greet();\n    }\n}\n&quot;}, &quot;args&quot;: [], &quot;stdin&quot;: &quot;&quot;, &quot;inputs&quot;: {}, &quot;outputs&quot;: []}'>
+<h2 id="run">Run it yourself</h2>
+<p class="muted small">The program is compiled and run by a real Java compiler (javac) and Java virtual machine inside your browser. You can edit the code before running it. The first run takes a few seconds while Java loads.</p>
+<div class="editor"></div>
+<details class="opts">
+<summary>Program input</summary>
+<label class="lbl">Command-line arguments</label>
+<input class="io" data-args type="text" value="" placeholder="for example: Simran BCA" spellcheck="false">
+<label class="lbl">Keyboard input (System.in)</label>
+<p class="muted small">Leave empty if the program does not read from the keyboard.</p>
+<textarea class="io" data-stdin rows="2" spellcheck="false"></textarea>
+
+</details>
+<div class="run-bar">
+<button type="button" class="btn primary" data-run>Run Program</button>
+<button type="button" class="btn" data-reset>Reset code</button>
+<span class="status" role="status" aria-live="polite"></span>
+</div>
+<div class="term-wrap" hidden><div class="out-title">Output</div><pre class="term"></pre><div class="files-out"></div></div>
+</section>
+<section class="card"><h2>Compile and run on your computer</h2><p>Save the file(s) in one folder with exactly the names shown above, open a terminal in that folder and type:</p><pre class="plain">javac college/Info.java StructureDemo.java
+java StructureDemo</pre><p class="muted small">See <a href="setup.html">Setup</a> to install the JDK and Visual Studio Code.</p></section>
+<section class="card"><h2>Common errors</h2><div class="tablewrap"><table><thead><tr><th>Error or problem</th><th>How to fix it</th></tr></thead><tbody><tr><td><code>error: class Info is public, should be declared in a file named Info.java</code></td><td>The name of a public class must match the file name exactly, including capital letters.</td></tr><tr><td><code>error: package college does not exist</code></td><td>Info.java must be inside a folder named college, and javac must be run from the folder that contains college.</td></tr></tbody></table></div></section>
+<section class="card"><h2>Viva questions</h2><details class="qa"><summary>Which sections of a Java program are compulsory?</summary><p>Only the class definition containing main() is compulsory for a program that is run; the documentation, package, import and interface sections are optional.</p></details><details class="qa"><summary>Where is the package statement written?</summary><p>It must be the first statement of the file; only comments may come before it.</p></details><details class="qa"><summary>Why is main() declared static?</summary><p>So that the JVM can call it without creating an object of the class.</p></details><details class="qa"><summary>How many public classes can a source file contain?</summary><p>At most one, and the file must be named after it.</p></details></section>
+<nav class="pn" aria-label="Previous and next"><a class="prev" href="e10-2.html"><span>← Previous</span>Exercise E10.2: Write programs in Java to insert, retrieve, update and delete the records of a table. Differentiate between Statement and PreparedStatement.</a><a class="next" href="lab-a2.html"><span>Next →</span>Practical A2: Compiling and Running a Program with Command-Line Arguments</a></nav>
+</main>
+<footer class="foot"><div class="wrap">
+<p>Appendix to <em>Fundamentals of Java Programming</em> by Dr. Puneet Kumar.</p>
+<p class="small">Programs run in your own browser. Nothing you type is sent to any server.</p>
+</div></footer>
+<script src="assets/site.js"></script><script src="assets/runner.js"></script>
+</body>
+</html>

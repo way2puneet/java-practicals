@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Exercise E6.2: Write a program in Java to create a multilevel hierarchy of three classes, and explain the order in which the constructors are executed. · Java Practicals</title>
+<meta name="description" content="Write a program in Java to create a multilevel hierarchy of three classes, and explain the order in which the constructors are executed.">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap top-in">
+    <a class="brand" href="index.html"><span class="logo" aria-hidden="true">J</span><span>Java Practicals</span></a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav id="nav" class="nav"><a href="index.html">Home</a><a href="setup.html">Setup</a><a href="chapters.html" aria-current=page>Programs</a><a href="labs.html">Lab Practicals</a><a href="compiler.html">Compiler</a><a href="downloads.html">Downloads</a></nav>
+    <form class="search" role="search" action="search.html">
+      <input type="search" name="q" placeholder="Search programs…" aria-label="Search programs" autocomplete="off">
+      <div class="search-pop" hidden></div>
+    </form>
+  </div>
+</header>
+<main id="main" class="wrap">
+<p class="crumbs"><a href="chapters.html">Chapter Programs</a> › <a href="ch06.html">Chapter 6</a></p>
+<p class="kicker">Chapter 6 · Inheritance</p>
+<h1><span class="num">Exercise E6.2</span> Write a program in Java to create a multilevel hierarchy of three classes, and explain the order in which the constructors are executed.</h1>
+<p class="chips"><span class="chip">Exercise solution · website only</span> <span class="chip ok">Runs in browser</span></p>
+<p class="note">Solution to an end-of-chapter question (Q5 (Long Answer)) of Chapter 6. It is a model answer written for this website; other correct solutions are possible.</p>
+<section class="card"><h2>Aim</h2><p>Write a program in Java to create a multilevel hierarchy of three classes, and explain the order in which the constructors are executed.</p></section>
+<section class="card"><h2>Program</h2><div class="codebox"><div class="pane" data-pane="0"><div class="code-head"><span class="fname">ThreeLevels.java</span><span class="btns"><button type="button" class="btn sm" data-copy>Copy</button><button type="button" class="btn sm" data-download="ThreeLevels.java">Download</button></span></div><pre class="code"><code><span class="kd">class</span> <span class="nc">Vehicle</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">Vehicle</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="s">"1. Vehicle constructor"</span><span class="p">);</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+
+<span class="kd">class</span> <span class="nc">Car</span><span class="w"> </span><span class="kd">extends</span><span class="w"> </span><span class="n">Vehicle</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">Car</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="s">"2. Car constructor"</span><span class="p">);</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+
+<span class="kd">class</span> <span class="nc">ElectricCar</span><span class="w"> </span><span class="kd">extends</span><span class="w"> </span><span class="n">Car</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">ElectricCar</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="s">"3. ElectricCar constructor"</span><span class="p">);</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+
+<span class="kd">public</span><span class="w"> </span><span class="kd">class</span> <span class="nc">ThreeLevels</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">public</span><span class="w"> </span><span class="kd">static</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">main</span><span class="p">(</span><span class="n">String</span><span class="o">[]</span><span class="w"> </span><span class="n">args</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">new</span><span class="w"> </span><span class="n">ElectricCar</span><span class="p">();</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre><textarea class="raw" hidden readonly>class Vehicle {
+    Vehicle() {
+        System.out.println(&quot;1. Vehicle constructor&quot;);
+    }
+}
+
+class Car extends Vehicle {
+    Car() {
+        System.out.println(&quot;2. Car constructor&quot;);
+    }
+}
+
+class ElectricCar extends Car {
+    ElectricCar() {
+        System.out.println(&quot;3. ElectricCar constructor&quot;);
+    }
+}
+
+public class ThreeLevels {
+    public static void main(String[] args) {
+        new ElectricCar();
+    }
+}
+</textarea></div></div></section>
+<section class="card"><h2>Output</h2><p class="muted small">Actual output of the program, compiled and run with a real JDK while this website was being prepared.</p><div class="outbox"><pre class="out">1. Vehicle constructor
+2. Car constructor
+3. ElectricCar constructor
+</pre></div></section>
+<section class="card"><h2>Explanation</h2><ul><li>ElectricCar extends Car, which extends Vehicle: three levels.</li><li>Creating an ElectricCar first calls super() (added by the compiler) in each constructor, so control climbs to Vehicle. The bodies then run from the top downwards: Vehicle, Car, ElectricCar. A superclass part must be ready before the subclass part is built.</li></ul></section>
+<section class="card runner" data-runner='{&quot;id&quot;: &quot;e6-2&quot;, &quot;main&quot;: &quot;ThreeLevels&quot;, &quot;files&quot;: {&quot;ThreeLevels.java&quot;: &quot;class Vehicle {\n    Vehicle() {\n        System.out.println(\&quot;1. Vehicle constructor\&quot;);\n    }\n}\n\nclass Car extends Vehicle {\n    Car() {\n        System.out.println(\&quot;2. Car constructor\&quot;);\n    }\n}\n\nclass ElectricCar extends Car {\n    ElectricCar() {\n        System.out.println(\&quot;3. ElectricCar constructor\&quot;);\n    }\n}\n\npublic class ThreeLevels {\n    public static void main(String[] args) {\n        new ElectricCar();\n    }\n}\n&quot;}, &quot;args&quot;: [], &quot;stdin&quot;: &quot;&quot;, &quot;inputs&quot;: {}, &quot;outputs&quot;: []}'>
+<h2 id="run">Run it yourself</h2>
+<p class="muted small">The program is compiled and run by a real Java compiler (javac) and Java virtual machine inside your browser. You can edit the code before running it. The first run takes a few seconds while Java loads.</p>
+<div class="editor"></div>
+<details class="opts">
+<summary>Program input</summary>
+<label class="lbl">Command-line arguments</label>
+<input class="io" data-args type="text" value="" placeholder="for example: Simran BCA" spellcheck="false">
+<label class="lbl">Keyboard input (System.in)</label>
+<p class="muted small">Leave empty if the program does not read from the keyboard.</p>
+<textarea class="io" data-stdin rows="2" spellcheck="false"></textarea>
+
+</details>
+<div class="run-bar">
+<button type="button" class="btn primary" data-run>Run Program</button>
+<button type="button" class="btn" data-reset>Reset code</button>
+<span class="status" role="status" aria-live="polite"></span>
+</div>
+<div class="term-wrap" hidden><div class="out-title">Output</div><pre class="term"></pre><div class="files-out"></div></div>
+</section>
+<section class="card"><h2>Compile and run on your computer</h2><p>Save the file(s) in one folder with exactly the names shown above, open a terminal in that folder and type:</p><pre class="plain">javac ThreeLevels.java
+java ThreeLevels</pre><p class="muted small">See <a href="setup.html">Setup</a> to install the JDK and Visual Studio Code.</p></section>
+<nav class="pn" aria-label="Previous and next"><a class="prev" href="e6-1.html"><span>← Previous</span>Exercise E6.1: Write a program in Java in which a subclass uses inherited data members and methods.</a><a class="next" href="s7-A.html"><span>Next →</span>Snippet 7.A: A Runtime Error: Division by Zero</a></nav>
+</main>
+<footer class="foot"><div class="wrap">
+<p>Appendix to <em>Fundamentals of Java Programming</em> by Dr. Puneet Kumar.</p>
+<p class="small">Programs run in your own browser. Nothing you type is sent to any server.</p>
+</div></footer>
+<script src="assets/site.js"></script><script src="assets/runner.js"></script>
+</body>
+</html>

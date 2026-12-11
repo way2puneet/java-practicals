@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Exercise E9.3: Write a program in Java to append data to an existing file. · Java Practicals</title>
+<meta name="description" content="Write a program in Java to append data to an existing file.">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap top-in">
+    <a class="brand" href="index.html"><span class="logo" aria-hidden="true">J</span><span>Java Practicals</span></a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav id="nav" class="nav"><a href="index.html">Home</a><a href="setup.html">Setup</a><a href="chapters.html" aria-current=page>Programs</a><a href="labs.html">Lab Practicals</a><a href="compiler.html">Compiler</a><a href="downloads.html">Downloads</a></nav>
+    <form class="search" role="search" action="search.html">
+      <input type="search" name="q" placeholder="Search programs…" aria-label="Search programs" autocomplete="off">
+      <div class="search-pop" hidden></div>
+    </form>
+  </div>
+</header>
+<main id="main" class="wrap">
+<p class="crumbs"><a href="chapters.html">Chapter Programs</a> › <a href="ch09.html">Chapter 9</a></p>
+<p class="kicker">Chapter 9 · Input/Output</p>
+<h1><span class="num">Exercise E9.3</span> Write a program in Java to append data to an existing file.</h1>
+<p class="chips"><span class="chip">Exercise solution · website only</span> <span class="chip ok">Runs in browser</span></p>
+<p class="note">Solution to an end-of-chapter question (Q6 (Long Answer)) of Chapter 9. It is a model answer written for this website; other correct solutions are possible.</p>
+<section class="card"><h2>Aim</h2><p>Write a program in Java to append data to an existing file.</p></section>
+<section class="card"><h2>Program</h2><div class="codebox"><div class="pane" data-pane="0"><div class="code-head"><span class="fname">AppendLog.java</span><span class="btns"><button type="button" class="btn sm" data-copy>Copy</button><button type="button" class="btn sm" data-download="AppendLog.java">Download</button></span></div><pre class="code"><code><span class="kn">import</span><span class="w"> </span><span class="nn">java.io.FileOutputStream</span><span class="p">;</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">java.io.IOException</span><span class="p">;</span>
+
+<span class="kd">public</span><span class="w"> </span><span class="kd">class</span> <span class="nc">AppendLog</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">public</span><span class="w"> </span><span class="kd">static</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">main</span><span class="p">(</span><span class="n">String</span><span class="o">[]</span><span class="w"> </span><span class="n">args</span><span class="p">)</span><span class="w"> </span><span class="kd">throws</span><span class="w"> </span><span class="n">IOException</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">FileOutputStream</span><span class="w"> </span><span class="n">out</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">FileOutputStream</span><span class="p">(</span><span class="s">"visitors.txt"</span><span class="p">,</span><span class="w"> </span><span class="kc">true</span><span class="p">);</span>
+<span class="w">        </span><span class="n">out</span><span class="p">.</span><span class="na">write</span><span class="p">(</span><span class="s">"Simran 10:20\n"</span><span class="p">.</span><span class="na">getBytes</span><span class="p">());</span>
+<span class="w">        </span><span class="n">out</span><span class="p">.</span><span class="na">write</span><span class="p">(</span><span class="s">"Aman 10:45\n"</span><span class="p">.</span><span class="na">getBytes</span><span class="p">());</span>
+<span class="w">        </span><span class="n">out</span><span class="p">.</span><span class="na">close</span><span class="p">();</span>
+<span class="w">        </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="s">"Two entries appended to visitors.txt"</span><span class="p">);</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre><textarea class="raw" hidden readonly>import java.io.FileOutputStream;
+import java.io.IOException;
+
+public class AppendLog {
+    public static void main(String[] args) throws IOException {
+        FileOutputStream out = new FileOutputStream(&quot;visitors.txt&quot;, true);
+        out.write(&quot;Simran 10:20\n&quot;.getBytes());
+        out.write(&quot;Aman 10:45\n&quot;.getBytes());
+        out.close();
+        System.out.println(&quot;Two entries appended to visitors.txt&quot;);
+    }
+}
+</textarea></div></div></section>
+<section class="card"><h2>Input</h2><div class="outbox"><div class="out-title">Input file visitors.txt (before the run)</div><pre class="plain">Harpreet 10:05
+</pre></div></section>
+<section class="card"><h2>Output</h2><p class="muted small">Actual output of the program, compiled and run with a real JDK while this website was being prepared.</p><div class="outbox"><pre class="out">Two entries appended to visitors.txt
+</pre></div><div class="outbox"><div class="out-title">File visitors.txt after the run</div><pre class="plain">Harpreet 10:05
+Simran 10:20
+Aman 10:45
+</pre></div></section>
+<section class="card"><h2>Explanation</h2><ul><li>The second argument true opens the file in the append mode, so the earlier line Harpreet 10:05 is kept and the new lines are added after it. Without true, the file would be emptied first.</li><li>Run the program a second time: two more lines are added again.</li></ul></section>
+<section class="card runner" data-runner='{&quot;id&quot;: &quot;e9-3&quot;, &quot;main&quot;: &quot;AppendLog&quot;, &quot;files&quot;: {&quot;AppendLog.java&quot;: &quot;import java.io.FileOutputStream;\nimport java.io.IOException;\n\npublic class AppendLog {\n    public static void main(String[] args) throws IOException {\n        FileOutputStream out = new FileOutputStream(\&quot;visitors.txt\&quot;, true);\n        out.write(\&quot;Simran 10:20\\n\&quot;.getBytes());\n        out.write(\&quot;Aman 10:45\\n\&quot;.getBytes());\n        out.close();\n        System.out.println(\&quot;Two entries appended to visitors.txt\&quot;);\n    }\n}\n&quot;}, &quot;args&quot;: [], &quot;stdin&quot;: &quot;&quot;, &quot;inputs&quot;: {&quot;visitors.txt&quot;: &quot;Harpreet 10:05\n&quot;}, &quot;outputs&quot;: [&quot;visitors.txt&quot;]}'>
+<h2 id="run">Run it yourself</h2>
+<p class="muted small">The program is compiled and run by a real Java compiler (javac) and Java virtual machine inside your browser. You can edit the code before running it. The first run takes a few seconds while Java loads.</p>
+<div class="editor"></div>
+<details class="opts" open>
+<summary>Program input</summary>
+<label class="lbl">Command-line arguments</label>
+<input class="io" data-args type="text" value="" placeholder="for example: Simran BCA" spellcheck="false">
+<label class="lbl">Keyboard input (System.in)</label>
+<p class="muted small">Leave empty if the program does not read from the keyboard.</p>
+<textarea class="io" data-stdin rows="2" spellcheck="false"></textarea>
+<label class="lbl">Input file <code>visitors.txt</code> (created fresh before each run)</label><textarea class="io" data-input="visitors.txt" rows="3" spellcheck="false">Harpreet 10:05
+</textarea>
+</details>
+<div class="run-bar">
+<button type="button" class="btn primary" data-run>Run Program</button>
+<button type="button" class="btn" data-reset>Reset code</button>
+<span class="status" role="status" aria-live="polite"></span>
+</div>
+<div class="term-wrap" hidden><div class="out-title">Output</div><pre class="term"></pre><div class="files-out"></div></div>
+</section>
+<section class="card"><h2>Compile and run on your computer</h2><p>Save the file(s) in one folder with exactly the names shown above, open a terminal in that folder and type:</p><pre class="plain">javac AppendLog.java
+java AppendLog</pre><p class="muted small">See <a href="setup.html">Setup</a> to install the JDK and Visual Studio Code.</p></section>
+<nav class="pn" aria-label="Previous and next"><a class="prev" href="e9-2.html"><span>← Previous</span>Exercise E9.2: Write a program in Java to write text to a file.</a><a class="next" href="e9-4.html"><span>Next →</span>Exercise E9.4: Write a program in Java to copy the contents of one file to another file using the file input stream and the file output stream.</a></nav>
+</main>
+<footer class="foot"><div class="wrap">
+<p>Appendix to <em>Fundamentals of Java Programming</em> by Dr. Puneet Kumar.</p>
+<p class="small">Programs run in your own browser. Nothing you type is sent to any server.</p>
+</div></footer>
+<script src="assets/site.js"></script><script src="assets/runner.js"></script>
+</body>
+</html>

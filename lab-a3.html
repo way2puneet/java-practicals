@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Practical A3: The Eight Primitive Data Types · Java Practicals</title>
+<meta name="description" content="To declare a variable of each of the eight primitive data types, display its value, and display the size and range of the numeric types.">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap top-in">
+    <a class="brand" href="index.html"><span class="logo" aria-hidden="true">J</span><span>Java Practicals</span></a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav id="nav" class="nav"><a href="index.html">Home</a><a href="setup.html">Setup</a><a href="chapters.html">Programs</a><a href="labs.html" aria-current=page>Lab Practicals</a><a href="compiler.html">Compiler</a><a href="downloads.html">Downloads</a></nav>
+    <form class="search" role="search" action="search.html">
+      <input type="search" name="q" placeholder="Search programs…" aria-label="Search programs" autocomplete="off">
+      <div class="search-pop" hidden></div>
+    </form>
+  </div>
+</header>
+<main id="main" class="wrap">
+<p class="crumbs"><a href="labs.html">Lab Practicals</a> › <a href="labs.html#sec-a">Section A</a></p>
+<p class="kicker">Section A · Java Basics, OOP Concepts and Strings</p>
+<h1><span class="num">Practical A3</span> The Eight Primitive Data Types</h1>
+<p class="chips"><span class="chip lab">Syllabus-based practical</span> <span class="chip ok">Runs in browser</span></p>
+<p class="note">This practical is based on the topic “Primitive data types” of the GNDU syllabus. It was prepared for this website and is not an official list issued by the university.</p>
+<section class="card"><h2>Aim</h2><p>To declare a variable of each of the eight primitive data types, display its value, and display the size and range of the numeric types.</p><h2>Requirements</h2><ul><li>A computer with Windows 10/11, Linux or macOS</li><li>Eclipse Temurin JDK 25 LTS (any JDK 8 or later works)</li><li>Visual Studio Code with the Extension Pack for Java, or any text editor and the Command Prompt</li></ul></section>
+<section class="card"><h2>Program</h2><div class="codebox"><div class="pane" data-pane="0"><div class="code-head"><span class="fname">PrimitiveTypes.java</span><span class="btns"><button type="button" class="btn sm" data-copy>Copy</button><button type="button" class="btn sm" data-download="PrimitiveTypes.java">Download</button></span></div><pre class="code"><code><span class="kd">public</span><span class="w"> </span><span class="kd">class</span> <span class="nc">PrimitiveTypes</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">public</span><span class="w"> </span><span class="kd">static</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">main</span><span class="p">(</span><span class="n">String</span><span class="o">[]</span><span class="w"> </span><span class="n">args</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="kt">byte</span><span class="w"> </span><span class="n">semester</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">6</span><span class="p">;</span>
+<span class="w">        </span><span class="kt">short</span><span class="w"> </span><span class="n">totalMarks</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">540</span><span class="p">;</span>
+<span class="w">        </span><span class="kt">int</span><span class="w"> </span><span class="n">fee</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">48500</span><span class="p">;</span>
+<span class="w">        </span><span class="kt">long</span><span class="w"> </span><span class="n">mobile</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">9876543210L</span><span class="p">;</span>
+<span class="w">        </span><span class="kt">float</span><span class="w"> </span><span class="n">percentage</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">78.5f</span><span class="p">;</span>
+<span class="w">        </span><span class="kt">double</span><span class="w"> </span><span class="n">balance</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">12345.678</span><span class="p">;</span>
+<span class="w">        </span><span class="kt">char</span><span class="w"> </span><span class="n">grade</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="sc">'A'</span><span class="p">;</span>
+<span class="w">        </span><span class="kt">boolean</span><span class="w"> </span><span class="n">passed</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">true</span><span class="p">;</span>
+
+<span class="w">        </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="s">"byte    : "</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">semester</span><span class="p">);</span>
+<span class="w">        </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="s">"short   : "</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">totalMarks</span><span class="p">);</span>
+<span class="w">        </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="s">"int     : "</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">fee</span><span class="p">);</span>
+<span class="w">        </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="s">"long    : "</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">mobile</span><span class="p">);</span>
+<span class="w">        </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="s">"float   : "</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">percentage</span><span class="p">);</span>
+<span class="w">        </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="s">"double  : "</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">balance</span><span class="p">);</span>
+<span class="w">        </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="s">"char    : "</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">grade</span><span class="p">);</span>
+<span class="w">        </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="s">"boolean : "</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">passed</span><span class="p">);</span>
+<span class="w">        </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">();</span>
+<span class="w">        </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="s">"byte  "</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">Byte</span><span class="p">.</span><span class="na">SIZE</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="s">" bits: "</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">Byte</span><span class="p">.</span><span class="na">MIN_VALUE</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="s">" to "</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">Byte</span><span class="p">.</span><span class="na">MAX_VALUE</span><span class="p">);</span>
+<span class="w">        </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="s">"short "</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">Short</span><span class="p">.</span><span class="na">SIZE</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="s">" bits: "</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">Short</span><span class="p">.</span><span class="na">MIN_VALUE</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="s">" to "</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">Short</span><span class="p">.</span><span class="na">MAX_VALUE</span><span class="p">);</span>
+<span class="w">        </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="s">"int   "</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">Integer</span><span class="p">.</span><span class="na">SIZE</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="s">" bits: "</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">Integer</span><span class="p">.</span><span class="na">MIN_VALUE</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="s">" to "</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">Integer</span><span class="p">.</span><span class="na">MAX_VALUE</span><span class="p">);</span>
+<span class="w">        </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="s">"long  "</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">Long</span><span class="p">.</span><span class="na">SIZE</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="s">" bits: "</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">Long</span><span class="p">.</span><span class="na">MIN_VALUE</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="s">" to "</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">Long</span><span class="p">.</span><span class="na">MAX_VALUE</span><span class="p">);</span>
+<span class="w">        </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="s">"float "</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">Float</span><span class="p">.</span><span class="na">SIZE</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="s">" bits, double "</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">Double</span><span class="p">.</span><span class="na">SIZE</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="s">" bits, char "</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">Character</span><span class="p">.</span><span class="na">SIZE</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="s">" bits"</span><span class="p">);</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre><textarea class="raw" hidden readonly>public class PrimitiveTypes {
+    public static void main(String[] args) {
+        byte semester = 6;
+        short totalMarks = 540;
+        int fee = 48500;
+        long mobile = 9876543210L;
+        float percentage = 78.5f;
+        double balance = 12345.678;
+        char grade = &#x27;A&#x27;;
+        boolean passed = true;
+
+        System.out.println(&quot;byte    : &quot; + semester);
+        System.out.println(&quot;short   : &quot; + totalMarks);
+        System.out.println(&quot;int     : &quot; + fee);
+        System.out.println(&quot;long    : &quot; + mobile);
+        System.out.println(&quot;float   : &quot; + percentage);
+        System.out.println(&quot;double  : &quot; + balance);
+        System.out.println(&quot;char    : &quot; + grade);
+        System.out.println(&quot;boolean : &quot; + passed);
+        System.out.println();
+        System.out.println(&quot;byte  &quot; + Byte.SIZE + &quot; bits: &quot; + Byte.MIN_VALUE + &quot; to &quot; + Byte.MAX_VALUE);
+        System.out.println(&quot;short &quot; + Short.SIZE + &quot; bits: &quot; + Short.MIN_VALUE + &quot; to &quot; + Short.MAX_VALUE);
+        System.out.println(&quot;int   &quot; + Integer.SIZE + &quot; bits: &quot; + Integer.MIN_VALUE + &quot; to &quot; + Integer.MAX_VALUE);
+        System.out.println(&quot;long  &quot; + Long.SIZE + &quot; bits: &quot; + Long.MIN_VALUE + &quot; to &quot; + Long.MAX_VALUE);
+        System.out.println(&quot;float &quot; + Float.SIZE + &quot; bits, double &quot; + Double.SIZE + &quot; bits, char &quot; + Character.SIZE + &quot; bits&quot;);
+    }
+}
+</textarea></div></div></section>
+<section class="card"><h2>Output</h2><p class="muted small">Actual output of the program, compiled and run with a real JDK while this website was being prepared.</p><div class="outbox"><pre class="out">byte    : 6
+short   : 540
+int     : 48500
+long    : 9876543210
+float   : 78.5
+double  : 12345.678
+char    : A
+boolean : true
+
+byte  8 bits: -128 to 127
+short 16 bits: -32768 to 32767
+int   32 bits: -2147483648 to 2147483647
+long  64 bits: -9223372036854775808 to 9223372036854775807
+float 32 bits, double 64 bits, char 16 bits
+</pre></div></section>
+<section class="card"><h2>Explanation</h2><ul><li>Each variable is given a value that suits its type. The suffix L is needed for 9876543210 because it is larger than the largest int, and the suffix f is needed for a float literal.</li><li>The wrapper classes Byte, Short, Integer, Long, Float, Double and Character provide constants such as SIZE, MIN_VALUE and MAX_VALUE, so the ranges are printed by Java itself instead of being typed.</li></ul></section>
+<section class="card runner" data-runner='{&quot;id&quot;: &quot;lab-a3&quot;, &quot;main&quot;: &quot;PrimitiveTypes&quot;, &quot;files&quot;: {&quot;PrimitiveTypes.java&quot;: &quot;public class PrimitiveTypes {\n    public static void main(String[] args) {\n        byte semester = 6;\n        short totalMarks = 540;\n        int fee = 48500;\n        long mobile = 9876543210L;\n        float percentage = 78.5f;\n        double balance = 12345.678;\n        char grade = &#x27;A&#x27;;\n        boolean passed = true;\n\n        System.out.println(\&quot;byte    : \&quot; + semester);\n        System.out.println(\&quot;short   : \&quot; + totalMarks);\n        System.out.println(\&quot;int     : \&quot; + fee);\n        System.out.println(\&quot;long    : \&quot; + mobile);\n        System.out.println(\&quot;float   : \&quot; + percentage);\n        System.out.println(\&quot;double  : \&quot; + balance);\n        System.out.println(\&quot;char    : \&quot; + grade);\n        System.out.println(\&quot;boolean : \&quot; + passed);\n        System.out.println();\n        System.out.println(\&quot;byte  \&quot; + Byte.SIZE + \&quot; bits: \&quot; + Byte.MIN_VALUE + \&quot; to \&quot; + Byte.MAX_VALUE);\n        System.out.println(\&quot;short \&quot; + Short.SIZE + \&quot; bits: \&quot; + Short.MIN_VALUE + \&quot; to \&quot; + Short.MAX_VALUE);\n        System.out.println(\&quot;int   \&quot; + Integer.SIZE + \&quot; bits: \&quot; + Integer.MIN_VALUE + \&quot; to \&quot; + Integer.MAX_VALUE);\n        System.out.println(\&quot;long  \&quot; + Long.SIZE + \&quot; bits: \&quot; + Long.MIN_VALUE + \&quot; to \&quot; + Long.MAX_VALUE);\n        System.out.println(\&quot;float \&quot; + Float.SIZE + \&quot; bits, double \&quot; + Double.SIZE + \&quot; bits, char \&quot; + Character.SIZE + \&quot; bits\&quot;);\n    }\n}\n&quot;}, &quot;args&quot;: [], &quot;stdin&quot;: &quot;&quot;, &quot;inputs&quot;: {}, &quot;outputs&quot;: []}'>
+<h2 id="run">Run it yourself</h2>
+<p class="muted small">The program is compiled and run by a real Java compiler (javac) and Java virtual machine inside your browser. You can edit the code before running it. The first run takes a few seconds while Java loads.</p>
+<div class="editor"></div>
+<details class="opts">
+<summary>Program input</summary>
+<label class="lbl">Command-line arguments</label>
+<input class="io" data-args type="text" value="" placeholder="for example: Simran BCA" spellcheck="false">
+<label class="lbl">Keyboard input (System.in)</label>
+<p class="muted small">Leave empty if the program does not read from the keyboard.</p>
+<textarea class="io" data-stdin rows="2" spellcheck="false"></textarea>
+
+</details>
+<div class="run-bar">
+<button type="button" class="btn primary" data-run>Run Program</button>
+<button type="button" class="btn" data-reset>Reset code</button>
+<span class="status" role="status" aria-live="polite"></span>
+</div>
+<div class="term-wrap" hidden><div class="out-title">Output</div><pre class="term"></pre><div class="files-out"></div></div>
+</section>
+<section class="card"><h2>Compile and run on your computer</h2><p>Save the file(s) in one folder with exactly the names shown above, open a terminal in that folder and type:</p><pre class="plain">javac PrimitiveTypes.java
+java PrimitiveTypes</pre><p class="muted small">See <a href="setup.html">Setup</a> to install the JDK and Visual Studio Code.</p></section>
+<section class="card"><h2>Common errors</h2><div class="tablewrap"><table><thead><tr><th>Error or problem</th><th>How to fix it</th></tr></thead><tbody><tr><td><code>error: integer number too large</code></td><td>A whole number beyond the int range needs the suffix L, as in 9876543210L.</td></tr><tr><td><code>error: incompatible types: possible lossy conversion from double to float</code></td><td>Write 78.5f, because 78.5 alone is a double literal.</td></tr></tbody></table></div></section>
+<section class="card"><h2>Viva questions</h2><details class="qa"><summary>How many primitive data types does Java have?</summary><p>Eight: byte, short, int, long, float, double, char and boolean.</p></details><details class="qa"><summary>What is the size of char in Java and why?</summary><p>16 bits, because Java stores characters in Unicode.</p></details><details class="qa"><summary>What is the default type of a decimal literal such as 2.5?</summary><p>double.</p></details><details class="qa"><summary>Is the size of int the same on every computer?</summary><p>Yes, it is always 32 bits; this is part of Java&#x27;s platform independence.</p></details></section>
+<nav class="pn" aria-label="Previous and next"><a class="prev" href="lab-a2.html"><span>← Previous</span>Practical A2: Compiling and Running a Program with Command-Line Arguments</a><a class="next" href="lab-a4.html"><span>Next →</span>Practical A4: Variables, Identifiers and Literals</a></nav>
+</main>
+<footer class="foot"><div class="wrap">
+<p>Appendix to <em>Fundamentals of Java Programming</em> by Dr. Puneet Kumar.</p>
+<p class="small">Programs run in your own browser. Nothing you type is sent to any server.</p>
+</div></footer>
+<script src="assets/site.js"></script><script src="assets/runner.js"></script>
+</body>
+</html>

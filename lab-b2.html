@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Practical B2: Objects, Reference Variables and Arrays of Objects · Java Practicals</title>
+<meta name="description" content="To create objects, assign reference variables, compare references, and store objects in an array.">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap top-in">
+    <a class="brand" href="index.html"><span class="logo" aria-hidden="true">J</span><span>Java Practicals</span></a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav id="nav" class="nav"><a href="index.html">Home</a><a href="setup.html">Setup</a><a href="chapters.html">Programs</a><a href="labs.html" aria-current=page>Lab Practicals</a><a href="compiler.html">Compiler</a><a href="downloads.html">Downloads</a></nav>
+    <form class="search" role="search" action="search.html">
+      <input type="search" name="q" placeholder="Search programs…" aria-label="Search programs" autocomplete="off">
+      <div class="search-pop" hidden></div>
+    </form>
+  </div>
+</header>
+<main id="main" class="wrap">
+<p class="crumbs"><a href="labs.html">Lab Practicals</a> › <a href="labs.html#sec-b">Section B</a></p>
+<p class="kicker">Section B · Classes and Inheritance</p>
+<h1><span class="num">Practical B2</span> Objects, Reference Variables and Arrays of Objects</h1>
+<p class="chips"><span class="chip lab">Syllabus-based practical</span> <span class="chip ok">Runs in browser</span></p>
+<p class="note">This practical is based on the topic “Creation and use of objects; reference variables” of the GNDU syllabus. It was prepared for this website and is not an official list issued by the university.</p>
+<section class="card"><h2>Aim</h2><p>To create objects, assign reference variables, compare references, and store objects in an array.</p><h2>Requirements</h2><ul><li>A computer with Windows 10/11, Linux or macOS</li><li>Eclipse Temurin JDK 25 LTS (any JDK 8 or later works)</li><li>Visual Studio Code with the Extension Pack for Java, or any text editor and the Command Prompt</li></ul></section>
+<section class="card"><h2>Program</h2><div class="codebox"><div class="pane" data-pane="0"><div class="code-head"><span class="fname">ObjectRefs.java</span><span class="btns"><button type="button" class="btn sm" data-copy>Copy</button><button type="button" class="btn sm" data-download="ObjectRefs.java">Download</button></span></div><pre class="code"><code><span class="kd">class</span> <span class="nc">Student</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">rollNo</span><span class="p">;</span>
+<span class="w">    </span><span class="n">String</span><span class="w"> </span><span class="n">name</span><span class="p">;</span>
+<span class="w">    </span><span class="n">Student</span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">r</span><span class="p">,</span><span class="w"> </span><span class="n">String</span><span class="w"> </span><span class="n">n</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">rollNo</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">r</span><span class="p">;</span><span class="w"> </span><span class="n">name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">n</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+<span class="p">}</span>
+
+<span class="kd">public</span><span class="w"> </span><span class="kd">class</span> <span class="nc">ObjectRefs</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">public</span><span class="w"> </span><span class="kd">static</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">main</span><span class="p">(</span><span class="n">String</span><span class="o">[]</span><span class="w"> </span><span class="n">args</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">Student</span><span class="w"> </span><span class="n">s1</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">Student</span><span class="p">(</span><span class="mi">101</span><span class="p">,</span><span class="w"> </span><span class="s">"Harpreet"</span><span class="p">);</span>
+<span class="w">        </span><span class="n">Student</span><span class="w"> </span><span class="n">s2</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">s1</span><span class="p">;</span><span class="w">                      </span><span class="c1">// same object</span>
+<span class="w">        </span><span class="n">Student</span><span class="w"> </span><span class="n">s3</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">Student</span><span class="p">(</span><span class="mi">101</span><span class="p">,</span><span class="w"> </span><span class="s">"Harpreet"</span><span class="p">);</span>
+<span class="w">        </span><span class="n">s2</span><span class="p">.</span><span class="na">name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"Harpreet Kaur"</span><span class="p">;</span>
+<span class="w">        </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="s">"s1.name  : "</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">s1</span><span class="p">.</span><span class="na">name</span><span class="p">);</span>
+<span class="w">        </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="s">"s1 == s2 : "</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="p">(</span><span class="n">s1</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">s2</span><span class="p">));</span>
+<span class="w">        </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="s">"s1 == s3 : "</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="p">(</span><span class="n">s1</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">s3</span><span class="p">));</span>
+
+<span class="w">        </span><span class="n">Student</span><span class="o">[]</span><span class="w"> </span><span class="n">batch</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="k">new</span><span class="w"> </span><span class="n">Student</span><span class="p">(</span><span class="mi">201</span><span class="p">,</span><span class="w"> </span><span class="s">"Aman"</span><span class="p">),</span>
+<span class="w">            </span><span class="k">new</span><span class="w"> </span><span class="n">Student</span><span class="p">(</span><span class="mi">202</span><span class="p">,</span><span class="w"> </span><span class="s">"Navjot"</span><span class="p">),</span>
+<span class="w">            </span><span class="k">new</span><span class="w"> </span><span class="n">Student</span><span class="p">(</span><span class="mi">203</span><span class="p">,</span><span class="w"> </span><span class="s">"Ravneet"</span><span class="p">)</span>
+<span class="w">        </span><span class="p">};</span>
+<span class="w">        </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="n">Student</span><span class="w"> </span><span class="n">s</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">batch</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="n">s</span><span class="p">.</span><span class="na">rollNo</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="s">" "</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">s</span><span class="p">.</span><span class="na">name</span><span class="p">);</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">        </span><span class="n">s3</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">null</span><span class="p">;</span><span class="w">                            </span><span class="c1">// object becomes garbage</span>
+<span class="w">        </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="s">"s3 is null: "</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="p">(</span><span class="n">s3</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="kc">null</span><span class="p">));</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre><textarea class="raw" hidden readonly>class Student {
+    int rollNo;
+    String name;
+    Student(int r, String n) { rollNo = r; name = n; }
+}
+
+public class ObjectRefs {
+    public static void main(String[] args) {
+        Student s1 = new Student(101, &quot;Harpreet&quot;);
+        Student s2 = s1;                      // same object
+        Student s3 = new Student(101, &quot;Harpreet&quot;);
+        s2.name = &quot;Harpreet Kaur&quot;;
+        System.out.println(&quot;s1.name  : &quot; + s1.name);
+        System.out.println(&quot;s1 == s2 : &quot; + (s1 == s2));
+        System.out.println(&quot;s1 == s3 : &quot; + (s1 == s3));
+
+        Student[] batch = {
+            new Student(201, &quot;Aman&quot;),
+            new Student(202, &quot;Navjot&quot;),
+            new Student(203, &quot;Ravneet&quot;)
+        };
+        for (Student s : batch) {
+            System.out.println(s.rollNo + &quot; &quot; + s.name);
+        }
+        s3 = null;                            // object becomes garbage
+        System.out.println(&quot;s3 is null: &quot; + (s3 == null));
+    }
+}
+</textarea></div></div></section>
+<section class="card"><h2>Output</h2><p class="muted small">Actual output of the program, compiled and run with a real JDK while this website was being prepared.</p><div class="outbox"><pre class="out">s1.name  : Harpreet Kaur
+s1 == s2 : true
+s1 == s3 : false
+201 Aman
+202 Navjot
+203 Ravneet
+s3 is null: true
+</pre></div></section>
+<section class="card"><h2>Explanation</h2><ul><li>s2 = s1 copies only the reference, so a change through s2 is visible through s1. s3 is a separate object, so s1 == s3 is false even though the data matches.</li><li>An array of objects holds references; each element is created with new.</li><li>When s3 is set to null, its object has no reference left and becomes eligible for garbage collection.</li></ul></section>
+<section class="card runner" data-runner='{&quot;id&quot;: &quot;lab-b2&quot;, &quot;main&quot;: &quot;ObjectRefs&quot;, &quot;files&quot;: {&quot;ObjectRefs.java&quot;: &quot;class Student {\n    int rollNo;\n    String name;\n    Student(int r, String n) { rollNo = r; name = n; }\n}\n\npublic class ObjectRefs {\n    public static void main(String[] args) {\n        Student s1 = new Student(101, \&quot;Harpreet\&quot;);\n        Student s2 = s1;                      // same object\n        Student s3 = new Student(101, \&quot;Harpreet\&quot;);\n        s2.name = \&quot;Harpreet Kaur\&quot;;\n        System.out.println(\&quot;s1.name  : \&quot; + s1.name);\n        System.out.println(\&quot;s1 == s2 : \&quot; + (s1 == s2));\n        System.out.println(\&quot;s1 == s3 : \&quot; + (s1 == s3));\n\n        Student[] batch = {\n            new Student(201, \&quot;Aman\&quot;),\n            new Student(202, \&quot;Navjot\&quot;),\n            new Student(203, \&quot;Ravneet\&quot;)\n        };\n        for (Student s : batch) {\n            System.out.println(s.rollNo + \&quot; \&quot; + s.name);\n        }\n        s3 = null;                            // object becomes garbage\n        System.out.println(\&quot;s3 is null: \&quot; + (s3 == null));\n    }\n}\n&quot;}, &quot;args&quot;: [], &quot;stdin&quot;: &quot;&quot;, &quot;inputs&quot;: {}, &quot;outputs&quot;: []}'>
+<h2 id="run">Run it yourself</h2>
+<p class="muted small">The program is compiled and run by a real Java compiler (javac) and Java virtual machine inside your browser. You can edit the code before running it. The first run takes a few seconds while Java loads.</p>
+<div class="editor"></div>
+<details class="opts">
+<summary>Program input</summary>
+<label class="lbl">Command-line arguments</label>
+<input class="io" data-args type="text" value="" placeholder="for example: Simran BCA" spellcheck="false">
+<label class="lbl">Keyboard input (System.in)</label>
+<p class="muted small">Leave empty if the program does not read from the keyboard.</p>
+<textarea class="io" data-stdin rows="2" spellcheck="false"></textarea>
+
+</details>
+<div class="run-bar">
+<button type="button" class="btn primary" data-run>Run Program</button>
+<button type="button" class="btn" data-reset>Reset code</button>
+<span class="status" role="status" aria-live="polite"></span>
+</div>
+<div class="term-wrap" hidden><div class="out-title">Output</div><pre class="term"></pre><div class="files-out"></div></div>
+</section>
+<section class="card"><h2>Compile and run on your computer</h2><p>Save the file(s) in one folder with exactly the names shown above, open a terminal in that folder and type:</p><pre class="plain">javac ObjectRefs.java
+java ObjectRefs</pre><p class="muted small">See <a href="setup.html">Setup</a> to install the JDK and Visual Studio Code.</p></section>
+<section class="card"><h2>Common errors</h2><div class="tablewrap"><table><thead><tr><th>Error or problem</th><th>How to fix it</th></tr></thead><tbody><tr><td><code>NullPointerException when using batch[i]</code></td><td>Every element of an array of objects starts as null and must be created with new.</td></tr><tr><td><code>Expecting s2 = s1 to make a copy</code></td><td>It only copies the reference; create a new object to get a copy.</td></tr></tbody></table></div></section>
+<section class="card"><h2>Viva questions</h2><details class="qa"><summary>What is a reference variable?</summary><p>A variable that holds the address (reference) of an object, not the object itself.</p></details><details class="qa"><summary>What does == compare for objects?</summary><p>Whether two references point to the same object.</p></details><details class="qa"><summary>When does an object become eligible for garbage collection?</summary><p>When no reference refers to it any more.</p></details><details class="qa"><summary>What is the initial value of the elements of new Student[3]?</summary><p>null.</p></details></section>
+<nav class="pn" aria-label="Previous and next"><a class="prev" href="lab-b1.html"><span>← Previous</span>Practical B1: Declaring and Implementing a Class</a><a class="next" href="lab-b3.html"><span>Next →</span>Practical B3: Methods with Parameters and Return Values</a></nav>
+</main>
+<footer class="foot"><div class="wrap">
+<p>Appendix to <em>Fundamentals of Java Programming</em> by Dr. Puneet Kumar.</p>
+<p class="small">Programs run in your own browser. Nothing you type is sent to any server.</p>
+</div></footer>
+<script src="assets/site.js"></script><script src="assets/runner.js"></script>
+</body>
+</html>

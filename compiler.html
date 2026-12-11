@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Interactive Java Compiler · Java Practicals</title>
+<meta name="description" content="Practical companion website for Fundamentals of Java Programming">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap top-in">
+    <a class="brand" href="index.html"><span class="logo" aria-hidden="true">J</span><span>Java Practicals</span></a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav id="nav" class="nav"><a href="index.html">Home</a><a href="setup.html">Setup</a><a href="chapters.html">Programs</a><a href="labs.html">Lab Practicals</a><a href="compiler.html" aria-current=page>Compiler</a><a href="downloads.html">Downloads</a></nav>
+    <form class="search" role="search" action="search.html">
+      <input type="search" name="q" placeholder="Search programs…" aria-label="Search programs" autocomplete="off">
+      <div class="search-pop" hidden></div>
+    </form>
+  </div>
+</header>
+<main id="main" class="wrap">
+<h1>Interactive Java Compiler</h1>
+<p>Write a Java program, type any keyboard input, and press <strong>Run</strong>. The program is compiled by a real <code>javac</code> and run by a real Java virtual machine (Java 8 language level) inside your browser — nothing is sent to a server, and the program cannot reach your files.</p>
+<section class="card compiler" data-starters='{&quot;Hello&quot;: {&quot;file&quot;: &quot;Hello.java&quot;, &quot;code&quot;: &quot;public class Hello {\n    public static void main(String[] args) {\n        System.out.println(\&quot;Hello, Java!\&quot;);\n    }\n}\n&quot;, &quot;stdin&quot;: &quot;&quot;}, &quot;Keyboard input&quot;: {&quot;file&quot;: &quot;Marks.java&quot;, &quot;code&quot;: &quot;import java.util.Scanner;\n\npublic class Marks {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        System.out.print(\&quot;Enter your name: \&quot;);\n        String name = sc.nextLine();\n        System.out.print(\&quot;Enter marks in three subjects: \&quot;);\n        int a = sc.nextInt(), b = sc.nextInt(), c = sc.nextInt();\n        int total = a + b + c;\n        System.out.println();\n        System.out.println(\&quot;Name       : \&quot; + name);\n        System.out.println(\&quot;Total marks: \&quot; + total);\n        System.out.println(\&quot;Percentage : \&quot; + (total / 3.0));\n    }\n}\n&quot;, &quot;stdin&quot;: &quot;Simran\n78 85 64\n&quot;}, &quot;Class and objects&quot;: {&quot;file&quot;: &quot;StudentDemo.java&quot;, &quot;code&quot;: &quot;class Student {\n    int rollNo;\n    String name;\n\n    Student(int rollNo, String name) {\n        this.rollNo = rollNo;\n        this.name = name;\n    }\n\n    void show() {\n        System.out.println(rollNo + \&quot;  \&quot; + name);\n    }\n}\n\npublic class StudentDemo {\n    public static void main(String[] args) {\n        Student s1 = new Student(101, \&quot;Harpreet Gill\&quot;);\n        Student s2 = new Student(102, \&quot;Simran Kaur\&quot;);\n        s1.show();\n        s2.show();\n    }\n}\n&quot;, &quot;stdin&quot;: &quot;&quot;}, &quot;Exception&quot;: {&quot;file&quot;: &quot;Divide.java&quot;, &quot;code&quot;: &quot;public class Divide {\n    public static void main(String[] args) {\n        int a = 50, b = 0;\n        try {\n            System.out.println(a / b);\n        } catch (ArithmeticException e) {\n            System.out.println(\&quot;Error: \&quot; + e.getMessage());\n        } finally {\n            System.out.println(\&quot;finally block executed\&quot;);\n        }\n    }\n}\n&quot;, &quot;stdin&quot;: &quot;&quot;}, &quot;Threads&quot;: {&quot;file&quot;: &quot;TwoThreads.java&quot;, &quot;code&quot;: &quot;class Counter extends Thread {\n    Counter(String name) { super(name); }\n\n    public void run() {\n        for (int i = 1; i &lt;= 3; i++) {\n            System.out.println(getName() + \&quot; : \&quot; + i);\n            try { Thread.sleep(100); } catch (InterruptedException e) { }\n        }\n    }\n}\n\npublic class TwoThreads {\n    public static void main(String[] args) {\n        new Counter(\&quot;First\&quot;).start();\n        new Counter(\&quot;Second\&quot;).start();\n    }\n}\n&quot;, &quot;stdin&quot;: &quot;&quot;}}'>
+<div class="comp-bar">
+<label>Start from <select data-starter><option value="Hello">Hello</option><option value="Keyboard input">Keyboard input</option><option value="Class and objects">Class and objects</option><option value="Exception">Exception</option><option value="Threads">Threads</option></select></label>
+<span class="muted small">Class with <code>main()</code>: <code data-mainname>Hello</code></span>
+</div>
+<div class="editor-wrap"><div class="gutter" aria-hidden="true"></div><textarea class="editor-ta" data-source spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="Java source code"></textarea></div>
+<details class="opts" open><summary>Program input</summary>
+<label class="lbl">Command-line arguments</label><input class="io" data-args type="text" placeholder="for example: Simran BCA" spellcheck="false">
+<label class="lbl">Keyboard input (System.in) — one value or line per line</label><textarea class="io" data-stdin rows="3" spellcheck="false"></textarea>
+</details>
+<div class="run-bar">
+<button type="button" class="btn primary" data-run>Run</button>
+<button type="button" class="btn" data-reset>Reset</button>
+<button type="button" class="btn" data-copy-src>Copy</button>
+<button type="button" class="btn" data-download-src>Download .java</button>
+<span class="status" role="status" aria-live="polite"></span>
+</div>
+<div class="term-wrap" hidden><div class="out-title">Output</div><pre class="term"></pre></div>
+</section>
+<section class="card"><h2>Notes</h2><ul>
+<li>Put all classes in one file; only one class may be <code>public</code>, and the file is named after it automatically.</li>
+<li>The compiler accepts Java 8 syntax (lambdas, streams, generics). Newer syntax such as <code>var</code>, records and text blocks needs JDK 10+ on your computer.</li>
+<li>Keyboard input is read from the box above, not typed while the program runs. Enter all values before pressing Run.</li>
+<li>JDBC programs cannot run here, because a browser cannot connect to a MySQL server.</li>
+<li>A program with an endless loop keeps running; press <strong>Stop</strong> (it reloads the page and keeps your code).</li>
+</ul></section>
+</main>
+<footer class="foot"><div class="wrap">
+<p>Appendix to <em>Fundamentals of Java Programming</em> by Dr. Puneet Kumar.</p>
+<p class="small">Programs run in your own browser. Nothing you type is sent to any server.</p>
+</div></footer>
+<script src="assets/site.js"></script><script src="assets/runner.js"></script>
+</body>
+</html>

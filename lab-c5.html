@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Practical C5: The finally Block · Java Practicals</title>
+<meta name="description" content="To show that the finally block runs whether an exception occurs or not, and whether it is handled or not.">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap top-in">
+    <a class="brand" href="index.html"><span class="logo" aria-hidden="true">J</span><span>Java Practicals</span></a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav id="nav" class="nav"><a href="index.html">Home</a><a href="setup.html">Setup</a><a href="chapters.html">Programs</a><a href="labs.html" aria-current=page>Lab Practicals</a><a href="compiler.html">Compiler</a><a href="downloads.html">Downloads</a></nav>
+    <form class="search" role="search" action="search.html">
+      <input type="search" name="q" placeholder="Search programs…" aria-label="Search programs" autocomplete="off">
+      <div class="search-pop" hidden></div>
+    </form>
+  </div>
+</header>
+<main id="main" class="wrap">
+<p class="crumbs"><a href="labs.html">Lab Practicals</a> › <a href="labs.html#sec-c">Section C</a></p>
+<p class="kicker">Section C · Exception Handling and Multithreading</p>
+<h1><span class="num">Practical C5</span> The finally Block</h1>
+<p class="chips"><span class="chip lab">Syllabus-based practical</span> <span class="chip ok">Runs in browser</span> <span class="chip">Ends with an exception</span></p>
+<p class="note">This practical is based on the topic “Use of try-finally” of the GNDU syllabus. It was prepared for this website and is not an official list issued by the university.</p>
+<section class="card"><h2>Aim</h2><p>To show that the finally block runs whether an exception occurs or not, and whether it is handled or not.</p><h2>Requirements</h2><ul><li>A computer with Windows 10/11, Linux or macOS</li><li>Eclipse Temurin JDK 25 LTS (any JDK 8 or later works)</li><li>Visual Studio Code with the Extension Pack for Java, or any text editor and the Command Prompt</li></ul></section>
+<section class="card"><h2>Program</h2><div class="codebox"><div class="pane" data-pane="0"><div class="code-head"><span class="fname">FinallyDemo.java</span><span class="btns"><button type="button" class="btn sm" data-copy>Copy</button><button type="button" class="btn sm" data-download="FinallyDemo.java">Download</button></span></div><pre class="code"><code><span class="kd">public</span><span class="w"> </span><span class="kd">class</span> <span class="nc">FinallyDemo</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">static</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">test</span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">divisor</span><span class="p">,</span><span class="w"> </span><span class="kt">boolean</span><span class="w"> </span><span class="n">handle</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="s">"-- divisor "</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">divisor</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="p">(</span><span class="n">handle</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="s">" (handled)"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s">" (not handled)"</span><span class="p">));</span>
+<span class="w">        </span><span class="k">try</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="s">"Result: "</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">100</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">divisor</span><span class="p">);</span>
+<span class="w">        </span><span class="p">}</span><span class="w"> </span><span class="k">catch</span><span class="w"> </span><span class="p">(</span><span class="n">ArithmeticException</span><span class="w"> </span><span class="n">e</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="n">handle</span><span class="p">)</span><span class="w"> </span><span class="k">throw</span><span class="w"> </span><span class="n">e</span><span class="p">;</span><span class="w">              </span><span class="c1">// pass it on</span>
+<span class="w">            </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="s">"Caught: "</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">e</span><span class="p">.</span><span class="na">getMessage</span><span class="p">());</span>
+<span class="w">        </span><span class="p">}</span><span class="w"> </span><span class="k">finally</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="s">"finally: closing resources"</span><span class="p">);</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">    </span><span class="kd">public</span><span class="w"> </span><span class="kd">static</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">main</span><span class="p">(</span><span class="n">String</span><span class="o">[]</span><span class="w"> </span><span class="n">args</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">test</span><span class="p">(</span><span class="mi">5</span><span class="p">,</span><span class="w"> </span><span class="kc">true</span><span class="p">);</span><span class="w">       </span><span class="c1">// no exception</span>
+<span class="w">        </span><span class="n">test</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="kc">true</span><span class="p">);</span><span class="w">       </span><span class="c1">// exception handled</span>
+<span class="w">        </span><span class="n">test</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="kc">false</span><span class="p">);</span><span class="w">      </span><span class="c1">// exception not handled</span>
+<span class="w">        </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="s">"not reached"</span><span class="p">);</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre><textarea class="raw" hidden readonly>public class FinallyDemo {
+    static void test(int divisor, boolean handle) {
+        System.out.println(&quot;-- divisor &quot; + divisor + (handle ? &quot; (handled)&quot; : &quot; (not handled)&quot;));
+        try {
+            System.out.println(&quot;Result: &quot; + 100 / divisor);
+        } catch (ArithmeticException e) {
+            if (!handle) throw e;              // pass it on
+            System.out.println(&quot;Caught: &quot; + e.getMessage());
+        } finally {
+            System.out.println(&quot;finally: closing resources&quot;);
+        }
+    }
+    public static void main(String[] args) {
+        test(5, true);       // no exception
+        test(0, true);       // exception handled
+        test(0, false);      // exception not handled
+        System.out.println(&quot;not reached&quot;);
+    }
+}
+</textarea></div></div></section>
+<section class="card"><h2>Output</h2><p class="muted small">Actual output of the program, compiled and run with a real JDK while this website was being prepared.</p><div class="outbox"><pre class="out">-- divisor 5 (handled)
+Result: 20
+finally: closing resources
+-- divisor 0 (handled)
+Caught: / by zero
+finally: closing resources
+-- divisor 0 (not handled)
+finally: closing resources
+Exception in thread &quot;main&quot; java.lang.ArithmeticException: / by zero
+	at FinallyDemo.test(FinallyDemo.java:5)
+	at FinallyDemo.main(FinallyDemo.java:16)
+</pre></div><p class="note">The program stops with an exception on purpose. The error message is part of the expected output; the line numbers in it refer to the source file.</p></section>
+<section class="card"><h2>Explanation</h2><ul><li>Case 1: no exception — try completes and then finally runs. Case 2: the exception is caught — catch runs and then finally. Case 3: the exception is thrown again — finally still runs before the exception leaves the method and ends the program.</li><li>finally is the right place for clean-up work such as closing files or connections.</li></ul></section>
+<section class="card runner" data-runner='{&quot;id&quot;: &quot;lab-c5&quot;, &quot;main&quot;: &quot;FinallyDemo&quot;, &quot;files&quot;: {&quot;FinallyDemo.java&quot;: &quot;public class FinallyDemo {\n    static void test(int divisor, boolean handle) {\n        System.out.println(\&quot;-- divisor \&quot; + divisor + (handle ? \&quot; (handled)\&quot; : \&quot; (not handled)\&quot;));\n        try {\n            System.out.println(\&quot;Result: \&quot; + 100 / divisor);\n        } catch (ArithmeticException e) {\n            if (!handle) throw e;              // pass it on\n            System.out.println(\&quot;Caught: \&quot; + e.getMessage());\n        } finally {\n            System.out.println(\&quot;finally: closing resources\&quot;);\n        }\n    }\n    public static void main(String[] args) {\n        test(5, true);       // no exception\n        test(0, true);       // exception handled\n        test(0, false);      // exception not handled\n        System.out.println(\&quot;not reached\&quot;);\n    }\n}\n&quot;}, &quot;args&quot;: [], &quot;stdin&quot;: &quot;&quot;, &quot;inputs&quot;: {}, &quot;outputs&quot;: []}'>
+<h2 id="run">Run it yourself</h2>
+<p class="muted small">The program is compiled and run by a real Java compiler (javac) and Java virtual machine inside your browser. You can edit the code before running it. The first run takes a few seconds while Java loads.</p>
+<div class="editor"></div>
+<details class="opts">
+<summary>Program input</summary>
+<label class="lbl">Command-line arguments</label>
+<input class="io" data-args type="text" value="" placeholder="for example: Simran BCA" spellcheck="false">
+<label class="lbl">Keyboard input (System.in)</label>
+<p class="muted small">Leave empty if the program does not read from the keyboard.</p>
+<textarea class="io" data-stdin rows="2" spellcheck="false"></textarea>
+
+</details>
+<div class="run-bar">
+<button type="button" class="btn primary" data-run>Run Program</button>
+<button type="button" class="btn" data-reset>Reset code</button>
+<span class="status" role="status" aria-live="polite"></span>
+</div>
+<div class="term-wrap" hidden><div class="out-title">Output</div><pre class="term"></pre><div class="files-out"></div></div>
+</section>
+<section class="card"><h2>Compile and run on your computer</h2><p>Save the file(s) in one folder with exactly the names shown above, open a terminal in that folder and type:</p><pre class="plain">javac FinallyDemo.java
+java FinallyDemo</pre><p class="muted small">See <a href="setup.html">Setup</a> to install the JDK and Visual Studio Code.</p></section>
+<section class="card"><h2>Common errors</h2><div class="tablewrap"><table><thead><tr><th>Error or problem</th><th>How to fix it</th></tr></thead><tbody><tr><td><code>Returning a value from finally</code></td><td>A return in finally overrides the try/catch result and hides exceptions; avoid it.</td></tr><tr><td><code>Expecting finally after System.exit()</code></td><td>System.exit() stops the JVM, so finally does not run.</td></tr></tbody></table></div></section>
+<section class="card"><h2>Viva questions</h2><details class="qa"><summary>When does the finally block execute?</summary><p>Always after try (and catch), whether or not an exception occurs — except when the JVM exits.</p></details><details class="qa"><summary>Can try be used with only finally?</summary><p>Yes, try-finally is allowed.</p></details><details class="qa"><summary>What is finally usually used for?</summary><p>Releasing resources such as files, streams and database connections.</p></details><details class="qa"><summary>What replaces many finally blocks in Java 7+?</summary><p>try-with-resources.</p></details></section>
+<nav class="pn" aria-label="Previous and next"><a class="prev" href="lab-c4.html"><span>← Previous</span>Practical C4: Multiple catch Blocks and Their Order</a><a class="next" href="lab-c6.html"><span>Next →</span>Practical C6: Throwing Exceptions with throw</a></nav>
+</main>
+<footer class="foot"><div class="wrap">
+<p>Appendix to <em>Fundamentals of Java Programming</em> by Dr. Puneet Kumar.</p>
+<p class="small">Programs run in your own browser. Nothing you type is sent to any server.</p>
+</div></footer>
+<script src="assets/site.js"></script><script src="assets/runner.js"></script>
+</body>
+</html>

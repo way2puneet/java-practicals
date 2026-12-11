@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Practical C4: Multiple catch Blocks and Their Order · Java Practicals</title>
+<meta name="description" content="To handle different exceptions arising from one try block with separate catch blocks, and to place the general catch block last.">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap top-in">
+    <a class="brand" href="index.html"><span class="logo" aria-hidden="true">J</span><span>Java Practicals</span></a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav id="nav" class="nav"><a href="index.html">Home</a><a href="setup.html">Setup</a><a href="chapters.html">Programs</a><a href="labs.html" aria-current=page>Lab Practicals</a><a href="compiler.html">Compiler</a><a href="downloads.html">Downloads</a></nav>
+    <form class="search" role="search" action="search.html">
+      <input type="search" name="q" placeholder="Search programs…" aria-label="Search programs" autocomplete="off">
+      <div class="search-pop" hidden></div>
+    </form>
+  </div>
+</header>
+<main id="main" class="wrap">
+<p class="crumbs"><a href="labs.html">Lab Practicals</a> › <a href="labs.html#sec-c">Section C</a></p>
+<p class="kicker">Section C · Exception Handling and Multithreading</p>
+<h1><span class="num">Practical C4</span> Multiple catch Blocks and Their Order</h1>
+<p class="chips"><span class="chip lab">Syllabus-based practical</span> <span class="chip ok">Runs in browser</span></p>
+<p class="note">This practical is based on the topic “Use of multiple catch blocks” of the GNDU syllabus. It was prepared for this website and is not an official list issued by the university.</p>
+<section class="card"><h2>Aim</h2><p>To handle different exceptions arising from one try block with separate catch blocks, and to place the general catch block last.</p><h2>Requirements</h2><ul><li>A computer with Windows 10/11, Linux or macOS</li><li>Eclipse Temurin JDK 25 LTS (any JDK 8 or later works)</li><li>Visual Studio Code with the Extension Pack for Java, or any text editor and the Command Prompt</li></ul></section>
+<section class="card"><h2>Program</h2><div class="codebox"><div class="pane" data-pane="0"><div class="code-head"><span class="fname">ResultEntry.java</span><span class="btns"><button type="button" class="btn sm" data-copy>Copy</button><button type="button" class="btn sm" data-download="ResultEntry.java">Download</button></span></div><pre class="code"><code><span class="kd">public</span><span class="w"> </span><span class="kd">class</span> <span class="nc">ResultEntry</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">public</span><span class="w"> </span><span class="kd">static</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">main</span><span class="p">(</span><span class="n">String</span><span class="o">[]</span><span class="w"> </span><span class="n">args</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">String</span><span class="o">[][]</span><span class="w"> </span><span class="n">tests</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="p">{</span><span class="s">"Java"</span><span class="p">,</span><span class="w"> </span><span class="s">"78"</span><span class="p">},</span><span class="w"> </span><span class="p">{</span><span class="s">"DBMS"</span><span class="p">},</span><span class="w"> </span><span class="p">{</span><span class="s">"Networks"</span><span class="p">,</span><span class="w"> </span><span class="s">"A+"</span><span class="p">},</span>
+<span class="w">                             </span><span class="p">{</span><span class="s">"OS"</span><span class="p">,</span><span class="w"> </span><span class="s">"0"</span><span class="p">},</span><span class="w"> </span><span class="kc">null</span><span class="w"> </span><span class="p">};</span>
+<span class="w">        </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="n">String</span><span class="o">[]</span><span class="w"> </span><span class="n">t</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">tests</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="k">try</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                </span><span class="n">String</span><span class="w"> </span><span class="n">subject</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">t</span><span class="o">[</span><span class="mi">0</span><span class="o">]</span><span class="p">;</span>
+<span class="w">                </span><span class="kt">int</span><span class="w"> </span><span class="n">marks</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Integer</span><span class="p">.</span><span class="na">parseInt</span><span class="p">(</span><span class="n">t</span><span class="o">[</span><span class="mi">1</span><span class="o">]</span><span class="p">);</span>
+<span class="w">                </span><span class="kt">int</span><span class="w"> </span><span class="n">ratio</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">100</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">marks</span><span class="p">;</span>
+<span class="w">                </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="n">subject</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="s">": "</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">marks</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="s">" (ratio "</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">ratio</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="s">")"</span><span class="p">);</span>
+<span class="w">            </span><span class="p">}</span><span class="w"> </span><span class="k">catch</span><span class="w"> </span><span class="p">(</span><span class="n">ArrayIndexOutOfBoundsException</span><span class="w"> </span><span class="n">e</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="s">"Marks missing"</span><span class="p">);</span>
+<span class="w">            </span><span class="p">}</span><span class="w"> </span><span class="k">catch</span><span class="w"> </span><span class="p">(</span><span class="n">NumberFormatException</span><span class="w"> </span><span class="n">e</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="s">"Not a number: "</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">e</span><span class="p">.</span><span class="na">getMessage</span><span class="p">());</span>
+<span class="w">            </span><span class="p">}</span><span class="w"> </span><span class="k">catch</span><span class="w"> </span><span class="p">(</span><span class="n">ArithmeticException</span><span class="w"> </span><span class="n">e</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="s">"Zero marks: "</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">e</span><span class="p">.</span><span class="na">getMessage</span><span class="p">());</span>
+<span class="w">            </span><span class="p">}</span><span class="w"> </span><span class="k">catch</span><span class="w"> </span><span class="p">(</span><span class="n">Exception</span><span class="w"> </span><span class="n">e</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="s">"Other error: "</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">e</span><span class="p">.</span><span class="na">getClass</span><span class="p">().</span><span class="na">getSimpleName</span><span class="p">());</span>
+<span class="w">            </span><span class="p">}</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre><textarea class="raw" hidden readonly>public class ResultEntry {
+    public static void main(String[] args) {
+        String[][] tests = { {&quot;Java&quot;, &quot;78&quot;}, {&quot;DBMS&quot;}, {&quot;Networks&quot;, &quot;A+&quot;},
+                             {&quot;OS&quot;, &quot;0&quot;}, null };
+        for (String[] t : tests) {
+            try {
+                String subject = t[0];
+                int marks = Integer.parseInt(t[1]);
+                int ratio = 100 / marks;
+                System.out.println(subject + &quot;: &quot; + marks + &quot; (ratio &quot; + ratio + &quot;)&quot;);
+            } catch (ArrayIndexOutOfBoundsException e) {
+                System.out.println(&quot;Marks missing&quot;);
+            } catch (NumberFormatException e) {
+                System.out.println(&quot;Not a number: &quot; + e.getMessage());
+            } catch (ArithmeticException e) {
+                System.out.println(&quot;Zero marks: &quot; + e.getMessage());
+            } catch (Exception e) {
+                System.out.println(&quot;Other error: &quot; + e.getClass().getSimpleName());
+            }
+        }
+    }
+}
+</textarea></div></div></section>
+<section class="card"><h2>Output</h2><p class="muted small">Actual output of the program, compiled and run with a real JDK while this website was being prepared.</p><div class="outbox"><pre class="out">Java: 78 (ratio 1)
+Marks missing
+Not a number: For input string: &quot;A+&quot;
+Zero marks: / by zero
+Other error: NullPointerException
+</pre></div></section>
+<section class="card"><h2>Explanation</h2><ul><li>Each test row causes a different problem: a missing element, a non-numeric value, zero marks, and a null row (NullPointerException, caught by the general block).</li><li>Only the first matching catch block runs. Exception is written last; placing it first would make the later blocks unreachable and the compiler would report exception ... has already been caught.</li></ul></section>
+<section class="card runner" data-runner='{&quot;id&quot;: &quot;lab-c4&quot;, &quot;main&quot;: &quot;ResultEntry&quot;, &quot;files&quot;: {&quot;ResultEntry.java&quot;: &quot;public class ResultEntry {\n    public static void main(String[] args) {\n        String[][] tests = { {\&quot;Java\&quot;, \&quot;78\&quot;}, {\&quot;DBMS\&quot;}, {\&quot;Networks\&quot;, \&quot;A+\&quot;},\n                             {\&quot;OS\&quot;, \&quot;0\&quot;}, null };\n        for (String[] t : tests) {\n            try {\n                String subject = t[0];\n                int marks = Integer.parseInt(t[1]);\n                int ratio = 100 / marks;\n                System.out.println(subject + \&quot;: \&quot; + marks + \&quot; (ratio \&quot; + ratio + \&quot;)\&quot;);\n            } catch (ArrayIndexOutOfBoundsException e) {\n                System.out.println(\&quot;Marks missing\&quot;);\n            } catch (NumberFormatException e) {\n                System.out.println(\&quot;Not a number: \&quot; + e.getMessage());\n            } catch (ArithmeticException e) {\n                System.out.println(\&quot;Zero marks: \&quot; + e.getMessage());\n            } catch (Exception e) {\n                System.out.println(\&quot;Other error: \&quot; + e.getClass().getSimpleName());\n            }\n        }\n    }\n}\n&quot;}, &quot;args&quot;: [], &quot;stdin&quot;: &quot;&quot;, &quot;inputs&quot;: {}, &quot;outputs&quot;: []}'>
+<h2 id="run">Run it yourself</h2>
+<p class="muted small">The program is compiled and run by a real Java compiler (javac) and Java virtual machine inside your browser. You can edit the code before running it. The first run takes a few seconds while Java loads.</p>
+<div class="editor"></div>
+<details class="opts">
+<summary>Program input</summary>
+<label class="lbl">Command-line arguments</label>
+<input class="io" data-args type="text" value="" placeholder="for example: Simran BCA" spellcheck="false">
+<label class="lbl">Keyboard input (System.in)</label>
+<p class="muted small">Leave empty if the program does not read from the keyboard.</p>
+<textarea class="io" data-stdin rows="2" spellcheck="false"></textarea>
+
+</details>
+<div class="run-bar">
+<button type="button" class="btn primary" data-run>Run Program</button>
+<button type="button" class="btn" data-reset>Reset code</button>
+<span class="status" role="status" aria-live="polite"></span>
+</div>
+<div class="term-wrap" hidden><div class="out-title">Output</div><pre class="term"></pre><div class="files-out"></div></div>
+</section>
+<section class="card"><h2>Compile and run on your computer</h2><p>Save the file(s) in one folder with exactly the names shown above, open a terminal in that folder and type:</p><pre class="plain">javac ResultEntry.java
+java ResultEntry</pre><p class="muted small">See <a href="setup.html">Setup</a> to install the JDK and Visual Studio Code.</p></section>
+<section class="card"><h2>Common errors</h2><div class="tablewrap"><table><thead><tr><th>Error or problem</th><th>How to fix it</th></tr></thead><tbody><tr><td><code>error: exception ArithmeticException has already been caught</code></td><td>Put subclass catch blocks before superclass ones.</td></tr><tr><td><code>Expecting more than one catch block to run</code></td><td>After one catch block executes, control leaves the try-catch.</td></tr></tbody></table></div></section>
+<section class="card"><h2>Viva questions</h2><details class="qa"><summary>How many catch blocks can follow a try block?</summary><p>Any number.</p></details><details class="qa"><summary>In what order should catch blocks be written?</summary><p>From the most specific (subclass) to the most general (superclass).</p></details><details class="qa"><summary>What is a multi-catch block?</summary><p>One catch for several types joined with |, e.g. catch (A | B e).</p></details><details class="qa"><summary>Can two catch blocks catch the same exception type?</summary><p>No.</p></details></section>
+<nav class="pn" aria-label="Previous and next"><a class="prev" href="lab-c3.html"><span>← Previous</span>Practical C3: Handling Exceptions with try-catch</a><a class="next" href="lab-c5.html"><span>Next →</span>Practical C5: The finally Block</a></nav>
+</main>
+<footer class="foot"><div class="wrap">
+<p>Appendix to <em>Fundamentals of Java Programming</em> by Dr. Puneet Kumar.</p>
+<p class="small">Programs run in your own browser. Nothing you type is sent to any server.</p>
+</div></footer>
+<script src="assets/site.js"></script><script src="assets/runner.js"></script>
+</body>
+</html>

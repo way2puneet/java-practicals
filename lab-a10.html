@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Practical A10: Declaring and Initializing Strings in Different Ways · Java Practicals</title>
+<meta name="description" content="To create String objects from a literal, with new, from a char array and from a part of a char array.">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap top-in">
+    <a class="brand" href="index.html"><span class="logo" aria-hidden="true">J</span><span>Java Practicals</span></a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav id="nav" class="nav"><a href="index.html">Home</a><a href="setup.html">Setup</a><a href="chapters.html">Programs</a><a href="labs.html" aria-current=page>Lab Practicals</a><a href="compiler.html">Compiler</a><a href="downloads.html">Downloads</a></nav>
+    <form class="search" role="search" action="search.html">
+      <input type="search" name="q" placeholder="Search programs…" aria-label="Search programs" autocomplete="off">
+      <div class="search-pop" hidden></div>
+    </form>
+  </div>
+</header>
+<main id="main" class="wrap">
+<p class="crumbs"><a href="labs.html">Lab Practicals</a> › <a href="labs.html#sec-a">Section A</a></p>
+<p class="kicker">Section A · Java Basics, OOP Concepts and Strings</p>
+<h1><span class="num">Practical A10</span> Declaring and Initializing Strings in Different Ways</h1>
+<p class="chips"><span class="chip lab">Syllabus-based practical</span> <span class="chip ok">Runs in browser</span></p>
+<p class="note">This practical is based on the topic “Declaration and initialisation of strings” of the GNDU syllabus. It was prepared for this website and is not an official list issued by the university.</p>
+<section class="card"><h2>Aim</h2><p>To create String objects from a literal, with new, from a char array and from a part of a char array.</p><h2>Requirements</h2><ul><li>A computer with Windows 10/11, Linux or macOS</li><li>Eclipse Temurin JDK 25 LTS (any JDK 8 or later works)</li><li>Visual Studio Code with the Extension Pack for Java, or any text editor and the Command Prompt</li></ul></section>
+<section class="card"><h2>Program</h2><div class="codebox"><div class="pane" data-pane="0"><div class="code-head"><span class="fname">CreateStrings.java</span><span class="btns"><button type="button" class="btn sm" data-copy>Copy</button><button type="button" class="btn sm" data-download="CreateStrings.java">Download</button></span></div><pre class="code"><code><span class="kd">public</span><span class="w"> </span><span class="kd">class</span> <span class="nc">CreateStrings</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">public</span><span class="w"> </span><span class="kd">static</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">main</span><span class="p">(</span><span class="n">String</span><span class="o">[]</span><span class="w"> </span><span class="n">args</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">String</span><span class="w"> </span><span class="n">s1</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"Jalandhar"</span><span class="p">;</span>
+<span class="w">        </span><span class="n">String</span><span class="w"> </span><span class="n">s2</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">String</span><span class="p">(</span><span class="s">"Jalandhar"</span><span class="p">);</span>
+<span class="w">        </span><span class="kt">char</span><span class="o">[]</span><span class="w"> </span><span class="n">letters</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="sc">'P'</span><span class="p">,</span><span class="w"> </span><span class="sc">'a'</span><span class="p">,</span><span class="w"> </span><span class="sc">'t'</span><span class="p">,</span><span class="w"> </span><span class="sc">'i'</span><span class="p">,</span><span class="w"> </span><span class="sc">'a'</span><span class="p">,</span><span class="w"> </span><span class="sc">'l'</span><span class="p">,</span><span class="w"> </span><span class="sc">'a'</span><span class="p">};</span>
+<span class="w">        </span><span class="n">String</span><span class="w"> </span><span class="n">s3</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">String</span><span class="p">(</span><span class="n">letters</span><span class="p">);</span>
+<span class="w">        </span><span class="n">String</span><span class="w"> </span><span class="n">s4</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">String</span><span class="p">(</span><span class="n">letters</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">4</span><span class="p">);</span>
+<span class="w">        </span><span class="n">String</span><span class="w"> </span><span class="n">s5</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">String</span><span class="p">.</span><span class="na">valueOf</span><span class="p">(</span><span class="mi">2026</span><span class="p">);</span>
+<span class="w">        </span><span class="n">String</span><span class="w"> </span><span class="n">s6</span><span class="p">;</span><span class="w">                       </span><span class="c1">// declared only</span>
+<span class="w">        </span><span class="n">s6</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">s1</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="s">" Cantt"</span><span class="p">;</span>
+
+<span class="w">        </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="s">"s1 = "</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">s1</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="s">"  (length "</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">s1</span><span class="p">.</span><span class="na">length</span><span class="p">()</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="s">")"</span><span class="p">);</span>
+<span class="w">        </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="s">"s2 = "</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">s2</span><span class="p">);</span>
+<span class="w">        </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="s">"s3 = "</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">s3</span><span class="p">);</span>
+<span class="w">        </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="s">"s4 = "</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">s4</span><span class="p">);</span>
+<span class="w">        </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="s">"s5 = "</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">s5</span><span class="p">);</span>
+<span class="w">        </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="s">"s6 = "</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">s6</span><span class="p">);</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre><textarea class="raw" hidden readonly>public class CreateStrings {
+    public static void main(String[] args) {
+        String s1 = &quot;Jalandhar&quot;;
+        String s2 = new String(&quot;Jalandhar&quot;);
+        char[] letters = {&#x27;P&#x27;, &#x27;a&#x27;, &#x27;t&#x27;, &#x27;i&#x27;, &#x27;a&#x27;, &#x27;l&#x27;, &#x27;a&#x27;};
+        String s3 = new String(letters);
+        String s4 = new String(letters, 0, 4);
+        String s5 = String.valueOf(2026);
+        String s6;                       // declared only
+        s6 = s1 + &quot; Cantt&quot;;
+
+        System.out.println(&quot;s1 = &quot; + s1 + &quot;  (length &quot; + s1.length() + &quot;)&quot;);
+        System.out.println(&quot;s2 = &quot; + s2);
+        System.out.println(&quot;s3 = &quot; + s3);
+        System.out.println(&quot;s4 = &quot; + s4);
+        System.out.println(&quot;s5 = &quot; + s5);
+        System.out.println(&quot;s6 = &quot; + s6);
+    }
+}
+</textarea></div></div></section>
+<section class="card"><h2>Output</h2><p class="muted small">Actual output of the program, compiled and run with a real JDK while this website was being prepared.</p><div class="outbox"><pre class="out">s1 = Jalandhar  (length 9)
+s2 = Jalandhar
+s3 = Patiala
+s4 = Pati
+s5 = 2026
+s6 = Jalandhar Cantt
+</pre></div></section>
+<section class="card"><h2>Explanation</h2><ul><li>A literal is the usual way; new String(...) creates a separate object with the same text.</li><li>new String(letters) builds a string from all the characters of the array, and new String(letters, 0, 4) from 4 characters starting at index 0 (&quot;Pati&quot;).</li><li>String.valueOf() turns a number into a string. s6 is declared first and initialized later.</li></ul></section>
+<section class="card runner" data-runner='{&quot;id&quot;: &quot;lab-a10&quot;, &quot;main&quot;: &quot;CreateStrings&quot;, &quot;files&quot;: {&quot;CreateStrings.java&quot;: &quot;public class CreateStrings {\n    public static void main(String[] args) {\n        String s1 = \&quot;Jalandhar\&quot;;\n        String s2 = new String(\&quot;Jalandhar\&quot;);\n        char[] letters = {&#x27;P&#x27;, &#x27;a&#x27;, &#x27;t&#x27;, &#x27;i&#x27;, &#x27;a&#x27;, &#x27;l&#x27;, &#x27;a&#x27;};\n        String s3 = new String(letters);\n        String s4 = new String(letters, 0, 4);\n        String s5 = String.valueOf(2026);\n        String s6;                       // declared only\n        s6 = s1 + \&quot; Cantt\&quot;;\n\n        System.out.println(\&quot;s1 = \&quot; + s1 + \&quot;  (length \&quot; + s1.length() + \&quot;)\&quot;);\n        System.out.println(\&quot;s2 = \&quot; + s2);\n        System.out.println(\&quot;s3 = \&quot; + s3);\n        System.out.println(\&quot;s4 = \&quot; + s4);\n        System.out.println(\&quot;s5 = \&quot; + s5);\n        System.out.println(\&quot;s6 = \&quot; + s6);\n    }\n}\n&quot;}, &quot;args&quot;: [], &quot;stdin&quot;: &quot;&quot;, &quot;inputs&quot;: {}, &quot;outputs&quot;: []}'>
+<h2 id="run">Run it yourself</h2>
+<p class="muted small">The program is compiled and run by a real Java compiler (javac) and Java virtual machine inside your browser. You can edit the code before running it. The first run takes a few seconds while Java loads.</p>
+<div class="editor"></div>
+<details class="opts">
+<summary>Program input</summary>
+<label class="lbl">Command-line arguments</label>
+<input class="io" data-args type="text" value="" placeholder="for example: Simran BCA" spellcheck="false">
+<label class="lbl">Keyboard input (System.in)</label>
+<p class="muted small">Leave empty if the program does not read from the keyboard.</p>
+<textarea class="io" data-stdin rows="2" spellcheck="false"></textarea>
+
+</details>
+<div class="run-bar">
+<button type="button" class="btn primary" data-run>Run Program</button>
+<button type="button" class="btn" data-reset>Reset code</button>
+<span class="status" role="status" aria-live="polite"></span>
+</div>
+<div class="term-wrap" hidden><div class="out-title">Output</div><pre class="term"></pre><div class="files-out"></div></div>
+</section>
+<section class="card"><h2>Compile and run on your computer</h2><p>Save the file(s) in one folder with exactly the names shown above, open a terminal in that folder and type:</p><pre class="plain">javac CreateStrings.java
+java CreateStrings</pre><p class="muted small">See <a href="setup.html">Setup</a> to install the JDK and Visual Studio Code.</p></section>
+<section class="card"><h2>Common errors</h2><div class="tablewrap"><table><thead><tr><th>Error or problem</th><th>How to fix it</th></tr></thead><tbody><tr><td><code>error: variable s6 might not have been initialized</code></td><td>A local String must be given a value before it is used.</td></tr><tr><td><code>error: incompatible types: char cannot be converted to String</code></td><td>Use double quotes for strings: &quot;A&quot;; single quotes make a char.</td></tr></tbody></table></div></section>
+<section class="card"><h2>Viva questions</h2><details class="qa"><summary>Is String a primitive type?</summary><p>No; String is a class in java.lang, and strings are objects.</p></details><details class="qa"><summary>What is the difference between String s = &quot;Java&quot; and new String(&quot;Java&quot;)?</summary><p>The literal uses the string pool and may share an object; new always creates a new object.</p></details><details class="qa"><summary>How do you find the number of characters in a string?</summary><p>With the length() method.</p></details><details class="qa"><summary>Which package contains the String class?</summary><p>java.lang, which is imported automatically.</p></details></section>
+<nav class="pn" aria-label="Previous and next"><a class="prev" href="lab-a9.html"><span>← Previous</span>Practical A9: Classes and Objects: A Mobile Phone Class</a><a class="next" href="lab-a11.html"><span>Next →</span>Practical A11: Demonstrating String Immutability</a></nav>
+</main>
+<footer class="foot"><div class="wrap">
+<p>Appendix to <em>Fundamentals of Java Programming</em> by Dr. Puneet Kumar.</p>
+<p class="small">Programs run in your own browser. Nothing you type is sent to any server.</p>
+</div></footer>
+<script src="assets/site.js"></script><script src="assets/runner.js"></script>
+</body>
+</html>

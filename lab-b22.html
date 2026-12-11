@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Practical B22: Static and Runtime Polymorphism · Java Practicals</title>
+<meta name="description" content="To demonstrate compile-time polymorphism with method overloading and run-time polymorphism with method overriding and dynamic method dispatch.">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap top-in">
+    <a class="brand" href="index.html"><span class="logo" aria-hidden="true">J</span><span>Java Practicals</span></a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav id="nav" class="nav"><a href="index.html">Home</a><a href="setup.html">Setup</a><a href="chapters.html">Programs</a><a href="labs.html" aria-current=page>Lab Practicals</a><a href="compiler.html">Compiler</a><a href="downloads.html">Downloads</a></nav>
+    <form class="search" role="search" action="search.html">
+      <input type="search" name="q" placeholder="Search programs…" aria-label="Search programs" autocomplete="off">
+      <div class="search-pop" hidden></div>
+    </form>
+  </div>
+</header>
+<main id="main" class="wrap">
+<p class="crumbs"><a href="labs.html">Lab Practicals</a> › <a href="labs.html#sec-b">Section B</a></p>
+<p class="kicker">Section B · Classes and Inheritance</p>
+<h1><span class="num">Practical B22</span> Static and Runtime Polymorphism</h1>
+<p class="chips"><span class="chip lab">Syllabus-based practical</span> <span class="chip ok">Runs in browser</span></p>
+<p class="note">This practical is based on the topic “Static polymorphism and runtime polymorphism” of the GNDU syllabus. It was prepared for this website and is not an official list issued by the university.</p>
+<section class="card"><h2>Aim</h2><p>To demonstrate compile-time polymorphism with method overloading and run-time polymorphism with method overriding and dynamic method dispatch.</p><h2>Requirements</h2><ul><li>A computer with Windows 10/11, Linux or macOS</li><li>Eclipse Temurin JDK 25 LTS (any JDK 8 or later works)</li><li>Visual Studio Code with the Extension Pack for Java, or any text editor and the Command Prompt</li></ul></section>
+<section class="card"><h2>Program</h2><div class="codebox"><div class="pane" data-pane="0"><div class="code-head"><span class="fname">PolymorphismDemo.java</span><span class="btns"><button type="button" class="btn sm" data-copy>Copy</button><button type="button" class="btn sm" data-download="PolymorphismDemo.java">Download</button></span></div><pre class="code"><code><span class="kd">class</span> <span class="nc">AreaCalc</span><span class="w"> </span><span class="p">{</span><span class="w">                                       </span><span class="c1">// static polymorphism</span>
+<span class="w">    </span><span class="kt">double</span><span class="w"> </span><span class="nf">area</span><span class="p">(</span><span class="kt">double</span><span class="w"> </span><span class="n">r</span><span class="p">)</span><span class="w">            </span><span class="p">{</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="n">Math</span><span class="p">.</span><span class="na">PI</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">r</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">r</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+<span class="w">    </span><span class="kt">double</span><span class="w"> </span><span class="nf">area</span><span class="p">(</span><span class="kt">double</span><span class="w"> </span><span class="n">l</span><span class="p">,</span><span class="w"> </span><span class="kt">double</span><span class="w"> </span><span class="n">w</span><span class="p">)</span><span class="w">  </span><span class="p">{</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="n">l</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">w</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+<span class="w">    </span><span class="kt">int</span><span class="w">    </span><span class="nf">area</span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">side</span><span class="p">)</span><span class="w">            </span><span class="p">{</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="n">side</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">side</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+<span class="p">}</span>
+
+<span class="kd">class</span> <span class="nc">Payment</span><span class="w"> </span><span class="p">{</span><span class="w">                                        </span><span class="c1">// runtime polymorphism</span>
+<span class="w">    </span><span class="kt">void</span><span class="w"> </span><span class="nf">pay</span><span class="p">(</span><span class="kt">double</span><span class="w"> </span><span class="n">amount</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="s">"Paid Rs. "</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">amount</span><span class="p">);</span><span class="w"> </span><span class="p">}</span>
+<span class="p">}</span>
+<span class="kd">class</span> <span class="nc">UpiPayment</span><span class="w"> </span><span class="kd">extends</span><span class="w"> </span><span class="n">Payment</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kt">void</span><span class="w"> </span><span class="nf">pay</span><span class="p">(</span><span class="kt">double</span><span class="w"> </span><span class="n">amount</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="s">"Paid Rs. "</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">amount</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="s">" by UPI"</span><span class="p">);</span><span class="w"> </span><span class="p">}</span>
+<span class="p">}</span>
+<span class="kd">class</span> <span class="nc">CardPayment</span><span class="w"> </span><span class="kd">extends</span><span class="w"> </span><span class="n">Payment</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kt">void</span><span class="w"> </span><span class="nf">pay</span><span class="p">(</span><span class="kt">double</span><span class="w"> </span><span class="n">amount</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="s">"Paid Rs. "</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">amount</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="s">" by card (+1% charge)"</span><span class="p">);</span><span class="w"> </span><span class="p">}</span>
+<span class="p">}</span>
+
+<span class="kd">public</span><span class="w"> </span><span class="kd">class</span> <span class="nc">PolymorphismDemo</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">public</span><span class="w"> </span><span class="kd">static</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">main</span><span class="p">(</span><span class="n">String</span><span class="o">[]</span><span class="w"> </span><span class="n">args</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">AreaCalc</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">AreaCalc</span><span class="p">();</span>
+<span class="w">        </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">printf</span><span class="p">(</span><span class="s">"Circle    : %.2f%n"</span><span class="p">,</span><span class="w"> </span><span class="n">a</span><span class="p">.</span><span class="na">area</span><span class="p">(</span><span class="mf">3.0</span><span class="p">));</span>
+<span class="w">        </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="s">"Rectangle : "</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">a</span><span class="p">.</span><span class="na">area</span><span class="p">(</span><span class="mf">4.0</span><span class="p">,</span><span class="w"> </span><span class="mf">2.5</span><span class="p">));</span>
+<span class="w">        </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="s">"Square    : "</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">a</span><span class="p">.</span><span class="na">area</span><span class="p">(</span><span class="mi">6</span><span class="p">));</span>
+
+<span class="w">        </span><span class="n">Payment</span><span class="w"> </span><span class="n">p</span><span class="p">;</span>
+<span class="w">        </span><span class="n">p</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">UpiPayment</span><span class="p">();</span><span class="w">   </span><span class="n">p</span><span class="p">.</span><span class="na">pay</span><span class="p">(</span><span class="mi">450</span><span class="p">);</span>
+<span class="w">        </span><span class="n">p</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">CardPayment</span><span class="p">();</span><span class="w">  </span><span class="n">p</span><span class="p">.</span><span class="na">pay</span><span class="p">(</span><span class="mi">1200</span><span class="p">);</span>
+<span class="w">        </span><span class="n">p</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">Payment</span><span class="p">();</span><span class="w">      </span><span class="n">p</span><span class="p">.</span><span class="na">pay</span><span class="p">(</span><span class="mi">99</span><span class="p">);</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre><textarea class="raw" hidden readonly>class AreaCalc {                                       // static polymorphism
+    double area(double r)            { return Math.PI * r * r; }
+    double area(double l, double w)  { return l * w; }
+    int    area(int side)            { return side * side; }
+}
+
+class Payment {                                        // runtime polymorphism
+    void pay(double amount) { System.out.println(&quot;Paid Rs. &quot; + amount); }
+}
+class UpiPayment extends Payment {
+    void pay(double amount) { System.out.println(&quot;Paid Rs. &quot; + amount + &quot; by UPI&quot;); }
+}
+class CardPayment extends Payment {
+    void pay(double amount) { System.out.println(&quot;Paid Rs. &quot; + amount + &quot; by card (+1% charge)&quot;); }
+}
+
+public class PolymorphismDemo {
+    public static void main(String[] args) {
+        AreaCalc a = new AreaCalc();
+        System.out.printf(&quot;Circle    : %.2f%n&quot;, a.area(3.0));
+        System.out.println(&quot;Rectangle : &quot; + a.area(4.0, 2.5));
+        System.out.println(&quot;Square    : &quot; + a.area(6));
+
+        Payment p;
+        p = new UpiPayment();   p.pay(450);
+        p = new CardPayment();  p.pay(1200);
+        p = new Payment();      p.pay(99);
+    }
+}
+</textarea></div></div></section>
+<section class="card"><h2>Output</h2><p class="muted small">Actual output of the program, compiled and run with a real JDK while this website was being prepared.</p><div class="outbox"><pre class="out">Circle    : 28.27
+Rectangle : 10.0
+Square    : 36
+Paid Rs. 450.0 by UPI
+Paid Rs. 1200.0 by card (+1% charge)
+Paid Rs. 99.0
+</pre></div></section>
+<section class="card"><h2>Explanation</h2><ul><li>Static (compile-time) polymorphism: three area() methods differ in parameters, and the compiler picks one from the arguments.</li><li>Runtime polymorphism: the variable p of type Payment refers to different objects. Which pay() runs is decided at run time by the object&#x27;s class (dynamic method dispatch).</li></ul></section>
+<section class="card runner" data-runner='{&quot;id&quot;: &quot;lab-b22&quot;, &quot;main&quot;: &quot;PolymorphismDemo&quot;, &quot;files&quot;: {&quot;PolymorphismDemo.java&quot;: &quot;class AreaCalc {                                       // static polymorphism\n    double area(double r)            { return Math.PI * r * r; }\n    double area(double l, double w)  { return l * w; }\n    int    area(int side)            { return side * side; }\n}\n\nclass Payment {                                        // runtime polymorphism\n    void pay(double amount) { System.out.println(\&quot;Paid Rs. \&quot; + amount); }\n}\nclass UpiPayment extends Payment {\n    void pay(double amount) { System.out.println(\&quot;Paid Rs. \&quot; + amount + \&quot; by UPI\&quot;); }\n}\nclass CardPayment extends Payment {\n    void pay(double amount) { System.out.println(\&quot;Paid Rs. \&quot; + amount + \&quot; by card (+1% charge)\&quot;); }\n}\n\npublic class PolymorphismDemo {\n    public static void main(String[] args) {\n        AreaCalc a = new AreaCalc();\n        System.out.printf(\&quot;Circle    : %.2f%n\&quot;, a.area(3.0));\n        System.out.println(\&quot;Rectangle : \&quot; + a.area(4.0, 2.5));\n        System.out.println(\&quot;Square    : \&quot; + a.area(6));\n\n        Payment p;\n        p = new UpiPayment();   p.pay(450);\n        p = new CardPayment();  p.pay(1200);\n        p = new Payment();      p.pay(99);\n    }\n}\n&quot;}, &quot;args&quot;: [], &quot;stdin&quot;: &quot;&quot;, &quot;inputs&quot;: {}, &quot;outputs&quot;: []}'>
+<h2 id="run">Run it yourself</h2>
+<p class="muted small">The program is compiled and run by a real Java compiler (javac) and Java virtual machine inside your browser. You can edit the code before running it. The first run takes a few seconds while Java loads.</p>
+<div class="editor"></div>
+<details class="opts">
+<summary>Program input</summary>
+<label class="lbl">Command-line arguments</label>
+<input class="io" data-args type="text" value="" placeholder="for example: Simran BCA" spellcheck="false">
+<label class="lbl">Keyboard input (System.in)</label>
+<p class="muted small">Leave empty if the program does not read from the keyboard.</p>
+<textarea class="io" data-stdin rows="2" spellcheck="false"></textarea>
+
+</details>
+<div class="run-bar">
+<button type="button" class="btn primary" data-run>Run Program</button>
+<button type="button" class="btn" data-reset>Reset code</button>
+<span class="status" role="status" aria-live="polite"></span>
+</div>
+<div class="term-wrap" hidden><div class="out-title">Output</div><pre class="term"></pre><div class="files-out"></div></div>
+</section>
+<section class="card"><h2>Compile and run on your computer</h2><p>Save the file(s) in one folder with exactly the names shown above, open a terminal in that folder and type:</p><pre class="plain">javac PolymorphismDemo.java
+java PolymorphismDemo</pre><p class="muted small">See <a href="setup.html">Setup</a> to install the JDK and Visual Studio Code.</p></section>
+<section class="card"><h2>Common errors</h2><div class="tablewrap"><table><thead><tr><th>Error or problem</th><th>How to fix it</th></tr></thead><tbody><tr><td><code>error: method area(double) is already defined</code></td><td>Overloaded methods must differ in their parameter lists, not only in return type.</td></tr><tr><td><code>Expecting overloading to depend on the object type at run time</code></td><td>Overload selection uses the declared types at compile time.</td></tr></tbody></table></div></section>
+<section class="card"><h2>Viva questions</h2><details class="qa"><summary>What is static polymorphism?</summary><p>Selection of a method at compile time, as in method overloading.</p></details><details class="qa"><summary>What is dynamic method dispatch?</summary><p>Choosing the overridden method to call at run time based on the actual object.</p></details><details class="qa"><summary>Is runtime polymorphism possible without inheritance?</summary><p>No; it needs a superclass/interface reference and overriding methods.</p></details><details class="qa"><summary>Which is faster, early or late binding?</summary><p>Early (static) binding, because the call is resolved by the compiler.</p></details></section>
+<nav class="pn" aria-label="Previous and next"><a class="prev" href="lab-b21.html"><span>← Previous</span>Practical B21: final Variables, final Methods and final Classes</a><a class="next" href="lab-b23.html"><span>Next →</span>Practical B23: Creating and Using a Package with an Interface</a></nav>
+</main>
+<footer class="foot"><div class="wrap">
+<p>Appendix to <em>Fundamentals of Java Programming</em> by Dr. Puneet Kumar.</p>
+<p class="small">Programs run in your own browser. Nothing you type is sent to any server.</p>
+</div></footer>
+<script src="assets/site.js"></script><script src="assets/runner.js"></script>
+</body>
+</html>

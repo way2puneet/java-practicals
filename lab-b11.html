@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Practical B11: Common Methods of the String Class · Java Practicals</title>
+<meta name="description" content="To use the important methods of the String class for searching, changing case, replacing, trimming, splitting and checking strings.">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap top-in">
+    <a class="brand" href="index.html"><span class="logo" aria-hidden="true">J</span><span>Java Practicals</span></a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav id="nav" class="nav"><a href="index.html">Home</a><a href="setup.html">Setup</a><a href="chapters.html">Programs</a><a href="labs.html" aria-current=page>Lab Practicals</a><a href="compiler.html">Compiler</a><a href="downloads.html">Downloads</a></nav>
+    <form class="search" role="search" action="search.html">
+      <input type="search" name="q" placeholder="Search programs…" aria-label="Search programs" autocomplete="off">
+      <div class="search-pop" hidden></div>
+    </form>
+  </div>
+</header>
+<main id="main" class="wrap">
+<p class="crumbs"><a href="labs.html">Lab Practicals</a> › <a href="labs.html#sec-b">Section B</a></p>
+<p class="kicker">Section B · Classes and Inheritance</p>
+<h1><span class="num">Practical B11</span> Common Methods of the String Class</h1>
+<p class="chips"><span class="chip lab">Syllabus-based practical</span> <span class="chip ok">Runs in browser</span></p>
+<p class="note">This practical is based on the topic “String class and its various operations” of the GNDU syllabus. It was prepared for this website and is not an official list issued by the university.</p>
+<section class="card"><h2>Aim</h2><p>To use the important methods of the String class for searching, changing case, replacing, trimming, splitting and checking strings.</p><h2>Requirements</h2><ul><li>A computer with Windows 10/11, Linux or macOS</li><li>Eclipse Temurin JDK 25 LTS (any JDK 8 or later works)</li><li>Visual Studio Code with the Extension Pack for Java, or any text editor and the Command Prompt</li></ul></section>
+<section class="card"><h2>Program</h2><div class="codebox"><div class="pane" data-pane="0"><div class="code-head"><span class="fname">StringMethods.java</span><span class="btns"><button type="button" class="btn sm" data-copy>Copy</button><button type="button" class="btn sm" data-download="StringMethods.java">Download</button></span></div><pre class="code"><code><span class="kd">public</span><span class="w"> </span><span class="kd">class</span> <span class="nc">StringMethods</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">public</span><span class="w"> </span><span class="kd">static</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">main</span><span class="p">(</span><span class="n">String</span><span class="o">[]</span><span class="w"> </span><span class="n">args</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">String</span><span class="w"> </span><span class="n">s</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"  Guru Nanak Dev University, Amritsar  "</span><span class="p">;</span>
+<span class="w">        </span><span class="n">String</span><span class="w"> </span><span class="n">t</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">s</span><span class="p">.</span><span class="na">trim</span><span class="p">();</span>
+<span class="w">        </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="s">"trim()        : ["</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">t</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="s">"]"</span><span class="p">);</span>
+<span class="w">        </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="s">"length()      : "</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">t</span><span class="p">.</span><span class="na">length</span><span class="p">());</span>
+<span class="w">        </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="s">"charAt(5)     : "</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">t</span><span class="p">.</span><span class="na">charAt</span><span class="p">(</span><span class="mi">5</span><span class="p">));</span>
+<span class="w">        </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="s">"indexOf(\"Dev\"): "</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">t</span><span class="p">.</span><span class="na">indexOf</span><span class="p">(</span><span class="s">"Dev"</span><span class="p">));</span>
+<span class="w">        </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="s">"toUpperCase() : "</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">t</span><span class="p">.</span><span class="na">toUpperCase</span><span class="p">());</span>
+<span class="w">        </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="s">"toLowerCase() : "</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">t</span><span class="p">.</span><span class="na">toLowerCase</span><span class="p">());</span>
+<span class="w">        </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="s">"replace()     : "</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">t</span><span class="p">.</span><span class="na">replace</span><span class="p">(</span><span class="s">"University"</span><span class="p">,</span><span class="w"> </span><span class="s">"Univ."</span><span class="p">));</span>
+<span class="w">        </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="s">"startsWith()  : "</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">t</span><span class="p">.</span><span class="na">startsWith</span><span class="p">(</span><span class="s">"Guru"</span><span class="p">));</span>
+<span class="w">        </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="s">"endsWith()    : "</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">t</span><span class="p">.</span><span class="na">endsWith</span><span class="p">(</span><span class="s">"Amritsar"</span><span class="p">));</span>
+<span class="w">        </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="s">"contains()    : "</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">t</span><span class="p">.</span><span class="na">contains</span><span class="p">(</span><span class="s">"Nanak"</span><span class="p">));</span>
+<span class="w">        </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="s">"isEmpty()     : "</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="s">""</span><span class="p">.</span><span class="na">isEmpty</span><span class="p">());</span>
+<span class="w">        </span><span class="n">String</span><span class="o">[]</span><span class="w"> </span><span class="n">parts</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">t</span><span class="p">.</span><span class="na">split</span><span class="p">(</span><span class="s">", "</span><span class="p">);</span>
+<span class="w">        </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="s">"split()       : "</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">parts</span><span class="o">[</span><span class="mi">0</span><span class="o">]</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="s">" | "</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">parts</span><span class="o">[</span><span class="mi">1</span><span class="o">]</span><span class="p">);</span>
+<span class="w">        </span><span class="kt">char</span><span class="o">[]</span><span class="w"> </span><span class="n">arr</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"BCA"</span><span class="p">.</span><span class="na">toCharArray</span><span class="p">();</span>
+<span class="w">        </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="s">"toCharArray() : "</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">arr</span><span class="p">.</span><span class="na">length</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="s">" chars, first "</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">arr</span><span class="o">[</span><span class="mi">0</span><span class="o">]</span><span class="p">);</span>
+<span class="w">        </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="s">"valueOf()     : "</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">String</span><span class="p">.</span><span class="na">valueOf</span><span class="p">(</span><span class="mf">3.5</span><span class="p">)</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="p">);</span>
+<span class="w">        </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="s">"reverse       : "</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">StringBuilder</span><span class="p">(</span><span class="s">"Amritsar"</span><span class="p">).</span><span class="na">reverse</span><span class="p">());</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre><textarea class="raw" hidden readonly>public class StringMethods {
+    public static void main(String[] args) {
+        String s = &quot;  Guru Nanak Dev University, Amritsar  &quot;;
+        String t = s.trim();
+        System.out.println(&quot;trim()        : [&quot; + t + &quot;]&quot;);
+        System.out.println(&quot;length()      : &quot; + t.length());
+        System.out.println(&quot;charAt(5)     : &quot; + t.charAt(5));
+        System.out.println(&quot;indexOf(\&quot;Dev\&quot;): &quot; + t.indexOf(&quot;Dev&quot;));
+        System.out.println(&quot;toUpperCase() : &quot; + t.toUpperCase());
+        System.out.println(&quot;toLowerCase() : &quot; + t.toLowerCase());
+        System.out.println(&quot;replace()     : &quot; + t.replace(&quot;University&quot;, &quot;Univ.&quot;));
+        System.out.println(&quot;startsWith()  : &quot; + t.startsWith(&quot;Guru&quot;));
+        System.out.println(&quot;endsWith()    : &quot; + t.endsWith(&quot;Amritsar&quot;));
+        System.out.println(&quot;contains()    : &quot; + t.contains(&quot;Nanak&quot;));
+        System.out.println(&quot;isEmpty()     : &quot; + &quot;&quot;.isEmpty());
+        String[] parts = t.split(&quot;, &quot;);
+        System.out.println(&quot;split()       : &quot; + parts[0] + &quot; | &quot; + parts[1]);
+        char[] arr = &quot;BCA&quot;.toCharArray();
+        System.out.println(&quot;toCharArray() : &quot; + arr.length + &quot; chars, first &quot; + arr[0]);
+        System.out.println(&quot;valueOf()     : &quot; + String.valueOf(3.5) + 1);
+        System.out.println(&quot;reverse       : &quot; + new StringBuilder(&quot;Amritsar&quot;).reverse());
+    }
+}
+</textarea></div></div></section>
+<section class="card"><h2>Output</h2><p class="muted small">Actual output of the program, compiled and run with a real JDK while this website was being prepared.</p><div class="outbox"><pre class="out">trim()        : [Guru Nanak Dev University, Amritsar]
+length()      : 35
+charAt(5)     : N
+indexOf(&quot;Dev&quot;): 11
+toUpperCase() : GURU NANAK DEV UNIVERSITY, AMRITSAR
+toLowerCase() : guru nanak dev university, amritsar
+replace()     : Guru Nanak Dev Univ., Amritsar
+startsWith()  : true
+endsWith()    : true
+contains()    : true
+isEmpty()     : true
+split()       : Guru Nanak Dev University | Amritsar
+toCharArray() : 3 chars, first B
+valueOf()     : 3.51
+reverse       : rastirmA
+</pre></div></section>
+<section class="card"><h2>Explanation</h2><ul><li>trim() removes the spaces at both ends; length(), charAt() and indexOf() give the size, a character and a position.</li><li>toUpperCase(), toLowerCase() and replace() return changed copies; startsWith(), endsWith(), contains() and isEmpty() return boolean results.</li><li>split() divides the string into an array, toCharArray() gives its characters, and StringBuilder.reverse() reverses text (String has no reverse method).</li></ul></section>
+<section class="card runner" data-runner='{&quot;id&quot;: &quot;lab-b11&quot;, &quot;main&quot;: &quot;StringMethods&quot;, &quot;files&quot;: {&quot;StringMethods.java&quot;: &quot;public class StringMethods {\n    public static void main(String[] args) {\n        String s = \&quot;  Guru Nanak Dev University, Amritsar  \&quot;;\n        String t = s.trim();\n        System.out.println(\&quot;trim()        : [\&quot; + t + \&quot;]\&quot;);\n        System.out.println(\&quot;length()      : \&quot; + t.length());\n        System.out.println(\&quot;charAt(5)     : \&quot; + t.charAt(5));\n        System.out.println(\&quot;indexOf(\\\&quot;Dev\\\&quot;): \&quot; + t.indexOf(\&quot;Dev\&quot;));\n        System.out.println(\&quot;toUpperCase() : \&quot; + t.toUpperCase());\n        System.out.println(\&quot;toLowerCase() : \&quot; + t.toLowerCase());\n        System.out.println(\&quot;replace()     : \&quot; + t.replace(\&quot;University\&quot;, \&quot;Univ.\&quot;));\n        System.out.println(\&quot;startsWith()  : \&quot; + t.startsWith(\&quot;Guru\&quot;));\n        System.out.println(\&quot;endsWith()    : \&quot; + t.endsWith(\&quot;Amritsar\&quot;));\n        System.out.println(\&quot;contains()    : \&quot; + t.contains(\&quot;Nanak\&quot;));\n        System.out.println(\&quot;isEmpty()     : \&quot; + \&quot;\&quot;.isEmpty());\n        String[] parts = t.split(\&quot;, \&quot;);\n        System.out.println(\&quot;split()       : \&quot; + parts[0] + \&quot; | \&quot; + parts[1]);\n        char[] arr = \&quot;BCA\&quot;.toCharArray();\n        System.out.println(\&quot;toCharArray() : \&quot; + arr.length + \&quot; chars, first \&quot; + arr[0]);\n        System.out.println(\&quot;valueOf()     : \&quot; + String.valueOf(3.5) + 1);\n        System.out.println(\&quot;reverse       : \&quot; + new StringBuilder(\&quot;Amritsar\&quot;).reverse());\n    }\n}\n&quot;}, &quot;args&quot;: [], &quot;stdin&quot;: &quot;&quot;, &quot;inputs&quot;: {}, &quot;outputs&quot;: []}'>
+<h2 id="run">Run it yourself</h2>
+<p class="muted small">The program is compiled and run by a real Java compiler (javac) and Java virtual machine inside your browser. You can edit the code before running it. The first run takes a few seconds while Java loads.</p>
+<div class="editor"></div>
+<details class="opts">
+<summary>Program input</summary>
+<label class="lbl">Command-line arguments</label>
+<input class="io" data-args type="text" value="" placeholder="for example: Simran BCA" spellcheck="false">
+<label class="lbl">Keyboard input (System.in)</label>
+<p class="muted small">Leave empty if the program does not read from the keyboard.</p>
+<textarea class="io" data-stdin rows="2" spellcheck="false"></textarea>
+
+</details>
+<div class="run-bar">
+<button type="button" class="btn primary" data-run>Run Program</button>
+<button type="button" class="btn" data-reset>Reset code</button>
+<span class="status" role="status" aria-live="polite"></span>
+</div>
+<div class="term-wrap" hidden><div class="out-title">Output</div><pre class="term"></pre><div class="files-out"></div></div>
+</section>
+<section class="card"><h2>Compile and run on your computer</h2><p>Save the file(s) in one folder with exactly the names shown above, open a terminal in that folder and type:</p><pre class="plain">javac StringMethods.java
+java StringMethods</pre><p class="muted small">See <a href="setup.html">Setup</a> to install the JDK and Visual Studio Code.</p></section>
+<section class="card"><h2>Common errors</h2><div class="tablewrap"><table><thead><tr><th>Error or problem</th><th>How to fix it</th></tr></thead><tbody><tr><td><code>StringIndexOutOfBoundsException from charAt()</code></td><td>The index must be from 0 to length() − 1.</td></tr><tr><td><code>Forgetting that split() takes a regular expression</code></td><td>Characters such as . and | must be escaped: split(&quot;\\.&quot;).</td></tr></tbody></table></div></section>
+<section class="card"><h2>Viva questions</h2><details class="qa"><summary>Which method removes leading and trailing spaces?</summary><p>trim() (or strip() in Java 11+).</p></details><details class="qa"><summary>What does indexOf() return if the text is absent?</summary><p>-1.</p></details><details class="qa"><summary>How can a String be reversed?</summary><p>With new StringBuilder(s).reverse().toString().</p></details><details class="qa"><summary>Is length a method or a field for strings?</summary><p>A method, length(); for arrays it is the field length.</p></details></section>
+<nav class="pn" aria-label="Previous and next"><a class="prev" href="lab-b10.html"><span>← Previous</span>Practical B10: Anonymous Inner Classes</a><a class="next" href="lab-b12.html"><span>Next →</span>Practical B12: Single Inheritance</a></nav>
+</main>
+<footer class="foot"><div class="wrap">
+<p>Appendix to <em>Fundamentals of Java Programming</em> by Dr. Puneet Kumar.</p>
+<p class="small">Programs run in your own browser. Nothing you type is sent to any server.</p>
+</div></footer>
+<script src="assets/site.js"></script><script src="assets/runner.js"></script>
+</body>
+</html>

@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Practical A11: Demonstrating String Immutability · Java Practicals</title>
+<meta name="description" content="To show that methods of the String class never change the original string and always return a new string.">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap top-in">
+    <a class="brand" href="index.html"><span class="logo" aria-hidden="true">J</span><span>Java Practicals</span></a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav id="nav" class="nav"><a href="index.html">Home</a><a href="setup.html">Setup</a><a href="chapters.html">Programs</a><a href="labs.html" aria-current=page>Lab Practicals</a><a href="compiler.html">Compiler</a><a href="downloads.html">Downloads</a></nav>
+    <form class="search" role="search" action="search.html">
+      <input type="search" name="q" placeholder="Search programs…" aria-label="Search programs" autocomplete="off">
+      <div class="search-pop" hidden></div>
+    </form>
+  </div>
+</header>
+<main id="main" class="wrap">
+<p class="crumbs"><a href="labs.html">Lab Practicals</a> › <a href="labs.html#sec-a">Section A</a></p>
+<p class="kicker">Section A · Java Basics, OOP Concepts and Strings</p>
+<h1><span class="num">Practical A11</span> Demonstrating String Immutability</h1>
+<p class="chips"><span class="chip lab">Syllabus-based practical</span> <span class="chip ok">Runs in browser</span></p>
+<p class="note">This practical is based on the topic “String immutability” of the GNDU syllabus. It was prepared for this website and is not an official list issued by the university.</p>
+<section class="card"><h2>Aim</h2><p>To show that methods of the String class never change the original string and always return a new string.</p><h2>Requirements</h2><ul><li>A computer with Windows 10/11, Linux or macOS</li><li>Eclipse Temurin JDK 25 LTS (any JDK 8 or later works)</li><li>Visual Studio Code with the Extension Pack for Java, or any text editor and the Command Prompt</li></ul></section>
+<section class="card"><h2>Program</h2><div class="codebox"><div class="pane" data-pane="0"><div class="code-head"><span class="fname">ImmutableCheck.java</span><span class="btns"><button type="button" class="btn sm" data-copy>Copy</button><button type="button" class="btn sm" data-download="ImmutableCheck.java">Download</button></span></div><pre class="code"><code><span class="kd">public</span><span class="w"> </span><span class="kd">class</span> <span class="nc">ImmutableCheck</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">public</span><span class="w"> </span><span class="kd">static</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">main</span><span class="p">(</span><span class="n">String</span><span class="o">[]</span><span class="w"> </span><span class="n">args</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">String</span><span class="w"> </span><span class="n">course</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"bca"</span><span class="p">;</span>
+<span class="w">        </span><span class="n">String</span><span class="w"> </span><span class="n">original</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">course</span><span class="p">;</span>
+
+<span class="w">        </span><span class="n">course</span><span class="p">.</span><span class="na">toUpperCase</span><span class="p">();</span>
+<span class="w">        </span><span class="n">course</span><span class="p">.</span><span class="na">replace</span><span class="p">(</span><span class="sc">'b'</span><span class="p">,</span><span class="w"> </span><span class="sc">'m'</span><span class="p">);</span>
+<span class="w">        </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="s">"After calls without assignment: "</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">course</span><span class="p">);</span>
+
+<span class="w">        </span><span class="n">course</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">course</span><span class="p">.</span><span class="na">toUpperCase</span><span class="p">();</span>
+<span class="w">        </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="s">"After assignment             : "</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">course</span><span class="p">);</span>
+<span class="w">        </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="s">"Original object              : "</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">original</span><span class="p">);</span>
+<span class="w">        </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="s">"Same object?                 : "</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="p">(</span><span class="n">course</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">original</span><span class="p">));</span>
+<span class="w">        </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="s">"Identity hash before/after   : "</span>
+<span class="w">                </span><span class="o">+</span><span class="w"> </span><span class="p">(</span><span class="n">System</span><span class="p">.</span><span class="na">identityHashCode</span><span class="p">(</span><span class="n">original</span><span class="p">)</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">System</span><span class="p">.</span><span class="na">identityHashCode</span><span class="p">(</span><span class="n">course</span><span class="p">)));</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre><textarea class="raw" hidden readonly>public class ImmutableCheck {
+    public static void main(String[] args) {
+        String course = &quot;bca&quot;;
+        String original = course;
+
+        course.toUpperCase();
+        course.replace(&#x27;b&#x27;, &#x27;m&#x27;);
+        System.out.println(&quot;After calls without assignment: &quot; + course);
+
+        course = course.toUpperCase();
+        System.out.println(&quot;After assignment             : &quot; + course);
+        System.out.println(&quot;Original object              : &quot; + original);
+        System.out.println(&quot;Same object?                 : &quot; + (course == original));
+        System.out.println(&quot;Identity hash before/after   : &quot;
+                + (System.identityHashCode(original) == System.identityHashCode(course)));
+    }
+}
+</textarea></div></div></section>
+<section class="card"><h2>Output</h2><p class="muted small">Actual output of the program, compiled and run with a real JDK while this website was being prepared.</p><div class="outbox"><pre class="out">After calls without assignment: bca
+After assignment             : BCA
+Original object              : bca
+Same object?                 : false
+Identity hash before/after   : false
+</pre></div></section>
+<section class="card"><h2>Explanation</h2><ul><li>toUpperCase() and replace() return new strings; because the results are not stored, course still shows bca.</li><li>After course = course.toUpperCase(); the variable refers to a new object &quot;BCA&quot;. The old object &quot;bca&quot;, still referred to by original, is unchanged. That is what immutable means: the object cannot change, only the variable can point elsewhere.</li></ul></section>
+<section class="card runner" data-runner='{&quot;id&quot;: &quot;lab-a11&quot;, &quot;main&quot;: &quot;ImmutableCheck&quot;, &quot;files&quot;: {&quot;ImmutableCheck.java&quot;: &quot;public class ImmutableCheck {\n    public static void main(String[] args) {\n        String course = \&quot;bca\&quot;;\n        String original = course;\n\n        course.toUpperCase();\n        course.replace(&#x27;b&#x27;, &#x27;m&#x27;);\n        System.out.println(\&quot;After calls without assignment: \&quot; + course);\n\n        course = course.toUpperCase();\n        System.out.println(\&quot;After assignment             : \&quot; + course);\n        System.out.println(\&quot;Original object              : \&quot; + original);\n        System.out.println(\&quot;Same object?                 : \&quot; + (course == original));\n        System.out.println(\&quot;Identity hash before/after   : \&quot;\n                + (System.identityHashCode(original) == System.identityHashCode(course)));\n    }\n}\n&quot;}, &quot;args&quot;: [], &quot;stdin&quot;: &quot;&quot;, &quot;inputs&quot;: {}, &quot;outputs&quot;: []}'>
+<h2 id="run">Run it yourself</h2>
+<p class="muted small">The program is compiled and run by a real Java compiler (javac) and Java virtual machine inside your browser. You can edit the code before running it. The first run takes a few seconds while Java loads.</p>
+<div class="editor"></div>
+<details class="opts">
+<summary>Program input</summary>
+<label class="lbl">Command-line arguments</label>
+<input class="io" data-args type="text" value="" placeholder="for example: Simran BCA" spellcheck="false">
+<label class="lbl">Keyboard input (System.in)</label>
+<p class="muted small">Leave empty if the program does not read from the keyboard.</p>
+<textarea class="io" data-stdin rows="2" spellcheck="false"></textarea>
+
+</details>
+<div class="run-bar">
+<button type="button" class="btn primary" data-run>Run Program</button>
+<button type="button" class="btn" data-reset>Reset code</button>
+<span class="status" role="status" aria-live="polite"></span>
+</div>
+<div class="term-wrap" hidden><div class="out-title">Output</div><pre class="term"></pre><div class="files-out"></div></div>
+</section>
+<section class="card"><h2>Compile and run on your computer</h2><p>Save the file(s) in one folder with exactly the names shown above, open a terminal in that folder and type:</p><pre class="plain">javac ImmutableCheck.java
+java ImmutableCheck</pre><p class="muted small">See <a href="setup.html">Setup</a> to install the JDK and Visual Studio Code.</p></section>
+<section class="card"><h2>Common errors</h2><div class="tablewrap"><table><thead><tr><th>Error or problem</th><th>How to fix it</th></tr></thead><tbody><tr><td><code>Expecting s.trim() to change s</code></td><td>Write s = s.trim(); to keep the result.</td></tr><tr><td><code>Building long strings with + in a loop</code></td><td>Each + creates a new object; use StringBuilder for heavy joining.</td></tr></tbody></table></div></section>
+<section class="card"><h2>Viva questions</h2><details class="qa"><summary>What does immutable mean?</summary><p>The content of the object cannot be changed after it is created.</p></details><details class="qa"><summary>Give two reasons why strings are immutable in Java.</summary><p>Safe sharing in the string pool and security/thread safety (for example, file names and passwords cannot be changed by other code).</p></details><details class="qa"><summary>Which class should be used for a string that changes often?</summary><p>StringBuilder (or StringBuffer when thread safety is needed).</p></details><details class="qa"><summary>Does s.concat(&quot;x&quot;) change s?</summary><p>No, it returns a new string.</p></details></section>
+<nav class="pn" aria-label="Previous and next"><a class="prev" href="lab-a10.html"><span>← Previous</span>Practical A10: Declaring and Initializing Strings in Different Ways</a><a class="next" href="lab-a12.html"><span>Next →</span>Practical A12: Comparing Strings</a></nav>
+</main>
+<footer class="foot"><div class="wrap">
+<p>Appendix to <em>Fundamentals of Java Programming</em> by Dr. Puneet Kumar.</p>
+<p class="small">Programs run in your own browser. Nothing you type is sent to any server.</p>
+</div></footer>
+<script src="assets/site.js"></script><script src="assets/runner.js"></script>
+</body>
+</html>

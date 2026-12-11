@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Practical C2: Checked and Unchecked Exceptions · Java Practicals</title>
+<meta name="description" content="To show that the compiler forces checked exceptions to be handled, while unchecked exceptions are left to the programmer.">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap top-in">
+    <a class="brand" href="index.html"><span class="logo" aria-hidden="true">J</span><span>Java Practicals</span></a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav id="nav" class="nav"><a href="index.html">Home</a><a href="setup.html">Setup</a><a href="chapters.html">Programs</a><a href="labs.html" aria-current=page>Lab Practicals</a><a href="compiler.html">Compiler</a><a href="downloads.html">Downloads</a></nav>
+    <form class="search" role="search" action="search.html">
+      <input type="search" name="q" placeholder="Search programs…" aria-label="Search programs" autocomplete="off">
+      <div class="search-pop" hidden></div>
+    </form>
+  </div>
+</header>
+<main id="main" class="wrap">
+<p class="crumbs"><a href="labs.html">Lab Practicals</a> › <a href="labs.html#sec-c">Section C</a></p>
+<p class="kicker">Section C · Exception Handling and Multithreading</p>
+<h1><span class="num">Practical C2</span> Checked and Unchecked Exceptions</h1>
+<p class="chips"><span class="chip lab">Syllabus-based practical</span> <span class="chip ok">Runs in browser</span></p>
+<p class="note">This practical is based on the topic “Checked and unchecked exceptions” of the GNDU syllabus. It was prepared for this website and is not an official list issued by the university.</p>
+<section class="card"><h2>Aim</h2><p>To show that the compiler forces checked exceptions to be handled, while unchecked exceptions are left to the programmer.</p><h2>Requirements</h2><ul><li>A computer with Windows 10/11, Linux or macOS</li><li>Eclipse Temurin JDK 25 LTS (any JDK 8 or later works)</li><li>Visual Studio Code with the Extension Pack for Java, or any text editor and the Command Prompt</li></ul></section>
+<section class="card"><h2>Program</h2><div class="codebox"><div class="pane" data-pane="0"><div class="code-head"><span class="fname">CheckedUnchecked.java</span><span class="btns"><button type="button" class="btn sm" data-copy>Copy</button><button type="button" class="btn sm" data-download="CheckedUnchecked.java">Download</button></span></div><pre class="code"><code><span class="kn">import</span><span class="w"> </span><span class="nn">java.io.FileReader</span><span class="p">;</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">java.io.FileNotFoundException</span><span class="p">;</span>
+
+<span class="kd">public</span><span class="w"> </span><span class="kd">class</span> <span class="nc">CheckedUnchecked</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">public</span><span class="w"> </span><span class="kd">static</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">main</span><span class="p">(</span><span class="n">String</span><span class="o">[]</span><span class="w"> </span><span class="n">args</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="c1">// Checked: FileNotFoundException must be caught or declared</span>
+<span class="w">        </span><span class="k">try</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="n">FileReader</span><span class="w"> </span><span class="n">fr</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">FileReader</span><span class="p">(</span><span class="s">"syllabus.txt"</span><span class="p">);</span>
+<span class="w">            </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="s">"File opened"</span><span class="p">);</span>
+<span class="w">        </span><span class="p">}</span><span class="w"> </span><span class="k">catch</span><span class="w"> </span><span class="p">(</span><span class="n">FileNotFoundException</span><span class="w"> </span><span class="n">e</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="s">"Checked   : "</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">e</span><span class="p">.</span><span class="na">getClass</span><span class="p">().</span><span class="na">getSimpleName</span><span class="p">());</span>
+<span class="w">        </span><span class="p">}</span>
+
+<span class="w">        </span><span class="c1">// Unchecked: compiler does not insist on handling</span>
+<span class="w">        </span><span class="n">String</span><span class="o">[]</span><span class="w"> </span><span class="n">subjects</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="s">"Java"</span><span class="p">,</span><span class="w"> </span><span class="s">"DBMS"</span><span class="p">};</span>
+<span class="w">        </span><span class="k">try</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="n">subjects</span><span class="o">[</span><span class="mi">2</span><span class="o">]</span><span class="p">);</span>
+<span class="w">        </span><span class="p">}</span><span class="w"> </span><span class="k">catch</span><span class="w"> </span><span class="p">(</span><span class="n">ArrayIndexOutOfBoundsException</span><span class="w"> </span><span class="n">e</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="s">"Unchecked : "</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">e</span><span class="p">.</span><span class="na">getClass</span><span class="p">().</span><span class="na">getSimpleName</span><span class="p">());</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">        </span><span class="k">try</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="n">Integer</span><span class="p">.</span><span class="na">parseInt</span><span class="p">(</span><span class="s">"six"</span><span class="p">);</span>
+<span class="w">        </span><span class="p">}</span><span class="w"> </span><span class="k">catch</span><span class="w"> </span><span class="p">(</span><span class="n">NumberFormatException</span><span class="w"> </span><span class="n">e</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="s">"Unchecked : "</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">e</span><span class="p">.</span><span class="na">getClass</span><span class="p">().</span><span class="na">getSimpleName</span><span class="p">());</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">        </span><span class="n">String</span><span class="w"> </span><span class="n">s</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">null</span><span class="p">;</span>
+<span class="w">        </span><span class="k">try</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="n">s</span><span class="p">.</span><span class="na">length</span><span class="p">();</span>
+<span class="w">        </span><span class="p">}</span><span class="w"> </span><span class="k">catch</span><span class="w"> </span><span class="p">(</span><span class="n">NullPointerException</span><span class="w"> </span><span class="n">e</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="s">"Unchecked : "</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">e</span><span class="p">.</span><span class="na">getClass</span><span class="p">().</span><span class="na">getSimpleName</span><span class="p">());</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre><textarea class="raw" hidden readonly>import java.io.FileReader;
+import java.io.FileNotFoundException;
+
+public class CheckedUnchecked {
+    public static void main(String[] args) {
+        // Checked: FileNotFoundException must be caught or declared
+        try {
+            FileReader fr = new FileReader(&quot;syllabus.txt&quot;);
+            System.out.println(&quot;File opened&quot;);
+        } catch (FileNotFoundException e) {
+            System.out.println(&quot;Checked   : &quot; + e.getClass().getSimpleName());
+        }
+
+        // Unchecked: compiler does not insist on handling
+        String[] subjects = {&quot;Java&quot;, &quot;DBMS&quot;};
+        try {
+            System.out.println(subjects[2]);
+        } catch (ArrayIndexOutOfBoundsException e) {
+            System.out.println(&quot;Unchecked : &quot; + e.getClass().getSimpleName());
+        }
+        try {
+            Integer.parseInt(&quot;six&quot;);
+        } catch (NumberFormatException e) {
+            System.out.println(&quot;Unchecked : &quot; + e.getClass().getSimpleName());
+        }
+        String s = null;
+        try {
+            s.length();
+        } catch (NullPointerException e) {
+            System.out.println(&quot;Unchecked : &quot; + e.getClass().getSimpleName());
+        }
+    }
+}
+</textarea></div></div></section>
+<section class="card"><h2>Output</h2><p class="muted small">Actual output of the program, compiled and run with a real JDK while this website was being prepared.</p><div class="outbox"><pre class="out">Checked   : FileNotFoundException
+Unchecked : ArrayIndexOutOfBoundsException
+Unchecked : NumberFormatException
+Unchecked : NullPointerException
+</pre></div></section>
+<section class="card"><h2>Explanation</h2><ul><li>new FileReader(...) declares FileNotFoundException, a checked exception. Removing its try-catch gives the compile error unreported exception FileNotFoundException; must be caught or declared to be thrown.</li><li>ArrayIndexOutOfBoundsException, NumberFormatException and NullPointerException are subclasses of RuntimeException, so they are unchecked: the program would compile even without the try blocks.</li></ul></section>
+<section class="card runner" data-runner='{&quot;id&quot;: &quot;lab-c2&quot;, &quot;main&quot;: &quot;CheckedUnchecked&quot;, &quot;files&quot;: {&quot;CheckedUnchecked.java&quot;: &quot;import java.io.FileReader;\nimport java.io.FileNotFoundException;\n\npublic class CheckedUnchecked {\n    public static void main(String[] args) {\n        // Checked: FileNotFoundException must be caught or declared\n        try {\n            FileReader fr = new FileReader(\&quot;syllabus.txt\&quot;);\n            System.out.println(\&quot;File opened\&quot;);\n        } catch (FileNotFoundException e) {\n            System.out.println(\&quot;Checked   : \&quot; + e.getClass().getSimpleName());\n        }\n\n        // Unchecked: compiler does not insist on handling\n        String[] subjects = {\&quot;Java\&quot;, \&quot;DBMS\&quot;};\n        try {\n            System.out.println(subjects[2]);\n        } catch (ArrayIndexOutOfBoundsException e) {\n            System.out.println(\&quot;Unchecked : \&quot; + e.getClass().getSimpleName());\n        }\n        try {\n            Integer.parseInt(\&quot;six\&quot;);\n        } catch (NumberFormatException e) {\n            System.out.println(\&quot;Unchecked : \&quot; + e.getClass().getSimpleName());\n        }\n        String s = null;\n        try {\n            s.length();\n        } catch (NullPointerException e) {\n            System.out.println(\&quot;Unchecked : \&quot; + e.getClass().getSimpleName());\n        }\n    }\n}\n&quot;}, &quot;args&quot;: [], &quot;stdin&quot;: &quot;&quot;, &quot;inputs&quot;: {}, &quot;outputs&quot;: []}'>
+<h2 id="run">Run it yourself</h2>
+<p class="muted small">The program is compiled and run by a real Java compiler (javac) and Java virtual machine inside your browser. You can edit the code before running it. The first run takes a few seconds while Java loads.</p>
+<div class="editor"></div>
+<details class="opts">
+<summary>Program input</summary>
+<label class="lbl">Command-line arguments</label>
+<input class="io" data-args type="text" value="" placeholder="for example: Simran BCA" spellcheck="false">
+<label class="lbl">Keyboard input (System.in)</label>
+<p class="muted small">Leave empty if the program does not read from the keyboard.</p>
+<textarea class="io" data-stdin rows="2" spellcheck="false"></textarea>
+
+</details>
+<div class="run-bar">
+<button type="button" class="btn primary" data-run>Run Program</button>
+<button type="button" class="btn" data-reset>Reset code</button>
+<span class="status" role="status" aria-live="polite"></span>
+</div>
+<div class="term-wrap" hidden><div class="out-title">Output</div><pre class="term"></pre><div class="files-out"></div></div>
+</section>
+<section class="card"><h2>Compile and run on your computer</h2><p>Save the file(s) in one folder with exactly the names shown above, open a terminal in that folder and type:</p><pre class="plain">javac CheckedUnchecked.java
+java CheckedUnchecked</pre><p class="muted small">See <a href="setup.html">Setup</a> to install the JDK and Visual Studio Code.</p></section>
+<section class="card"><h2>Common errors</h2><div class="tablewrap"><table><thead><tr><th>Error or problem</th><th>How to fix it</th></tr></thead><tbody><tr><td><code>error: unreported exception FileNotFoundException</code></td><td>Handle it with try-catch or add throws FileNotFoundException to the method header.</td></tr><tr><td><code>error: exception FileNotFoundException is never thrown in body of corresponding try statement</code></td><td>A checked exception can be caught only if the try block can throw it.</td></tr></tbody></table></div></section>
+<section class="card"><h2>Viva questions</h2><details class="qa"><summary>What is a checked exception?</summary><p>An exception that the compiler checks; it must be caught or declared, e.g. IOException, SQLException.</p></details><details class="qa"><summary>What is an unchecked exception?</summary><p>A RuntimeException or Error and their subclasses, not checked by the compiler.</p></details><details class="qa"><summary>Is NullPointerException checked or unchecked?</summary><p>Unchecked.</p></details><details class="qa"><summary>Why are runtime exceptions not checked?</summary><p>They usually come from programming mistakes that should be fixed rather than caught everywhere.</p></details></section>
+<nav class="pn" aria-label="Previous and next"><a class="prev" href="lab-c1.html"><span>← Previous</span>Practical C1: An Unhandled Exception and the Default Exception Handler</a><a class="next" href="lab-c3.html"><span>Next →</span>Practical C3: Handling Exceptions with try-catch</a></nav>
+</main>
+<footer class="foot"><div class="wrap">
+<p>Appendix to <em>Fundamentals of Java Programming</em> by Dr. Puneet Kumar.</p>
+<p class="small">Programs run in your own browser. Nothing you type is sent to any server.</p>
+</div></footer>
+<script src="assets/site.js"></script><script src="assets/runner.js"></script>
+</body>
+</html>

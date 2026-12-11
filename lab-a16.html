@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Practical A16: Control Structures: if-else, switch and Loops · Java Practicals</title>
+<meta name="description" content="To use if-else-if, switch, for, while and do-while to calculate the grade of a student from marks entered by the user.">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap top-in">
+    <a class="brand" href="index.html"><span class="logo" aria-hidden="true">J</span><span>Java Practicals</span></a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav id="nav" class="nav"><a href="index.html">Home</a><a href="setup.html">Setup</a><a href="chapters.html">Programs</a><a href="labs.html" aria-current=page>Lab Practicals</a><a href="compiler.html">Compiler</a><a href="downloads.html">Downloads</a></nav>
+    <form class="search" role="search" action="search.html">
+      <input type="search" name="q" placeholder="Search programs…" aria-label="Search programs" autocomplete="off">
+      <div class="search-pop" hidden></div>
+    </form>
+  </div>
+</header>
+<main id="main" class="wrap">
+<p class="crumbs"><a href="labs.html">Lab Practicals</a> › <a href="labs.html#sec-a">Section A</a></p>
+<p class="kicker">Section A · Java Basics, OOP Concepts and Strings</p>
+<h1><span class="num">Practical A16</span> Control Structures: if-else, switch and Loops</h1>
+<p class="chips"><span class="chip lab">Syllabus-based practical</span> <span class="chip">Course outcome</span> <span class="chip ok">Runs in browser</span></p>
+<p class="note">This practical is based on the topic “Control structures (course outcome 2)” of the GNDU syllabus. It was prepared for this website and is not an official list issued by the university.</p>
+<section class="card"><h2>Aim</h2><p>To use if-else-if, switch, for, while and do-while to calculate the grade of a student from marks entered by the user.</p><h2>Requirements</h2><ul><li>A computer with Windows 10/11, Linux or macOS</li><li>Eclipse Temurin JDK 25 LTS (any JDK 8 or later works)</li><li>Visual Studio Code with the Extension Pack for Java, or any text editor and the Command Prompt</li></ul></section>
+<section class="card"><h2>Program</h2><div class="codebox"><div class="pane" data-pane="0"><div class="code-head"><span class="fname">GradeCard.java</span><span class="btns"><button type="button" class="btn sm" data-copy>Copy</button><button type="button" class="btn sm" data-download="GradeCard.java">Download</button></span></div><pre class="code"><code><span class="kn">import</span><span class="w"> </span><span class="nn">java.util.Scanner</span><span class="p">;</span>
+
+<span class="kd">public</span><span class="w"> </span><span class="kd">class</span> <span class="nc">GradeCard</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">public</span><span class="w"> </span><span class="kd">static</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">main</span><span class="p">(</span><span class="n">String</span><span class="o">[]</span><span class="w"> </span><span class="n">args</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">Scanner</span><span class="w"> </span><span class="n">in</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">Scanner</span><span class="p">(</span><span class="n">System</span><span class="p">.</span><span class="na">in</span><span class="p">);</span>
+<span class="w">        </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">print</span><span class="p">(</span><span class="s">"Name: "</span><span class="p">);</span>
+<span class="w">        </span><span class="n">String</span><span class="w"> </span><span class="n">name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">in</span><span class="p">.</span><span class="na">nextLine</span><span class="p">();</span>
+<span class="w">        </span><span class="kt">int</span><span class="w"> </span><span class="n">total</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="w">        </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">print</span><span class="p">(</span><span class="s">"Marks of 5 subjects: "</span><span class="p">);</span>
+<span class="w">        </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">&lt;=</span><span class="w"> </span><span class="mi">5</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="o">++</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="n">total</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="n">in</span><span class="p">.</span><span class="na">nextInt</span><span class="p">();</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">        </span><span class="kt">double</span><span class="w"> </span><span class="n">percent</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">total</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mf">5.0</span><span class="p">;</span>
+<span class="w">        </span><span class="kt">char</span><span class="w"> </span><span class="n">grade</span><span class="p">;</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">percent</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="mi">80</span><span class="p">)</span><span class="w"> </span><span class="n">grade</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="sc">'A'</span><span class="p">;</span>
+<span class="w">        </span><span class="k">else</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">percent</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="mi">60</span><span class="p">)</span><span class="w"> </span><span class="n">grade</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="sc">'B'</span><span class="p">;</span>
+<span class="w">        </span><span class="k">else</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">percent</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="mi">40</span><span class="p">)</span><span class="w"> </span><span class="n">grade</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="sc">'C'</span><span class="p">;</span>
+<span class="w">        </span><span class="k">else</span><span class="w"> </span><span class="n">grade</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="sc">'F'</span><span class="p">;</span>
+
+<span class="w">        </span><span class="n">String</span><span class="w"> </span><span class="n">remark</span><span class="p">;</span>
+<span class="w">        </span><span class="k">switch</span><span class="w"> </span><span class="p">(</span><span class="n">grade</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="k">case</span><span class="w"> </span><span class="sc">'A'</span><span class="p">:</span><span class="w"> </span><span class="n">remark</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"Excellent"</span><span class="p">;</span><span class="w"> </span><span class="k">break</span><span class="p">;</span>
+<span class="w">            </span><span class="k">case</span><span class="w"> </span><span class="sc">'B'</span><span class="p">:</span><span class="w"> </span><span class="n">remark</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"Good"</span><span class="p">;</span><span class="w"> </span><span class="k">break</span><span class="p">;</span>
+<span class="w">            </span><span class="k">case</span><span class="w"> </span><span class="sc">'C'</span><span class="p">:</span><span class="w"> </span><span class="n">remark</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"Pass"</span><span class="p">;</span><span class="w"> </span><span class="k">break</span><span class="p">;</span>
+<span class="w">            </span><span class="k">default</span><span class="p">:</span><span class="w">  </span><span class="n">remark</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"Fail"</span><span class="p">;</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">        </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">();</span>
+<span class="w">        </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="s">"Student    : "</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">name</span><span class="p">);</span>
+<span class="w">        </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="s">"Total      : "</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">total</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="s">" / 500"</span><span class="p">);</span>
+<span class="w">        </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="s">"Percentage : "</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">percent</span><span class="p">);</span>
+<span class="w">        </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="s">"Grade      : "</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">grade</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="s">" ("</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">remark</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="s">")"</span><span class="p">);</span>
+
+<span class="w">        </span><span class="kt">int</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">total</span><span class="p">,</span><span class="w"> </span><span class="n">digits</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="w">        </span><span class="k">while</span><span class="w"> </span><span class="p">(</span><span class="n">n</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="o">/=</span><span class="w"> </span><span class="mi">10</span><span class="p">;</span><span class="w"> </span><span class="n">digits</span><span class="o">++</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+<span class="w">        </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="s">"Digits in total (while loop): "</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">digits</span><span class="p">);</span>
+
+<span class="w">        </span><span class="kt">int</span><span class="w"> </span><span class="n">k</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">3</span><span class="p">;</span>
+<span class="w">        </span><span class="k">do</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">print</span><span class="p">(</span><span class="n">k</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="s">" "</span><span class="p">);</span>
+<span class="w">            </span><span class="n">k</span><span class="o">--</span><span class="p">;</span>
+<span class="w">        </span><span class="p">}</span><span class="w"> </span><span class="k">while</span><span class="w"> </span><span class="p">(</span><span class="n">k</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">0</span><span class="p">);</span>
+<span class="w">        </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="s">"- done (do-while loop)"</span><span class="p">);</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre><textarea class="raw" hidden readonly>import java.util.Scanner;
+
+public class GradeCard {
+    public static void main(String[] args) {
+        Scanner in = new Scanner(System.in);
+        System.out.print(&quot;Name: &quot;);
+        String name = in.nextLine();
+        int total = 0;
+        System.out.print(&quot;Marks of 5 subjects: &quot;);
+        for (int i = 1; i &lt;= 5; i++) {
+            total += in.nextInt();
+        }
+        double percent = total / 5.0;
+        char grade;
+        if (percent &gt;= 80) grade = &#x27;A&#x27;;
+        else if (percent &gt;= 60) grade = &#x27;B&#x27;;
+        else if (percent &gt;= 40) grade = &#x27;C&#x27;;
+        else grade = &#x27;F&#x27;;
+
+        String remark;
+        switch (grade) {
+            case &#x27;A&#x27;: remark = &quot;Excellent&quot;; break;
+            case &#x27;B&#x27;: remark = &quot;Good&quot;; break;
+            case &#x27;C&#x27;: remark = &quot;Pass&quot;; break;
+            default:  remark = &quot;Fail&quot;;
+        }
+        System.out.println();
+        System.out.println(&quot;Student    : &quot; + name);
+        System.out.println(&quot;Total      : &quot; + total + &quot; / 500&quot;);
+        System.out.println(&quot;Percentage : &quot; + percent);
+        System.out.println(&quot;Grade      : &quot; + grade + &quot; (&quot; + remark + &quot;)&quot;);
+
+        int n = total, digits = 0;
+        while (n &gt; 0) { n /= 10; digits++; }
+        System.out.println(&quot;Digits in total (while loop): &quot; + digits);
+
+        int k = 3;
+        do {
+            System.out.print(k + &quot; &quot;);
+            k--;
+        } while (k &gt; 0);
+        System.out.println(&quot;- done (do-while loop)&quot;);
+    }
+}
+</textarea></div></div></section>
+<section class="card"><h2>Input</h2><p>Values typed at the keyboard while the program runs:</p><div class="outbox"><pre class="plain">Simran
+78 85 64 91 70
+</pre></div></section>
+<section class="card"><h2>Output</h2><p class="muted small">Actual output of the program, compiled and run with a real JDK while this website was being prepared.</p><div class="outbox"><pre class="out">Name: Marks of 5 subjects: 
+Student    : Simran
+Total      : 388 / 500
+Percentage : 77.6
+Grade      : B (Good)
+Digits in total (while loop): 3
+3 2 1 - done (do-while loop)
+</pre></div><p class="note small">The values typed at the keyboard do not appear in this output, because they are typed by the user and are not printed by the program. On your screen they appear after each prompt.</p></section>
+<section class="card"><h2>Explanation</h2><ul><li>Scanner reads the name and the five marks typed by the user (the sample input is given in the Input box).</li><li>The for loop adds the marks; the if-else-if ladder converts the percentage into a grade; switch selects a remark for the grade.</li><li>The while loop counts the digits of the total, and the do-while loop runs its body at least once before testing the condition.</li></ul></section>
+<section class="card runner" data-runner='{&quot;id&quot;: &quot;lab-a16&quot;, &quot;main&quot;: &quot;GradeCard&quot;, &quot;files&quot;: {&quot;GradeCard.java&quot;: &quot;import java.util.Scanner;\n\npublic class GradeCard {\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        System.out.print(\&quot;Name: \&quot;);\n        String name = in.nextLine();\n        int total = 0;\n        System.out.print(\&quot;Marks of 5 subjects: \&quot;);\n        for (int i = 1; i &lt;= 5; i++) {\n            total += in.nextInt();\n        }\n        double percent = total / 5.0;\n        char grade;\n        if (percent &gt;= 80) grade = &#x27;A&#x27;;\n        else if (percent &gt;= 60) grade = &#x27;B&#x27;;\n        else if (percent &gt;= 40) grade = &#x27;C&#x27;;\n        else grade = &#x27;F&#x27;;\n\n        String remark;\n        switch (grade) {\n            case &#x27;A&#x27;: remark = \&quot;Excellent\&quot;; break;\n            case &#x27;B&#x27;: remark = \&quot;Good\&quot;; break;\n            case &#x27;C&#x27;: remark = \&quot;Pass\&quot;; break;\n            default:  remark = \&quot;Fail\&quot;;\n        }\n        System.out.println();\n        System.out.println(\&quot;Student    : \&quot; + name);\n        System.out.println(\&quot;Total      : \&quot; + total + \&quot; / 500\&quot;);\n        System.out.println(\&quot;Percentage : \&quot; + percent);\n        System.out.println(\&quot;Grade      : \&quot; + grade + \&quot; (\&quot; + remark + \&quot;)\&quot;);\n\n        int n = total, digits = 0;\n        while (n &gt; 0) { n /= 10; digits++; }\n        System.out.println(\&quot;Digits in total (while loop): \&quot; + digits);\n\n        int k = 3;\n        do {\n            System.out.print(k + \&quot; \&quot;);\n            k--;\n        } while (k &gt; 0);\n        System.out.println(\&quot;- done (do-while loop)\&quot;);\n    }\n}\n&quot;}, &quot;args&quot;: [], &quot;stdin&quot;: &quot;Simran\n78 85 64 91 70\n&quot;, &quot;inputs&quot;: {}, &quot;outputs&quot;: []}'>
+<h2 id="run">Run it yourself</h2>
+<p class="muted small">The program is compiled and run by a real Java compiler (javac) and Java virtual machine inside your browser. You can edit the code before running it. The first run takes a few seconds while Java loads.</p>
+<div class="editor"></div>
+<details class="opts" open>
+<summary>Program input</summary>
+<label class="lbl">Command-line arguments</label>
+<input class="io" data-args type="text" value="" placeholder="for example: Simran BCA" spellcheck="false">
+<label class="lbl">Keyboard input (System.in)</label>
+<p class="muted small">The text below is typed into the program, line by line, as if from the keyboard. Change it to try other values.</p>
+<textarea class="io" data-stdin rows="3" spellcheck="false">Simran
+78 85 64 91 70
+</textarea>
+
+</details>
+<div class="run-bar">
+<button type="button" class="btn primary" data-run>Run Program</button>
+<button type="button" class="btn" data-reset>Reset code</button>
+<span class="status" role="status" aria-live="polite"></span>
+</div>
+<div class="term-wrap" hidden><div class="out-title">Output</div><pre class="term"></pre><div class="files-out"></div></div>
+</section>
+<section class="card"><h2>Compile and run on your computer</h2><p>Save the file(s) in one folder with exactly the names shown above, open a terminal in that folder and type:</p><pre class="plain">javac GradeCard.java
+java GradeCard</pre><p class="muted small">See <a href="setup.html">Setup</a> to install the JDK and Visual Studio Code.</p></section>
+<section class="card"><h2>Common errors</h2><div class="tablewrap"><table><thead><tr><th>Error or problem</th><th>How to fix it</th></tr></thead><tbody><tr><td><code>Missing break in switch</code></td><td>Without break, control falls through to the next case.</td></tr><tr><td><code>java.util.InputMismatchException</code></td><td>The input must match the method: nextInt() needs a whole number.</td></tr></tbody></table></div></section>
+<section class="card"><h2>Viva questions</h2><details class="qa"><summary>Difference between while and do-while?</summary><p>while tests the condition first; do-while runs the body once before testing.</p></details><details class="qa"><summary>Which types can be used in switch?</summary><p>byte, short, char, int, their wrappers, enum and String (Java 7+).</p></details><details class="qa"><summary>What does break do in a loop?</summary><p>It ends the loop immediately.</p></details><details class="qa"><summary>What does continue do?</summary><p>It skips the rest of the current iteration and goes to the next one.</p></details></section>
+<nav class="pn" aria-label="Previous and next"><a class="prev" href="lab-a15.html"><span>← Previous</span>Practical A15: Tokenizing Strings with StringTokenizer</a><a class="next" href="lab-b1.html"><span>Next →</span>Practical B1: Declaring and Implementing a Class</a></nav>
+</main>
+<footer class="foot"><div class="wrap">
+<p>Appendix to <em>Fundamentals of Java Programming</em> by Dr. Puneet Kumar.</p>
+<p class="small">Programs run in your own browser. Nothing you type is sent to any server.</p>
+</div></footer>
+<script src="assets/site.js"></script><script src="assets/runner.js"></script>
+</body>
+</html>

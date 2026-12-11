@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Practical A9: Classes and Objects: A Mobile Phone Class · Java Practicals</title>
+<meta name="description" content="To define a class with data members and methods, create objects of it and call the methods on them.">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap top-in">
+    <a class="brand" href="index.html"><span class="logo" aria-hidden="true">J</span><span>Java Practicals</span></a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav id="nav" class="nav"><a href="index.html">Home</a><a href="setup.html">Setup</a><a href="chapters.html">Programs</a><a href="labs.html" aria-current=page>Lab Practicals</a><a href="compiler.html">Compiler</a><a href="downloads.html">Downloads</a></nav>
+    <form class="search" role="search" action="search.html">
+      <input type="search" name="q" placeholder="Search programs…" aria-label="Search programs" autocomplete="off">
+      <div class="search-pop" hidden></div>
+    </form>
+  </div>
+</header>
+<main id="main" class="wrap">
+<p class="crumbs"><a href="labs.html">Lab Practicals</a> › <a href="labs.html#sec-a">Section A</a></p>
+<p class="kicker">Section A · Java Basics, OOP Concepts and Strings</p>
+<h1><span class="num">Practical A9</span> Classes and Objects: A Mobile Phone Class</h1>
+<p class="chips"><span class="chip lab">Syllabus-based practical</span> <span class="chip ok">Runs in browser</span></p>
+<p class="note">This practical is based on the topic “Creation and use of classes and objects” of the GNDU syllabus. It was prepared for this website and is not an official list issued by the university.</p>
+<section class="card"><h2>Aim</h2><p>To define a class with data members and methods, create objects of it and call the methods on them.</p><h2>Requirements</h2><ul><li>A computer with Windows 10/11, Linux or macOS</li><li>Eclipse Temurin JDK 25 LTS (any JDK 8 or later works)</li><li>Visual Studio Code with the Extension Pack for Java, or any text editor and the Command Prompt</li></ul></section>
+<section class="card"><h2>Program</h2><div class="codebox"><div class="pane" data-pane="0"><div class="code-head"><span class="fname">PhoneDemo.java</span><span class="btns"><button type="button" class="btn sm" data-copy>Copy</button><button type="button" class="btn sm" data-download="PhoneDemo.java">Download</button></span></div><pre class="code"><code><span class="kd">class</span> <span class="nc">Phone</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">String</span><span class="w"> </span><span class="n">brand</span><span class="p">;</span>
+<span class="w">    </span><span class="n">String</span><span class="w"> </span><span class="n">model</span><span class="p">;</span>
+<span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">battery</span><span class="p">;</span><span class="w">           </span><span class="c1">// percentage</span>
+
+<span class="w">    </span><span class="kt">void</span><span class="w"> </span><span class="nf">charge</span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">amount</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">battery</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Math</span><span class="p">.</span><span class="na">min</span><span class="p">(</span><span class="mi">100</span><span class="p">,</span><span class="w"> </span><span class="n">battery</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">amount</span><span class="p">);</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">    </span><span class="kt">void</span><span class="w"> </span><span class="nf">call</span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">minutes</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">battery</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Math</span><span class="p">.</span><span class="na">max</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="n">battery</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">minutes</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mi">2</span><span class="p">);</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">    </span><span class="kt">void</span><span class="w"> </span><span class="nf">status</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="n">brand</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="s">" "</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">model</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="s">" : battery "</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">battery</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="s">"%"</span><span class="p">);</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+
+<span class="kd">public</span><span class="w"> </span><span class="kd">class</span> <span class="nc">PhoneDemo</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">public</span><span class="w"> </span><span class="kd">static</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">main</span><span class="p">(</span><span class="n">String</span><span class="o">[]</span><span class="w"> </span><span class="n">args</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">Phone</span><span class="w"> </span><span class="n">p1</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">Phone</span><span class="p">();</span>
+<span class="w">        </span><span class="n">p1</span><span class="p">.</span><span class="na">brand</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"Lava"</span><span class="p">;</span>
+<span class="w">        </span><span class="n">p1</span><span class="p">.</span><span class="na">model</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"Agni"</span><span class="p">;</span>
+<span class="w">        </span><span class="n">p1</span><span class="p">.</span><span class="na">battery</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">40</span><span class="p">;</span>
+
+<span class="w">        </span><span class="n">Phone</span><span class="w"> </span><span class="n">p2</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">Phone</span><span class="p">();</span>
+<span class="w">        </span><span class="n">p2</span><span class="p">.</span><span class="na">brand</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"Micromax"</span><span class="p">;</span>
+<span class="w">        </span><span class="n">p2</span><span class="p">.</span><span class="na">model</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"In 2c"</span><span class="p">;</span>
+<span class="w">        </span><span class="n">p2</span><span class="p">.</span><span class="na">battery</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">90</span><span class="p">;</span>
+
+<span class="w">        </span><span class="n">p1</span><span class="p">.</span><span class="na">charge</span><span class="p">(</span><span class="mi">35</span><span class="p">);</span>
+<span class="w">        </span><span class="n">p2</span><span class="p">.</span><span class="na">call</span><span class="p">(</span><span class="mi">12</span><span class="p">);</span>
+<span class="w">        </span><span class="n">p1</span><span class="p">.</span><span class="na">status</span><span class="p">();</span>
+<span class="w">        </span><span class="n">p2</span><span class="p">.</span><span class="na">status</span><span class="p">();</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre><textarea class="raw" hidden readonly>class Phone {
+    String brand;
+    String model;
+    int battery;           // percentage
+
+    void charge(int amount) {
+        battery = Math.min(100, battery + amount);
+    }
+    void call(int minutes) {
+        battery = Math.max(0, battery - minutes * 2);
+    }
+    void status() {
+        System.out.println(brand + &quot; &quot; + model + &quot; : battery &quot; + battery + &quot;%&quot;);
+    }
+}
+
+public class PhoneDemo {
+    public static void main(String[] args) {
+        Phone p1 = new Phone();
+        p1.brand = &quot;Lava&quot;;
+        p1.model = &quot;Agni&quot;;
+        p1.battery = 40;
+
+        Phone p2 = new Phone();
+        p2.brand = &quot;Micromax&quot;;
+        p2.model = &quot;In 2c&quot;;
+        p2.battery = 90;
+
+        p1.charge(35);
+        p2.call(12);
+        p1.status();
+        p2.status();
+    }
+}
+</textarea></div></div></section>
+<section class="card"><h2>Output</h2><p class="muted small">Actual output of the program, compiled and run with a real JDK while this website was being prepared.</p><div class="outbox"><pre class="out">Lava Agni : battery 75%
+Micromax In 2c : battery 66%
+</pre></div></section>
+<section class="card"><h2>Explanation</h2><ul><li>The class Phone describes what every phone has (brand, model, battery) and what it can do (charge, call, status).</li><li>p1 and p2 are two objects with separate data. charge() works on p1 only and call() on p2 only, so each object changes independently.</li></ul></section>
+<section class="card runner" data-runner='{&quot;id&quot;: &quot;lab-a9&quot;, &quot;main&quot;: &quot;PhoneDemo&quot;, &quot;files&quot;: {&quot;PhoneDemo.java&quot;: &quot;class Phone {\n    String brand;\n    String model;\n    int battery;           // percentage\n\n    void charge(int amount) {\n        battery = Math.min(100, battery + amount);\n    }\n    void call(int minutes) {\n        battery = Math.max(0, battery - minutes * 2);\n    }\n    void status() {\n        System.out.println(brand + \&quot; \&quot; + model + \&quot; : battery \&quot; + battery + \&quot;%\&quot;);\n    }\n}\n\npublic class PhoneDemo {\n    public static void main(String[] args) {\n        Phone p1 = new Phone();\n        p1.brand = \&quot;Lava\&quot;;\n        p1.model = \&quot;Agni\&quot;;\n        p1.battery = 40;\n\n        Phone p2 = new Phone();\n        p2.brand = \&quot;Micromax\&quot;;\n        p2.model = \&quot;In 2c\&quot;;\n        p2.battery = 90;\n\n        p1.charge(35);\n        p2.call(12);\n        p1.status();\n        p2.status();\n    }\n}\n&quot;}, &quot;args&quot;: [], &quot;stdin&quot;: &quot;&quot;, &quot;inputs&quot;: {}, &quot;outputs&quot;: []}'>
+<h2 id="run">Run it yourself</h2>
+<p class="muted small">The program is compiled and run by a real Java compiler (javac) and Java virtual machine inside your browser. You can edit the code before running it. The first run takes a few seconds while Java loads.</p>
+<div class="editor"></div>
+<details class="opts">
+<summary>Program input</summary>
+<label class="lbl">Command-line arguments</label>
+<input class="io" data-args type="text" value="" placeholder="for example: Simran BCA" spellcheck="false">
+<label class="lbl">Keyboard input (System.in)</label>
+<p class="muted small">Leave empty if the program does not read from the keyboard.</p>
+<textarea class="io" data-stdin rows="2" spellcheck="false"></textarea>
+
+</details>
+<div class="run-bar">
+<button type="button" class="btn primary" data-run>Run Program</button>
+<button type="button" class="btn" data-reset>Reset code</button>
+<span class="status" role="status" aria-live="polite"></span>
+</div>
+<div class="term-wrap" hidden><div class="out-title">Output</div><pre class="term"></pre><div class="files-out"></div></div>
+</section>
+<section class="card"><h2>Compile and run on your computer</h2><p>Save the file(s) in one folder with exactly the names shown above, open a terminal in that folder and type:</p><pre class="plain">javac PhoneDemo.java
+java PhoneDemo</pre><p class="muted small">See <a href="setup.html">Setup</a> to install the JDK and Visual Studio Code.</p></section>
+<section class="card"><h2>Common errors</h2><div class="tablewrap"><table><thead><tr><th>Error or problem</th><th>How to fix it</th></tr></thead><tbody><tr><td><code>NullPointerException</code></td><td>An object variable must be created with new before its members are used.</td></tr><tr><td><code>error: cannot find symbol: method Status()</code></td><td>Method names are case-sensitive; the method is status().</td></tr></tbody></table></div></section>
+<section class="card"><h2>Viva questions</h2><details class="qa"><summary>What is the difference between a class and an object?</summary><p>A class is a blueprint; an object is an instance created from it in memory.</p></details><details class="qa"><summary>Which operator creates an object?</summary><p>new.</p></details><details class="qa"><summary>What are instance variables?</summary><p>Variables declared in a class outside methods; every object has its own copy.</p></details><details class="qa"><summary>What is the default value of an int instance variable?</summary><p>0.</p></details></section>
+<nav class="pn" aria-label="Previous and next"><a class="prev" href="lab-a8.html"><span>← Previous</span>Practical A8: Encapsulation, Abstraction, Inheritance and Polymorphism Together</a><a class="next" href="lab-a10.html"><span>Next →</span>Practical A10: Declaring and Initializing Strings in Different Ways</a></nav>
+</main>
+<footer class="foot"><div class="wrap">
+<p>Appendix to <em>Fundamentals of Java Programming</em> by Dr. Puneet Kumar.</p>
+<p class="small">Programs run in your own browser. Nothing you type is sent to any server.</p>
+</div></footer>
+<script src="assets/site.js"></script><script src="assets/runner.js"></script>
+</body>
+</html>

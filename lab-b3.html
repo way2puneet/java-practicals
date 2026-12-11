@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Practical B3: Methods with Parameters and Return Values · Java Practicals</title>
+<meta name="description" content="To define methods that take parameters and return values, and call them from main() with values entered by the user.">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap top-in">
+    <a class="brand" href="index.html"><span class="logo" aria-hidden="true">J</span><span>Java Practicals</span></a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav id="nav" class="nav"><a href="index.html">Home</a><a href="setup.html">Setup</a><a href="chapters.html">Programs</a><a href="labs.html" aria-current=page>Lab Practicals</a><a href="compiler.html">Compiler</a><a href="downloads.html">Downloads</a></nav>
+    <form class="search" role="search" action="search.html">
+      <input type="search" name="q" placeholder="Search programs…" aria-label="Search programs" autocomplete="off">
+      <div class="search-pop" hidden></div>
+    </form>
+  </div>
+</header>
+<main id="main" class="wrap">
+<p class="crumbs"><a href="labs.html">Lab Practicals</a> › <a href="labs.html#sec-b">Section B</a></p>
+<p class="kicker">Section B · Classes and Inheritance</p>
+<h1><span class="num">Practical B3</span> Methods with Parameters and Return Values</h1>
+<p class="chips"><span class="chip lab">Syllabus-based practical</span> <span class="chip ok">Runs in browser</span></p>
+<p class="note">This practical is based on the topic “Definition and invocation of methods; parameters and return values” of the GNDU syllabus. It was prepared for this website and is not an official list issued by the university.</p>
+<section class="card"><h2>Aim</h2><p>To define methods that take parameters and return values, and call them from main() with values entered by the user.</p><h2>Requirements</h2><ul><li>A computer with Windows 10/11, Linux or macOS</li><li>Eclipse Temurin JDK 25 LTS (any JDK 8 or later works)</li><li>Visual Studio Code with the Extension Pack for Java, or any text editor and the Command Prompt</li></ul></section>
+<section class="card"><h2>Program</h2><div class="codebox"><div class="pane" data-pane="0"><div class="code-head"><span class="fname">EmiCalculator.java</span><span class="btns"><button type="button" class="btn sm" data-copy>Copy</button><button type="button" class="btn sm" data-download="EmiCalculator.java">Download</button></span></div><pre class="code"><code><span class="kn">import</span><span class="w"> </span><span class="nn">java.util.Scanner</span><span class="p">;</span>
+
+<span class="kd">class</span> <span class="nc">Loan</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kt">double</span><span class="w"> </span><span class="nf">monthlyRate</span><span class="p">(</span><span class="kt">double</span><span class="w"> </span><span class="n">annualPercent</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">annualPercent</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mi">12</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mi">100</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">    </span><span class="kt">double</span><span class="w"> </span><span class="nf">emi</span><span class="p">(</span><span class="kt">double</span><span class="w"> </span><span class="n">principal</span><span class="p">,</span><span class="w"> </span><span class="kt">double</span><span class="w"> </span><span class="n">annualPercent</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">years</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="kt">double</span><span class="w"> </span><span class="n">r</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">monthlyRate</span><span class="p">(</span><span class="n">annualPercent</span><span class="p">);</span>
+<span class="w">        </span><span class="kt">int</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">years</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mi">12</span><span class="p">;</span>
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">principal</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">r</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">Math</span><span class="p">.</span><span class="na">pow</span><span class="p">(</span><span class="mi">1</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">r</span><span class="p">,</span><span class="w"> </span><span class="n">n</span><span class="p">)</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="p">(</span><span class="n">Math</span><span class="p">.</span><span class="na">pow</span><span class="p">(</span><span class="mi">1</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">r</span><span class="p">,</span><span class="w"> </span><span class="n">n</span><span class="p">)</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span><span class="p">);</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">    </span><span class="kt">void</span><span class="w"> </span><span class="nf">printSummary</span><span class="p">(</span><span class="kt">double</span><span class="w"> </span><span class="n">principal</span><span class="p">,</span><span class="w"> </span><span class="kt">double</span><span class="w"> </span><span class="n">emi</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">years</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="kt">double</span><span class="w"> </span><span class="n">totalPaid</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">emi</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">years</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mi">12</span><span class="p">;</span>
+<span class="w">        </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">printf</span><span class="p">(</span><span class="s">"Monthly EMI    : Rs. %.2f%n"</span><span class="p">,</span><span class="w"> </span><span class="n">emi</span><span class="p">);</span>
+<span class="w">        </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">printf</span><span class="p">(</span><span class="s">"Total payment  : Rs. %.2f%n"</span><span class="p">,</span><span class="w"> </span><span class="n">totalPaid</span><span class="p">);</span>
+<span class="w">        </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">printf</span><span class="p">(</span><span class="s">"Total interest : Rs. %.2f%n"</span><span class="p">,</span><span class="w"> </span><span class="n">totalPaid</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">principal</span><span class="p">);</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+
+<span class="kd">public</span><span class="w"> </span><span class="kd">class</span> <span class="nc">EmiCalculator</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">public</span><span class="w"> </span><span class="kd">static</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">main</span><span class="p">(</span><span class="n">String</span><span class="o">[]</span><span class="w"> </span><span class="n">args</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">Scanner</span><span class="w"> </span><span class="n">in</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">Scanner</span><span class="p">(</span><span class="n">System</span><span class="p">.</span><span class="na">in</span><span class="p">);</span>
+<span class="w">        </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">print</span><span class="p">(</span><span class="s">"Loan amount (Rs.): "</span><span class="p">);</span>
+<span class="w">        </span><span class="kt">double</span><span class="w"> </span><span class="n">p</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">in</span><span class="p">.</span><span class="na">nextDouble</span><span class="p">();</span>
+<span class="w">        </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">print</span><span class="p">(</span><span class="s">"Interest rate (% per year): "</span><span class="p">);</span>
+<span class="w">        </span><span class="kt">double</span><span class="w"> </span><span class="n">rate</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">in</span><span class="p">.</span><span class="na">nextDouble</span><span class="p">();</span>
+<span class="w">        </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">print</span><span class="p">(</span><span class="s">"Period (years): "</span><span class="p">);</span>
+<span class="w">        </span><span class="kt">int</span><span class="w"> </span><span class="n">years</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">in</span><span class="p">.</span><span class="na">nextInt</span><span class="p">();</span>
+<span class="w">        </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">();</span>
+<span class="w">        </span><span class="n">Loan</span><span class="w"> </span><span class="n">loan</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">Loan</span><span class="p">();</span>
+<span class="w">        </span><span class="kt">double</span><span class="w"> </span><span class="n">e</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">loan</span><span class="p">.</span><span class="na">emi</span><span class="p">(</span><span class="n">p</span><span class="p">,</span><span class="w"> </span><span class="n">rate</span><span class="p">,</span><span class="w"> </span><span class="n">years</span><span class="p">);</span>
+<span class="w">        </span><span class="n">loan</span><span class="p">.</span><span class="na">printSummary</span><span class="p">(</span><span class="n">p</span><span class="p">,</span><span class="w"> </span><span class="n">e</span><span class="p">,</span><span class="w"> </span><span class="n">years</span><span class="p">);</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre><textarea class="raw" hidden readonly>import java.util.Scanner;
+
+class Loan {
+    double monthlyRate(double annualPercent) {
+        return annualPercent / 12 / 100;
+    }
+    double emi(double principal, double annualPercent, int years) {
+        double r = monthlyRate(annualPercent);
+        int n = years * 12;
+        return principal * r * Math.pow(1 + r, n) / (Math.pow(1 + r, n) - 1);
+    }
+    void printSummary(double principal, double emi, int years) {
+        double totalPaid = emi * years * 12;
+        System.out.printf(&quot;Monthly EMI    : Rs. %.2f%n&quot;, emi);
+        System.out.printf(&quot;Total payment  : Rs. %.2f%n&quot;, totalPaid);
+        System.out.printf(&quot;Total interest : Rs. %.2f%n&quot;, totalPaid - principal);
+    }
+}
+
+public class EmiCalculator {
+    public static void main(String[] args) {
+        Scanner in = new Scanner(System.in);
+        System.out.print(&quot;Loan amount (Rs.): &quot;);
+        double p = in.nextDouble();
+        System.out.print(&quot;Interest rate (% per year): &quot;);
+        double rate = in.nextDouble();
+        System.out.print(&quot;Period (years): &quot;);
+        int years = in.nextInt();
+        System.out.println();
+        Loan loan = new Loan();
+        double e = loan.emi(p, rate, years);
+        loan.printSummary(p, e, years);
+    }
+}
+</textarea></div></div></section>
+<section class="card"><h2>Input</h2><p>Values typed at the keyboard while the program runs:</p><div class="outbox"><pre class="plain">500000
+9.5
+5
+</pre></div></section>
+<section class="card"><h2>Output</h2><p class="muted small">Actual output of the program, compiled and run with a real JDK while this website was being prepared.</p><div class="outbox"><pre class="out">Loan amount (Rs.): Interest rate (% per year): Period (years): 
+Monthly EMI    : Rs. 10500.93
+Total payment  : Rs. 630055.84
+Total interest : Rs. 130055.84
+</pre></div><p class="note small">The values typed at the keyboard do not appear in this output, because they are typed by the user and are not printed by the program. On your screen they appear after each prompt.</p></section>
+<section class="card"><h2>Explanation</h2><ul><li>monthlyRate() takes one parameter and returns a value; emi() takes three parameters, calls monthlyRate() and returns the EMI given by the formula P·r·(1+r)ⁿ / ((1+r)ⁿ − 1).</li><li>printSummary() is a void method: it returns nothing and only displays results.</li><li>Arguments are passed by value: the method receives copies of p, rate and years.</li></ul></section>
+<section class="card runner" data-runner='{&quot;id&quot;: &quot;lab-b3&quot;, &quot;main&quot;: &quot;EmiCalculator&quot;, &quot;files&quot;: {&quot;EmiCalculator.java&quot;: &quot;import java.util.Scanner;\n\nclass Loan {\n    double monthlyRate(double annualPercent) {\n        return annualPercent / 12 / 100;\n    }\n    double emi(double principal, double annualPercent, int years) {\n        double r = monthlyRate(annualPercent);\n        int n = years * 12;\n        return principal * r * Math.pow(1 + r, n) / (Math.pow(1 + r, n) - 1);\n    }\n    void printSummary(double principal, double emi, int years) {\n        double totalPaid = emi * years * 12;\n        System.out.printf(\&quot;Monthly EMI    : Rs. %.2f%n\&quot;, emi);\n        System.out.printf(\&quot;Total payment  : Rs. %.2f%n\&quot;, totalPaid);\n        System.out.printf(\&quot;Total interest : Rs. %.2f%n\&quot;, totalPaid - principal);\n    }\n}\n\npublic class EmiCalculator {\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        System.out.print(\&quot;Loan amount (Rs.): \&quot;);\n        double p = in.nextDouble();\n        System.out.print(\&quot;Interest rate (% per year): \&quot;);\n        double rate = in.nextDouble();\n        System.out.print(\&quot;Period (years): \&quot;);\n        int years = in.nextInt();\n        System.out.println();\n        Loan loan = new Loan();\n        double e = loan.emi(p, rate, years);\n        loan.printSummary(p, e, years);\n    }\n}\n&quot;}, &quot;args&quot;: [], &quot;stdin&quot;: &quot;500000\n9.5\n5\n&quot;, &quot;inputs&quot;: {}, &quot;outputs&quot;: []}'>
+<h2 id="run">Run it yourself</h2>
+<p class="muted small">The program is compiled and run by a real Java compiler (javac) and Java virtual machine inside your browser. You can edit the code before running it. The first run takes a few seconds while Java loads.</p>
+<div class="editor"></div>
+<details class="opts" open>
+<summary>Program input</summary>
+<label class="lbl">Command-line arguments</label>
+<input class="io" data-args type="text" value="" placeholder="for example: Simran BCA" spellcheck="false">
+<label class="lbl">Keyboard input (System.in)</label>
+<p class="muted small">The text below is typed into the program, line by line, as if from the keyboard. Change it to try other values.</p>
+<textarea class="io" data-stdin rows="4" spellcheck="false">500000
+9.5
+5
+</textarea>
+
+</details>
+<div class="run-bar">
+<button type="button" class="btn primary" data-run>Run Program</button>
+<button type="button" class="btn" data-reset>Reset code</button>
+<span class="status" role="status" aria-live="polite"></span>
+</div>
+<div class="term-wrap" hidden><div class="out-title">Output</div><pre class="term"></pre><div class="files-out"></div></div>
+</section>
+<section class="card"><h2>Compile and run on your computer</h2><p>Save the file(s) in one folder with exactly the names shown above, open a terminal in that folder and type:</p><pre class="plain">javac EmiCalculator.java
+java EmiCalculator</pre><p class="muted small">See <a href="setup.html">Setup</a> to install the JDK and Visual Studio Code.</p></section>
+<section class="card"><h2>Common errors</h2><div class="tablewrap"><table><thead><tr><th>Error or problem</th><th>How to fix it</th></tr></thead><tbody><tr><td><code>error: method emi in class Loan cannot be applied to given types</code></td><td>The number, order and types of the arguments must match the parameters.</td></tr><tr><td><code>error: incompatible types: unexpected return value</code></td><td>A void method cannot return a value; change the return type.</td></tr></tbody></table></div></section>
+<section class="card"><h2>Viva questions</h2><details class="qa"><summary>What is the difference between a parameter and an argument?</summary><p>A parameter is the variable in the method header; an argument is the value passed in the call.</p></details><details class="qa"><summary>How does Java pass primitive arguments?</summary><p>By value — the method gets a copy.</p></details><details class="qa"><summary>What does void mean?</summary><p>The method does not return any value.</p></details><details class="qa"><summary>Can a method call another method of the same class directly?</summary><p>Yes, by its name, as emi() calls monthlyRate().</p></details></section>
+<nav class="pn" aria-label="Previous and next"><a class="prev" href="lab-b2.html"><span>← Previous</span>Practical B2: Objects, Reference Variables and Arrays of Objects</a><a class="next" href="lab-b4.html"><span>Next →</span>Practical B4: Default and Parameterized Constructors</a></nav>
+</main>
+<footer class="foot"><div class="wrap">
+<p>Appendix to <em>Fundamentals of Java Programming</em> by Dr. Puneet Kumar.</p>
+<p class="small">Programs run in your own browser. Nothing you type is sent to any server.</p>
+</div></footer>
+<script src="assets/site.js"></script><script src="assets/runner.js"></script>
+</body>
+</html>
