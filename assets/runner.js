@@ -23,6 +23,7 @@
     return c;
   }
   consoleEl();
+  window.addEventListener('pageshow', e => { if (e.persisted && ready) location.reload(); });
 
   function load(status) {
     if (!ready) {
@@ -33,7 +34,12 @@
         s.onload = res;
         s.onerror = () => rej(new Error('The Java runtime could not be downloaded. Check the Internet connection and reload the page.'));
         document.head.appendChild(s);
-      }).then(() => cheerpjInit({ version: 8, status: 'none' }));
+      }).then(() => {
+        // a page that holds a Java runtime must not stay in the back/forward cache,
+        // otherwise its memory is kept after the student moves to another page
+        window.addEventListener('unload', () => {});
+        return cheerpjInit({ version: 8, status: 'none' });
+      });
       ready.catch(() => { ready = null; });
     }
     return ready;
@@ -70,6 +76,7 @@
     try {
       await load(ui.status);
       const dir = '/files/jp/' + SESSION + '-' + (++seq);
+      if (seq === 31) ui.status('Many programs have been run on this page. If Java becomes slow or stops, reload the page.');
       const setup = [], srcs = [];
       let fix = false;
       for (const [p, c] of Object.entries(job.files)) {
@@ -105,7 +112,9 @@
       while ((m = re.exec(all))) if (m[1] !== 'END') files.push([m[1], m[2]]);
       ui.done({ ok: true, compileText, text, files, ms: Math.round(performance.now() - t1), cms: Math.round(t1 - t0) });
     } catch (e) {
-      ui.done({ ok: false, error: (e && e.message) || String(e) });
+      let msg = (e && e.message) || String(e);
+      if (/memory/i.test(msg)) msg = 'The Java in your browser has run out of memory after many runs. Reload the page to continue (code typed on the Compiler page is kept).';
+      ui.done({ ok: false, error: msg });
     } finally {
       clearInterval(slow);
       busy = false;
