@@ -61,6 +61,12 @@
   async function runJava(job, ui) {
     if (busy) { ui.status('Another program is still running. Wait for it to finish.'); return; }
     busy = true;
+    let phaseAt = performance.now(), phase = 'load';
+    const slow = setInterval(() => {
+      const s = (performance.now() - phaseAt) / 1000;
+      if (phase !== 'run' && s > 60) ui.status('This is taking longer than usual. Press Stop to reload the page and try again.');
+      if (phase === 'run' && s > 30) ui.status('Still running after ' + Math.round(s) + ' s. If the program has an endless loop or is waiting for more input, press Stop.');
+    }, 5000);
     try {
       await load(ui.status);
       const dir = '/files/jp/' + SESSION + '-' + (++seq);
@@ -78,13 +84,13 @@
       con.textContent = '';
       await cheerpjRunMain('JpLauncher', LAUNCHER, '--setup', dir, ...setup);
       con.textContent = '';
-      ui.status('Compiling…');
+      ui.status('Compiling…'); phase = 'compile'; phaseAt = performance.now();
       const t0 = performance.now();
       const rc = await cheerpjRunMain('com.sun.tools.javac.Main', JAVAC, '-nowarn', '-encoding', 'UTF-8', '-d', dir + '/out', ...srcs);
       const compileText = con.textContent.split(dir + '/src/').join('');
       if (rc !== 0) { ui.done({ ok: false, compileText }); return; }
       con.textContent = '';
-      ui.status('Running…');
+      ui.status('Running…'); phase = 'run'; phaseAt = performance.now();
       const obs = new MutationObserver(() => ui.live(con.textContent.split('\n' + MARK)[0]));
       obs.observe(con, { childList: true, characterData: true, subtree: true });
       const t1 = performance.now();
@@ -101,9 +107,13 @@
     } catch (e) {
       ui.done({ ok: false, error: (e && e.message) || String(e) });
     } finally {
+      clearInterval(slow);
       busy = false;
     }
   }
+  window.JPRUN = runJava;
+
+  function norm(t) { return (t || '').replace(/\r/g, '').split('\n').map(l => l.replace(/\s+$/, '')).join('\n').trim(); }
 
   function colour(text) {
     return text.split('\n').map(l => /^(Exception in thread|Caused by:|\tat |\t\.\.\. \d+ more)/.test(l) || /^\S+(Exception|Error)(: |$)/.test(l)
@@ -197,8 +207,19 @@
     const ui = {
       status: t => { status.textContent = t; },
       live: t => { wrap.hidden = false; term.innerHTML = colour(t); },
-      done: r => { setRunning(btn, false); wrap.hidden = false; status.textContent = render(term, filesBox, r) + (r.ms !== undefined ? ' (' + (r.cms / 1000).toFixed(1) + ' s to compile, ' + (r.ms / 1000).toFixed(1) + ' s to run)' : ''); }
+      done: r => {
+        setRunning(btn, false); wrap.hidden = false;
+        status.textContent = render(term, filesBox, r) + (r.ms !== undefined ? ' (' + (r.cms / 1000).toFixed(1) + ' s to compile, ' + (r.ms / 1000).toFixed(1) + ' s to run)' : '');
+        if (r.ok && untouched() && recorded !== null && norm(r.text) !== recorded) {
+          term.insertAdjacentHTML('beforeend', '\n<span class="sys">This differs from the output shown above, which was produced by a desktop JDK. The Java in the browser is not identical: some exception messages (such as “/ by zero”) are missing, error traces have no line numbers, and threads and timings can differ from run to run.</span>');
+        }
+      }
     };
+    const recEl = $('pre.out');
+    const recorded = recEl ? norm(recEl.textContent) : null;
+    const untouched = () => Object.keys(areas).every(n => areas[n].value === cfg.files[n]) &&
+      $('[data-args]', box).value === cfg.args.join(' ') && $('[data-stdin]', box).value === cfg.stdin &&
+      $$('[data-input]', box).every(t => t.value === cfg.inputs[t.dataset.input]);
     btn.addEventListener('click', () => {
       if (btn.dataset.running) { location.reload(); return; }
       const files = {}; for (const n in areas) files[n] = areas[n].value;
